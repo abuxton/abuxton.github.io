@@ -6,8 +6,6 @@ categories: [ai, development]
 tags: [ibm-bob, bob-shell, ide, agents, security, automation, code-review]
 ---
 
-> 🤖 **AI co-author:** [IBM Bob Shell](https://bob.ibm.com/docs/shell)
-
 I have written about Bob before, and the framing has aged. The
 [Bob and Copilot PoV post]({% post_url 2026-07-15-bob-copilot-and-the-pov-prompt %})
 described Bob as an "IDE-centered agent experience". That was a fair summary of
@@ -582,3 +580,7 @@ Until then: read the diff, read the command, and commit before you begin.
 - [Bob blog](https://bob.ibm.com/blog)
 - [Bob, Copilot, and the PoV Prompt]({% post_url 2026-07-15-bob-copilot-and-the-pov-prompt %})
 - [Building a DevOps / SRE Operator Toolkit with Do-Nothing Scripting]({% post_url 2026-10-23-devops-sre-operator-toolkit-do-nothing-scripting %})
+
+> 🤖 **AI co-author:** [IBM Bob Shell](https://bob.ibm.com/docs/shell)
+>
+> 🤖 **AI co-author:** [Claude Code](https://claude.com/claude-code)
