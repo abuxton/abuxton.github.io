@@ -9,11 +9,14 @@ theme.
 | Branch | Holds | Work here when… |
 |--------|-------|-----------------|
 | **`gh-pages`** | The site source: `_posts/`, `_tabs/`, `_config.yml`, `Gemfile`, `Makefile`, assets | Writing posts or changing the site. Branch from `gh-pages` and open PRs against `gh-pages`. |
-| **`main`** (default) | The shared AI-agent environment (`.agents/`, `AGENTS.md`, `.github/copilot-instructions.md`, `skills-lock.json`) and the canonical workflow files | Changing agent skills/instructions or CI workflows. |
+| **`main`** (default) | The shared AI-agent environment (`.agents/`, `AGENTS.md`, `.github/copilot-instructions.md`, `skills-lock.json`), the canonical workflow files, and `CNAME` | Changing agent skills/instructions or CI workflows. |
 
 `gh-pages` is a *source* branch, not generated output. GitHub Pages is set to
 deploy from GitHub Actions: `pages-deploy.yml` checks out `gh-pages`, builds with
 Bundler, and publishes `_site`.
+
+`CNAME` (`blog.abcdevelopment.co.uk`) is kept on **both** branches for the
+GitHub Pages custom domain. Keep the two copies identical.
 
 ## Workflows
 
