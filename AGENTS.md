@@ -48,6 +48,13 @@ GitHub Pages API.
 - Keep `.github/workflows/pages-deploy.yml` on `gh-pages`, because that is
   the source checked out by the deployment workflow.
 
+`main` is the default branch but holds no site source. It contains only the
+shared agent environment (`.agents/`, `AGENTS.md`,
+`.github/copilot-instructions.md`, `skills-lock.json`), the canonical
+`pages-deploy.yml` (copied to `gh-pages` by `sync-pages-workflow.yml`), and
+`CNAME`, which is required on both branches for the GitHub Pages custom
+domain. Do not add posts or other site files to `main`.
+
 The shared AI-agent environment is synchronized automatically between `main`
 and `gh-pages` by `.github/workflows/sync-agent-environment.yml`. Its managed
 files are `AGENTS.md`, `.github/copilot-instructions.md`, and
