@@ -1,15 +1,15 @@
 name: "Sync pages-deploy workflow to gh-pages"
 
-# When the corrected pages-deploy.yml lands on main, automatically
-# copy it (and .nojekyll) to the gh-pages branch so the custom Jekyll
-# build triggers correctly and GitHub's native builder is suppressed.
+# main is the default branch, so it must hold pages-deploy.yml for manual
+# (workflow_dispatch) runs. Keep main as the canonical copy: when it changes
+# here, copy it to gh-pages (where the push-triggered build reads it) and
+# dispatch a deploy. .nojekyll lives only on gh-pages.
 on:
   push:
     branches:
       - main
     paths:
       - .github/workflows/pages-deploy.yml
-      - .nojekyll
   workflow_dispatch:
 
 permissions:
@@ -26,17 +26,17 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Sync workflow file and .nojekyll to gh-pages
+      - name: Sync workflow file to gh-pages
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin gh-pages
           git checkout gh-pages
 
-          # Copy the corrected workflow and .nojekyll from main
-          git checkout main -- .github/workflows/pages-deploy.yml .nojekyll
+          # Copy the canonical workflow from main
+          git checkout main -- .github/workflows/pages-deploy.yml
 
-          git add .github/workflows/pages-deploy.yml .nojekyll
+          git add .github/workflows/pages-deploy.yml
           git diff-index --quiet HEAD -- || \
             git commit -m "fix: sync corrected pages-deploy workflow from main"
           git push origin gh-pages

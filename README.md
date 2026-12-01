@@ -1,96 +1,38 @@
 # abuxton.github.io
 
-The home for [abuxton.github.io](http://abuxton.github.io)
+Source for [blog.abcdevelopment.co.uk](https://blog.abcdevelopment.co.uk), a
+Jekyll site using the [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy)
+theme.
 
-## Overview
+## Branches
 
-This is a Jekyll-based static site hosted on GitHub Pages. The repository contains source files, Makefiles, and build configuration across multiple branches:
+| Branch | Holds | Work here when… |
+|--------|-------|-----------------|
+| **`gh-pages`** | The site source: `_posts/`, `_tabs/`, `_config.yml`, `Gemfile`, `Makefile`, assets | Writing posts or changing the site. Branch from `gh-pages` and open PRs against `gh-pages`. |
+| **`main`** (default) | The shared AI-agent environment (`.agents/`, `AGENTS.md`, `.github/copilot-instructions.md`, `skills-lock.json`) and the canonical workflow files | Changing agent skills/instructions or CI workflows. |
 
-- **`main`** – Development branch; source, Makefiles, Jekyll configuration
-- **`gh-pages`** – Published site (deployed via `make deploy-gh-pages`)
-- **`archive`** – Historical/archived site versions (optional backup)
+`gh-pages` is a *source* branch, not generated output. GitHub Pages is set to
+deploy from GitHub Actions: `pages-deploy.yml` checks out `gh-pages`, builds with
+Bundler, and publishes `_site`.
 
-## Quick Start
+## Workflows
 
-### Prerequisites
+- `pages-deploy.yml`: builds and deploys the site on every push to `gh-pages`
+  (or run it manually from the Actions tab). The copy on `main` is canonical
+  because manual runs need it on the default branch.
+- `sync-pages-workflow.yml`: copies `pages-deploy.yml` from `main` to
+  `gh-pages` when it changes, then dispatches a deploy.
+- `sync-agent-environment.yml`: keeps `AGENTS.md`,
+  `.github/copilot-instructions.md` and `skills-lock.json` identical on both
+  branches. Edit them on either branch.
 
-- Ruby (see `.ruby-version`)
-- Bundler
-- GNU Make
-
-### Setup
+## Writing a post
 
 ```bash
-git clone https://github.com/abuxton/abuxton.github.io.git
-cd abuxton.github.io
-git co -b feature/my-ghpages gh-pages
+git switch -c feature/my-post origin/gh-pages
 make bundle-install
+make new-post title="My Post"
+make jekyll-serve          # http://localhost:4000
 ```
 
-### Local Development
-
-Serve the site locally with livereload:
-
-```bash
-make jekyll-serve
-```
-
-Browse to `http://localhost:4000`
-
-## Common Tasks
-
-| Task | Command | Notes |
-|------|---------|-------|
-| Serve locally | `make jekyll-serve` | Livereload enabled |
-| Build site | `make jekyll-build` | Output to `_site/` |
-| Clean build | `make jekyll-clean` | Remove `_site/` |
-| New post | `make new-post title="My Title"` | Scaffolds `_posts/` file |
-| Deploy | `make deploy-gh-pages` | Build + push to gh-pages |
-| Show help | `make help-ruby` | Ruby/Bundler targets |
-
-## Project Structure
-
-```
-.
-├── _posts/                   # Blog posts
-├── _layouts/                 # Page templates
-├── _includes/                # Reusable components
-├── _site/                    # Built site (generated)
-├── assets/                   # CSS, JS, images
-├── common/bin/
-│   ├── ruby.mk              # Ruby/Bundler Makefile helpers
-│   └── jekyll.mk            # Jekyll/gh-pages Makefile helpers
-├── Gemfile                   # Ruby dependencies
-├── _config.yml               # Jekyll configuration
-├── .ruby-version             # Ruby version pinning
-└── README.md                 # This file
-```
-
-## Deployment
-
-Deploy to GitHub Pages:
-
-```bash
-make deploy-gh-pages
-```
-
-This:
-1. Builds the Jekyll site
-2. Pushes built content to the `gh-pages` branch
-3. Site goes live at [abuxton.github.io](http://abuxton.github.io)
-
-## Ruby & Bundler
-
-All commands run through the active Ruby environment (rbenv or rvm if available):
-
-```bash
-make ruby-info              # Show Ruby/Bundler versions
-make bundle-install         # Install Gemfile dependencies
-make run-rake TASK="foo"     # Run rake task
-make gem-install GEM="name"  # Install a gem
-```
-
-## License
-
-[Add license]
-
+Ruby is pinned in `.ruby-version` on `gh-pages` (managed with rbenv).
