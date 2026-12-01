@@ -139,6 +139,7 @@ The `ExternalSecret` reads each value from the legacy secret and builds a
 local Kubernetes `Secret`. I use the template to add a marker, so it is
 obvious later which secrets have been through the pipeline:
 
+{% raw %}
 ```yaml
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
@@ -171,6 +172,7 @@ spec:
         property: username
     # password and connection follow the same shape
 ```
+{% endraw %}
 
 Templating is where a migration usually gets interesting. You can rename keys,
 reshape a connection string, or add metadata without a transformation script.
