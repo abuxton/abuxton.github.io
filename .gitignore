@@ -1,8 +1,6 @@
 # Created by https://www.toptal.com/developers/gitignore/api/ruby,gem,jekyll
 # Edit at https://www.toptal.com/developers/gitignore?templates=ruby,gem,jekyll
 
-#!! ERROR: gem is undefined. Use list command to see defined gitignore types !!#
-
 ### Jekyll ###
 _site/
 .sass-cache/
