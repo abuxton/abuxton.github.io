@@ -74,7 +74,7 @@ Day 2's lesson has 24 steps in four parts: theory, build, code and save. The bui
 
 "Unplug the Pico" comes first, every time. A stray wire on a live board is how the magic smoke gets out, and you can't put it back in.
 
-<!-- TODO(Adam): how did the wiring actually go? First time, or a turned-round LED? A sentence or two here in your own words. -->
+And it went well. The instructions worked, the LED lit, and nobody had to google "what does burning plastic smell like". Having the Pi Hut's guide open next to the terminal turned out to be the real win: the steps told me what to do, and the photos told me I'd actually done it. That bit of reassurance is worth a lot when you're squinting at a breadboard before your first brew of the day.
 
 ## The code
 
