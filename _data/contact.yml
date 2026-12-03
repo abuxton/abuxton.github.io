@@ -1,0 +1,17 @@
+# Sidebar contact links for the Chirpy theme.
+# Icons from https://fontawesome.com/
+
+- type: github # Profile: https://github.com/<github.username>
+  icon: "fab fa-github"
+
+- type: source # This blog's source code
+  icon: "fas fa-code"
+  url: "https://github.com/abuxton/abuxton.github.io"
+
+- type: linkedin
+  icon: "fab fa-linkedin"
+  url: "https://www.linkedin.com/in/adambuxton"
+
+- type: rss
+  icon: "fas fa-rss"
+  noblank: true
