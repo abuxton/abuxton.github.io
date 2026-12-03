@@ -29,8 +29,8 @@ social:
 
 linkedin: adambuxton
 
-# Site avatar (place image in /assets/img/ and reference here)
-avatar: ""
+# Site avatar — served from the GitHub profile so it stays in sync
+avatar: "https://avatars.githubusercontent.com/u/1231167?v=4"
 
 # Table of contents on posts by default
 toc: true
@@ -66,7 +66,13 @@ jekyll-archives:
     category: /categories/:name/
     tag: /tags/:name/
 
-# Default front matter applied to all posts
+# Chirpy navigation tabs (About, Archives, Categories, Tags)
+collections:
+  tabs:
+    output: true
+    sort_by: order
+
+# Default front matter applied to all posts and tabs
 defaults:
   - scope:
       path: ""
@@ -75,6 +81,12 @@ defaults:
       layout: post
       comments: false
       toc: true
+  - scope:
+      path: ""
+      type: tabs
+    values:
+      layout: page
+      permalink: /:title/
 
 # Exclude from processing
 exclude:
@@ -93,4 +105,4 @@ exclude:
   - AGENTS.md
   - skills-lock.json
   - "*.sh"
-
+  - tmp/

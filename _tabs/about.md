@@ -5,7 +5,7 @@ icon: fas fa-info-circle
 order: 4
 ---
 
-![Profile Image]({{ site.url }}/{{ site.picture }})
+![Adam Buxton]({{ site.avatar }}){: width="160" .rounded-circle }
 
 <p>
 <strong><code>Digital</code></strong> ~ Involving or relating to the use of computer technology. Such as 'the digital revolution'. <a href='https://en.oxforddictionaries.com/definition/digital'>Oxford Eng.</a>
@@ -19,7 +19,7 @@ A keen <strong>technologist</strong>, passionate about new technology, DevOps pr
 
 Fortunate enough to travel the world through work and discuss these subjects and more over Coffee and code.
 
-See <a href="https://github.com/abuxton">https://github.com/abuxton</a> for more.
+See my <a href="https://github.com/abuxton">GitHub profile</a> for more, or browse <a href="https://github.com/abuxton/abuxton.github.io">the source for this blog</a>.
 </p>
 
 ```puppet
