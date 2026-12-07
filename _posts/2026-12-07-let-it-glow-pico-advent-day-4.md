@@ -24,7 +24,6 @@ The bar graph is a little black block with five rectangular windows. The network
 
 The value is printed on the body as a code. The first two digits are the number and the third is how many zeros to add, so `331` would be 33 with one zero: 330 Ω. The guide doesn't say what value is in the box, so the lesson tells you to read it off yours, which is more useful anyway.
 
-<!-- TODO(Adam): what code is printed on yours? -->
 
 **Why not one resistor for the lot?** This was the bit I'd never thought about. If all five LEDs shared one resistor on the ground wire, they'd share its current too. Light one segment and it's bright. Light five and each gets a fifth of the current, so the whole bar dims as it fills up. A bar graph that gets darker the fuller it is would be a strange sort of bar graph. With one resistor per LED, every segment gets the same current however many are on.
 
@@ -57,7 +56,6 @@ More wires means more chances for one of them to be loose, so the lesson has a n
 
 It's the electronics version of checking your Christmas tree lights before they go on the tree, rather than after.
 
-<!-- TODO(Adam): how did the build go? Did all five light on the wiggle test? -->
 
 ## The code
 
