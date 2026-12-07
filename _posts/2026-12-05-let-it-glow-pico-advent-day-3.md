@@ -59,8 +59,6 @@ The lesson's new favourite step comes *before* any program runs. Hold a button d
 
 If a pin reads `1` with nothing pressed, the button's in sideways or a wire's on the wrong leg. Ten seconds of checking saves twenty minutes of debugging a program that was never the problem.
 
-<!-- TODO(Adam): how did the wiring go? Did the buttons work first time, or did one go in sideways? -->
-
 ## The code
 
 Six activities from the guide, each adding one idea:
@@ -103,7 +101,7 @@ Then there's actual *bounce*. When the metal contacts inside the button meet, th
 
 ## The other extra: a reaction game
 
-Two buttons and an LED make a game. Red player, green player. After a random wait of two to five seconds the LED lights, and the first to press wins. Press too early and the other player gets the point.
+Two buttons and an LED make a game. Red player, green player. After a random wait of two to five seconds the LED lights, and the first to press wins. Press too early and the other player gets the point. A round looks something like this:
 
 ```text
 Get ready...
@@ -112,8 +110,6 @@ Score  Red 0  Green 1
 ```
 
 It brings in the `random` module, `time.ticks_ms()` for timing in milliseconds, and a little function that returns whoever's pressing. That's a lot for day three of a twelve-day calendar, and it's the first thing I've built that the rest of the house might actually want a go on.
-
-<!-- TODO(Adam): who did you play, and who won? The output above is illustrative; swap in a real one if you have it. -->
 
 ## Things that tripped me up
 
