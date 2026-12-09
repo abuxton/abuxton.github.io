@@ -3,7 +3,7 @@ layout: post
 title: "Let it Glow: Learning the Raspberry Pi Pico One Advent Box at a Time"
 date: 2026-12-01 08:10:05 +0000
 categories: [hardware, learning]
-tags: [raspberry-pi-pico, micropython, advent, christmas, do-nothing-scripting, claude-code, mpremote]
+tags: [raspberry-pi-pico, micropython, advent, christmas, do-nothing-scripting, claude-code, mpremote, raspberry-pi, pihut, advent2026]
 ---
 
 Most advent calendars have chocolate behind door number one. Mine has a microcontroller. I'm choosing to see this as personal growth rather than a cry for help.
@@ -38,6 +38,9 @@ The Pi Hut's daily guides are genuinely lovely: friendly, well illustrated and p
 ## Box one: meet the Pico
 
 First things first: the Pico isn't a tiny Raspberry Pi in the "plug in a keyboard and browse the web" sense. It's a microcontroller. There's no operating system and no desktop, and it runs exactly one program at a time, which makes it more focused than I've ever been. Inside is an RP2040 chip with two cores, 264 KB of RAM, 2 MB of flash and 26 GPIO pins to wire things to. The "H" means the headers come pre-soldered, which is a mercy, because my soldering looks like a pigeon's been at it.
+
+![A Raspberry Pi Pico H pushed into a half-size breadboard, with an arrow pointing at the pins seated in the holes](https://cdn.shopify.com/s/files/1/0176/3274/files/raspberry_pi_pico_fitted_to_breadboard.jpg?v=1697544186){: width="600" height="343" }
+_The Pico H seated in its breadboard, legs all the way in. Image: [The Pi Hut, Let it Glow Day 1: Let's Get Started](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-advent-calendar-day-1-lets-get-started)._
 
 Out of the box it doesn't speak Python. Getting it there is lesson one:
 
