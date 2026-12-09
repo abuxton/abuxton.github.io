@@ -57,6 +57,8 @@ As on Day 3, the lesson reads the inputs once before any program runs:
 
 If the answer's wrong, it's the wiring, and you've found out before blaming the code.
 
+And the build went really well. Mostly. One small wiring slip, which I'll come to, but the switch went in, the levers flicked, and the bar graph did as it was told.
+
 ## The code
 
 Six activities from the guide:
@@ -116,6 +118,10 @@ You found the secret number!
 Somewhere between 0 and 31 there's a secret number (it's `SECRET` in the file), and the bar graph has a little celebration when you find it. It's a Christmas cracker puzzle for people who own a breadboard.
 
 ## Things that tripped me up
+
+**I swapped switches 2 and 3.** Ten jumpers in a row, and I put two of them in each other's holes. GP5 and GP4 are next to each other on the Pico, pins 7 and 6, and switches 2 and 3 are next to each other on the breadboard, so it's an easy one to cross. The code was fine. It was just reading switch 3 when I'd flicked switch 2, and the other way round. So flick switch 2 and segment 3 lit up, which is a very confusing thing to see before your first brew.
+
+The fix was two wires: swap them back, then replay the steps. It was a proper bit of debugging, too. When the wrong thing lights up, the first question is "is it the code or the wiring?", and with a guide's code and a fresh build, the smart money's on the wiring. It's also exactly what the lesson's `--from` option is for: fix the circuit, then pick up where you left off instead of starting again from the top.
 
 **Nothing went missing this time.** On Days 3 and 4, when Claude fetched The Pi Hut's guide to build the lesson, the page was cut off partway and the code activities came from a summary. This time it read the rest of the page in a second pass and got all of it. So Day 5's activities follow the guide's own code, not a summary of it, and the README no longer carries the "check it against the guide" warning in quite such a loud voice.
 
