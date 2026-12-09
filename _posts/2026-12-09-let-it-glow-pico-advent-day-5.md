@@ -3,7 +3,7 @@ layout: post
 title: "Let it Glow, Day 5: Switches That Stay Put"
 date: 2026-12-09 08:51:47 +0000
 categories: [hardware, learning]
-tags: [raspberry-pi-pico, micropython, advent, christmas, do-nothing-scripting, claude-code, electronics]
+tags: [raspberry-pi-pico, micropython, advent, christmas, do-nothing-scripting, claude-code, electronics, raspberry-pi, pihut, advent2026]
 ---
 
 The 9th of December, box five. At the end of [Day 4]({% post_url 2026-12-07-let-it-glow-pico-advent-day-4 %}) I said a five-way DIP switch next to five LEDs made it fairly obvious where this was going. I was right, which doesn't happen often enough round here for me to let it pass without a mention. Five switches, five segments, and each switch gets a light of its own.
@@ -42,6 +42,9 @@ switch 3 ──► GP4 (pin 6)
 switch 4 ──► GP3 (pin 5)
 switch 5 ──► GP2 (pin 4)
 ```
+
+![Breadboard diagram of the Day 5 circuit: the DIP switch wired to the 3.3 V rail and to GP6 to GP2, next to the Day 4 bar graph](https://cdn.shopify.com/s/files/1/0176/3274/files/day_5_circuit_complete.jpg?v=1701433248){: width="600" height="343" }
+_Day 5 complete: the DIP switch, ten jumpers and the Day 4 bar graph. Image: [The Pi Hut, Let it Glow Day 5: Switch the DIP](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-5-switch-the-dip)._
 
 Two things to watch. First, there's a ground pin in the way again, at pin 8, so GP5 is pin 7. That's two days running the Pico has hidden a ground pin in the middle of a row I'm wiring, and I'm starting to take it personally. Second, it's ten jumpers: five to the Pico and five to the rail. The box only gives you five, so hang on to the ones you take off the buttons.
 

@@ -3,7 +3,7 @@ layout: post
 title: "Let it Glow, Day 2: One LED, One Resistor and a Folder I Shouldn't Have Moved"
 date: 2026-12-03 09:14:43 +0000
 categories: [hardware, learning]
-tags: [raspberry-pi-pico, micropython, advent, christmas, do-nothing-scripting, claude-code, electronics]
+tags: [raspberry-pi-pico, micropython, advent, christmas, do-nothing-scripting, claude-code, electronics, raspberry-pi, pihut, advent2026]
 ---
 
 It's the 3rd of December and I'm writing up Day 2. Before anyone sends a sympathy card: I'm not behind. The Let it Glow calendar has twelve boxes, and December has twenty-four days before Christmas, so I'm opening one every other day. On the days in between I've got a Star Wars advent calendar, because I'm a grown adult and that's the deal I've made with myself. Lights one day, a tiny plastic X-wing the next.
@@ -75,6 +75,9 @@ Day 2's lesson has 24 steps in four parts: theory, build, code and save. The bui
 "Unplug the Pico" comes first, every time. A stray wire on a live board is how the magic smoke gets out, and you can't put it back in.
 
 And it went well. The instructions worked, the LED lit, and nobody had to google "what does burning plastic smell like". Having the Pi Hut's guide open next to the terminal turned out to be the real win: the steps told me what to do, and the photos told me I'd actually done it. That bit of reassurance is worth a lot when you're squinting at a breadboard before your first brew of the day.
+
+![Breadboard diagram of the Day 2 circuit: the blocky LED and 100 ohm resistor at the top, wired to GP14 and GND on the Pico](https://cdn.shopify.com/s/files/1/0176/3274/files/Day_2_-_Full_Blocky_LED_breadboard_1.jpg?v=1699541768){: width="450" height="581" }
+_The whole Day 2 circuit: GP14, resistor, LED, GND. Image: [The Pi Hut, Let it Glow Day 2: Lighting LEDs](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-2-lighting-leds)._
 
 ## The code
 

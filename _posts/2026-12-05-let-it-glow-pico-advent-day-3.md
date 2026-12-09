@@ -3,7 +3,7 @@ layout: post
 title: "Let it Glow, Day 3: Two Buttons and Debouncing the Hard Way"
 date: 2026-12-05 08:19:16 +0000
 categories: [hardware, learning]
-tags: [raspberry-pi-pico, micropython, advent, christmas, do-nothing-scripting, claude-code, electronics]
+tags: [raspberry-pi-pico, micropython, advent, christmas, do-nothing-scripting, claude-code, electronics, raspberry-pi, pihut, advent2026]
 ---
 
 The 5th of December, and box three. The Star Wars calendar had its turn yesterday, so the LED from [Day 2]({% post_url 2026-12-03-let-it-glow-pico-advent-day-2 %}) has had a day off. It's been sat on the breadboard exactly where I left it, because the lesson told me in capitals to leave it there. For once I did as I was told.
@@ -46,6 +46,9 @@ Day 2's LED circuit stays where it is. On top of that:
 red (+) rail ──► green button ──► GP3 (pin 5)
 red (+) rail ──► red button   ──► GP2 (pin 4)
 ```
+
+![Breadboard diagram of the Day 3 circuit: two buttons across the centre gap, wired to the 3.3 V rail and to GP2 and GP3, next to the Day 2 LED](https://cdn.shopify.com/s/files/1/0176/3274/files/let_it_glow_day_3_circuit_complete_1.jpg?v=1699639137){: width="600" height="343" }
+_Day 3 complete: two buttons, the 3.3 V rail, and Day 2's LED still in place. Image: [The Pi Hut, Let it Glow Day 3: Incredible Inputs](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-3-incredible-inputs)._
 
 Each button gets 3.3 V on its top-left leg, and the bottom-right leg goes to its GP pin. Those two legs are diagonally opposite, so they're on different pairs inside the button, and they only connect when you press it.
 

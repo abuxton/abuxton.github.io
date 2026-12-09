@@ -3,7 +3,7 @@ layout: post
 title: "Let it Glow, Day 4: Five LEDs, One List and a Resistor With a Dot"
 date: 2026-12-07 10:19:45 +0000
 categories: [hardware, learning]
-tags: [raspberry-pi-pico, micropython, advent, christmas, do-nothing-scripting, claude-code, electronics]
+tags: [raspberry-pi-pico, micropython, advent, christmas, do-nothing-scripting, claude-code, electronics, raspberry-pi, pihut, advent2026]
 ---
 
 The 7th of December, box four, and the Star Wars calendar has had its turn again. At the end of [Day 3]({% post_url 2026-12-05-let-it-glow-pico-advent-day-3 %}) I said the LED was about to get four friends, plus a network resistor I'd have to look up. Well, the friends turned up, the original LED got sent back to its box, and I've looked the resistor up. It has a dot on it, and the dot matters.
@@ -40,6 +40,9 @@ GP9  (pin 12) ──► segment 5      (skip pin 13: it's GND)
 
 bar graph cathodes ──► network resistor ──► dot pin ──► GND (pin 18)
 ```
+
+![Breadboard diagram of the Day 4 circuit: the five-segment bar graph and network resistor wired to GP13 to GP9 and GND, with the Day 3 buttons alongside](https://cdn.shopify.com/s/files/1/0176/3274/files/Day_4_Circuit_-_complete_with_parts.jpg?v=1701355522){: width="600" height="343" }
+_Day 4 complete: the bar graph, the network resistor and six jumpers. Image: [The Pi Hut, Let it Glow Day 4: Brilliant Bar Graphs](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-4-brilliant-bar-graphs)._
 
 The bar graph straddles the centre gap with the flat corner at the bottom. The network resistor goes below it, each pin sharing a lane with a cathode leg, except the dot pin, which hangs off the end in a lane of its own. Then it's six jumpers, which happens to be exactly what's in the box.
 
