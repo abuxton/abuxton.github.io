@@ -17,6 +17,9 @@ The 11th of December, and we're halfway. Box six of twelve. At the end of [Day 5
 
 They look like ordinary LEDs that have been at the mince pies: chunky, milky-white and with four legs instead of two.
 
+![Box 06 open on the desk in front of the Let it Glow calendar, with today's two LEDs and jumper wires in a bag, and Day 5's bar graph and DIP switch circuit still on the breadboard](/assets/img/posts/let-it-glow-day-6/box-six-and-calendar.jpg){: width="450" height="600" }
+_Box six, open. Behind it, the calendar and the boxes still to come. On the breadboard, Day 5's circuit, about five minutes from being taken apart._
+
 ## Clear the board
 
 For the first time, the lesson starts by taking everything *out*. The bar graph, the network resistor, the DIP switch, every jumper wire, even the 3.3 V rail wire that's been there since Day 3. They all go back in their boxes, and only the Pico stays. It felt a bit like taking the decorations down on the sixth of December, but a clean board for a new kind of part makes sense.
@@ -92,7 +95,13 @@ GRBled.write()
 
 `fill()` sets the colour, but nothing happens until `write()` sends it down the wire. Forget `write()` and you'll sit there wondering why the LED's ignoring you. The guide's first challenge is to change 255 to 10, and it's worth doing, because at full brightness a 10 mm LED a foot from your face is a lot before breakfast.
 
-After that, the lists from Day 4 come back: put the colours in a list and loop through them. The fade uses `range(255)` to count up and `reversed(range(255))` to count down, with a 5 ms pause between steps so it looks smooth. The last activity wires up the second LED and passes the light from one to the other.
+After that, the lists from Day 4 come back: put the colours in a list and loop through them. Here's that one running on my desk, with the code on the screen behind it:
+
+{% include embed/video.html src='/assets/img/posts/let-it-glow-day-6/colour-cycle.mp4' poster='/assets/img/posts/let-it-glow-day-6/colour-cycle-poster.jpg' title='Activity 3 cycling through the colours. Warning: fast flashing light.' %}
+
+And yes, it works. I've tested it, which after reading that red is `(0, 255, 0)` is more than I'd have bet on.
+
+The fade uses `range(255)` to count up and `reversed(range(255))` to count down, with a 5 ms pause between steps so it looks smooth. The last activity wires up the second LED and passes the light from one to the other.
 
 ## The extras
 
