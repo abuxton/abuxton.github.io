@@ -2,7 +2,7 @@
 layout: post
 title: "Jensen Huang is Wrong About 500k Token Engineers"
 date: 2026-03-21 15:07:28 +0000
-categories: [engineering, ai, shadow-engineering]
+categories: [engineering, ai]
 tags: [ai, llm, tokens, jensen-huang, nvidia, shadow-engineering, engineering-culture, individual-contributor]
 ---
 

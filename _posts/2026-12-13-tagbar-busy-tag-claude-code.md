@@ -2,8 +2,8 @@
 layout: post
 title: "TagBar: Replacing the Busy Tag App With My Own, Built With Claude Code"
 date: 2026-12-13 09:00:00 +0000
-categories: [development, hardware, agents]
-tags: [busy-tag, macos, swift, swiftui, homebrew, esp32, firmware, claude-code, status-light]
+categories: [development, hardware]
+tags: [busy-tag, macos, swift, swiftui, homebrew, esp32, firmware, claude-code, status-light, agents]
 image:
   path: /assets/img/posts/tagbar-busy-tag/Screenshot-final-ui.png
   alt: The TagBar panel, with status buttons, colour swatches, pictures on the tag and automation settings

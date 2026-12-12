@@ -3,6 +3,7 @@
 #   make jekyll-build
 #   make jekyll-serve JEKYLL_OPTS="--drafts"
 #   make new-post title="My Title" slug="my-slug"
+#   make new-post title="My Title" categories="ai, development" tags="agents, claude-code"
 #   make new-post title="My Title" agent="GitHub Copilot" agent_url="https://github.com/features/copilot"
 # https://github.com/krisnova/Makefile/blob/main/Makefile
 
@@ -58,10 +59,10 @@ jekyll-preview: ## Preview built site in default browser
 	@open "$(SITE_DIR)/index.html" || true
 
 # Create a new post:
-# make new-post title="My Title" [slug="my-slug"] [layout="post"] [agent="Agent"] [agent_url="https://..."]
+# make new-post title="My Title" [slug="my-slug"] [layout="post"] [categories="main, sub"] [tags="a, b"] [agent="Agent"] [agent_url="https://..."]
 new-post: ## Create a post. AI co-authors require agent and agent_url.
 	@if [ -z "$(title)" ]; then \
-	  echo "Usage: make new-post title=\"My Title\" [slug=\"my-slug\"] [layout=\"post\"] [agent=\"Agent\" agent_url=\"https://...\"]"; \
+	  echo "Usage: make new-post title=\"My Title\" [slug=\"my-slug\"] [layout=\"post\"] [categories=\"main, sub\"] [tags=\"a, b\"] [agent=\"Agent\" agent_url=\"https://...\"]"; \
 	  exit 1; \
 	fi
 	@if { [ -n "$(agent)" ] && [ -z "$(agent_url)" ]; } || { [ -z "$(agent)" ] && [ -n "$(agent_url)" ]; }; then \
@@ -76,7 +77,7 @@ new-post: ## Create a post. AI co-authors require agent and agent_url.
 	if [ -e "$$filename" ]; then \
 	  echo "Post exists: $$filename"; \
 	else \
-	  { echo "---"; echo "layout: $$layout"; echo "title: \"$(title)\""; echo "date: $$(date -u +"%Y-%m-%d %H:%M:%S %z")"; echo "categories: [blog]"; echo "tags: []"; echo "---"; echo ""; if [ -n "$(agent)" ]; then echo "> 🤖 **AI co-author:** [$(agent)]($(agent_url))"; echo ""; fi; } > "$$filename"; \
+	  { echo "---"; echo "layout: $$layout"; echo "title: \"$(title)\""; echo "date: $$(date -u +"%Y-%m-%d %H:%M:%S %z")"; echo "categories: [$(categories)]"; echo "tags: [$(tags)]"; echo "---"; echo ""; if [ -n "$(agent)" ]; then echo "> 🤖 **AI co-author:** [$(agent)]($(agent_url))"; echo ""; fi; } > "$$filename"; \
 	  echo "Created $$filename"; \
 	fi
 

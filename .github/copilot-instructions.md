@@ -48,7 +48,7 @@ make ruby-info
 
 Always use `bundle exec` (or `make` targets) rather than calling `jekyll` directly — the Makefile handles this automatically via `with_bundle`.
 
-Ruby version is pinned to **3.3.7** in `.ruby-version`. The Makefile auto-detects `rbenv` or `rvm` and activates the correct version.
+Ruby version is pinned to **3.3.13** in `.ruby-version`. The Makefile auto-detects `rbenv` or `rvm` and activates the correct version.
 
 ## Creating New Posts
 
@@ -56,6 +56,8 @@ Ruby version is pinned to **3.3.7** in `.ruby-version`. The Makefile auto-detect
 make new-post title="My Post Title"
 # With an explicit slug:
 make new-post title="My Post Title" slug="my-post-slug"
+# With categories and tags (comma-separated; empty arrays if omitted):
+make new-post title="My Post Title" categories="ai, development" tags="agents, claude-code"
 # With an AI co-author attribution:
 make new-post title="My Post Title" agent="GitHub Copilot" agent_url="https://github.com/features/copilot"
 ```
@@ -69,7 +71,6 @@ block that must remain in the post.
 - `_config.yml` — site-wide settings (title, Chirpy options, plugins, etc.)
 - `_posts/` — blog posts as Markdown with Jekyll front matter
 - `_tabs/` — Chirpy navigation tab pages: `about.md`, `archives.md`, `categories.md`, `tags.md`
-- `404.html` — custom 404 page
 - `CNAME` — sets the custom domain for GitHub Pages
 - `common/` — shared Makefile library (not site content):
   - `common/mk/core.mk` — entry point; includes the three mk modules below

@@ -2,8 +2,8 @@
 layout: post
 title: "Open Source Has a Bot Problem"
 date: 2026-04-21 15:36:55 +0000
-categories: [open-source, ai, engineering-culture]
-tags: [open-source, bots, ai, agents, contributors, maintainers, github, automation]
+categories: [open-source, ai]
+tags: [open-source, bots, ai, agents, contributors, maintainers, github, automation, engineering-culture]
 ---
 
 The Glama team published a piece in march titled [Open Source Has a Bot Problem](https://glama.ai/blog/2026-03-19-open-source-has-a-bot-problem) and it landed with me. Not because it said anything I didn't already suspect, but because it said it clearly and with receipts.

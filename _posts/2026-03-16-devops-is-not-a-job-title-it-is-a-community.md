@@ -2,8 +2,8 @@
 layout: post
 title: "DevOps is not a job title, it is a community"
 date: 2026-03-16 15:08:49 +0000
-categories: [devops, community, engineering-culture]
-tags: [devops, roadmap, community, capabilities, communication, responsibilities]
+categories: [devops, community]
+tags: [devops, roadmap, community, capabilities, communication, responsibilities, engineering-culture]
 ---
 
 [roadmap.sh](https://roadmap.sh) is one of those resources that has quietly become genuinely useful. Community-driven, open source, and surprisingly honest about the complexity of modern engineering roles. The [DevOps roadmap](https://roadmap.sh/devops) in particular is worth bookmarking — not because it tells you what to learn, but because it shows you how much there is to know, and in roughly what order it starts to matter.

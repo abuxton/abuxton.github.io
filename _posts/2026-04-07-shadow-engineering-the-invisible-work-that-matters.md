@@ -2,7 +2,7 @@
 layout: post
 title: "Shadow Engineering: The Invisible Work That Holds Organisations Together"
 date: 2026-04-07 17:34:54 +0000
-categories: [engineering, community, shadow-engineering, enablement]
+categories: [engineering, community]
 tags: [shadow-engineering, ghost-engineering, enablement, community, devops, engineering-culture, mentoring, knowledge-sharing]
 ---
 
