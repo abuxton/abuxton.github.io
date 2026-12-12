@@ -8,7 +8,7 @@ This is a Jekyll-based personal blog hosted on GitHub Pages at `blog.abcdevelopm
 - Jekyll static site generator
 - Chirpy theme (`cotes2020/jekyll-theme-chirpy` v7.x)
 - GitHub Pages hosting, built and deployed by GitHub Actions
-- Ruby 3.3.7 (pinned in `.ruby-version`)
+- Ruby 3.3.13 (pinned in `.ruby-version`)
 - Makefile-based task automation
 
 **Key Commands:**
@@ -80,7 +80,8 @@ consistent:
 
 ```bash
 # A post written without an AI co-author
-make new-post title="My Post Title" slug="my-post-slug"
+make new-post title="My Post Title" slug="my-post-slug" \
+  categories="development, terraform" tags="vault, agents"
 
 # A post co-authored with an AI agent
 make new-post title="My Post Title" \
@@ -90,6 +91,10 @@ make new-post title="My Post Title" \
 
 For every post co-authored by an AI agent, pass both `agent` and `agent_url`.
 The scaffold adds a visible `🤖` attribution block as the post footer.
+
+`categories` and `tags` are optional comma-separated lists. Without them the
+scaffold writes empty arrays: fill them in before publishing, reusing existing
+categories where possible.
 
 Keep that block in the published post, name the agent accurately, and point
 to an authoritative agent or provider URL. Do not add the block to posts that
@@ -113,8 +118,9 @@ tags: [tag1, tag2, tag3]
 ---
 ```
 
-Use a maximum of two category levels for Chirpy. Both `categories` and
-`tags` must be YAML arrays.
+Use a maximum of two category levels for Chirpy: it only reads the first two
+(top level and sub-category). Put any further topics in `tags`. Both
+`categories` and `tags` must be YAML arrays.
 
 ### Code Blocks
 
