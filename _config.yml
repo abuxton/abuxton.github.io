@@ -54,6 +54,20 @@ plugins:
   - jekyll-sitemap
   - jekyll-seo-tag
 
+# Chirpy's code-block styles expect Rouge's line-number table markup:
+# td.rouge-code carries the left and right padding. Without these options
+# Chirpy strips the <pre> wrapper, which collapses newlines and indentation.
+kramdown:
+  footnote_backlink: "&#8617;&#xfe0e;"
+  syntax_highlighter: rouge
+  syntax_highlighter_opts: # https://github.com/rouge-ruby/rouge#full-options
+    css_class: highlight
+    span:
+      line_numbers: false
+    block:
+      line_numbers: true
+      start_line: 1
+
 # jekyll-archives powers the /categories/ and /tags/ pages
 jekyll-archives:
   enabled:
