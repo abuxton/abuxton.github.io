@@ -93,3 +93,9 @@ tags: [tag1, tag2, tag3]
 ```
 
 Use `layout: post` for blog entries. Chirpy renders `categories` as a breadcrumb (max 2 recommended) and `tags` as clickable taxonomy links. Both must be YAML arrays.
+
+## Code Blocks
+
+Write code as fenced Markdown blocks with a language identifier (` ```bash `, ` ```hcl `, ` ```python `, ` ```text `). Never hand-write `<pre>`, `<pre class="code-block">` or `<div class="highlight">` HTML in posts: it bypasses Rouge and Chirpy's styling.
+
+If code blocks lose line breaks, indentation or padding, fix `_config.yml`, not the post. Chirpy requires the `kramdown:` block with `syntax_highlighter_opts.block.line_numbers: true`; without it the theme strips the `<pre>` wrapper from every code block. Verify with `make jekyll-build`.

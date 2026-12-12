@@ -116,6 +116,22 @@ tags: [tag1, tag2, tag3]
 Use a maximum of two category levels for Chirpy. Both `categories` and
 `tags` must be YAML arrays.
 
+### Code Blocks
+
+Write code as fenced Markdown blocks with a language identifier, for example
+` ```bash `, ` ```hcl `, ` ```python ` or ` ```text `. Rouge highlights them
+and Chirpy adds the padding, line numbers, language label and copy button.
+
+- Never hand-write HTML code blocks such as `<pre>`, `<pre class="code-block">`
+  or `<div class="highlight">` in a post. They bypass Rouge and render without
+  the theme's styling.
+- If code blocks lose line breaks, indentation or padding, do not patch the
+  post. Check the `kramdown:` block in `_config.yml`: Chirpy needs
+  `syntax_highlighter_opts.block.line_numbers: true`, and without it the theme
+  strips the `<pre>` wrapper from every code block on the site.
+- After changing code blocks or `_config.yml`, run `make jekyll-build` and
+  check the post in `make jekyll-serve`.
+
 ## Available Skills
 
 This repository includes specialized skills for various tasks. Skills are available in `.agents/skills/` during development and can be deployed to `~/.agents/skills/` for system-wide access.
