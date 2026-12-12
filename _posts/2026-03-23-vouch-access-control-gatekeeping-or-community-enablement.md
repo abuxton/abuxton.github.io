@@ -2,8 +2,8 @@
 layout: post
 title: "Vouch: Gatekeeping or Community Enablement in an AI-Saturated World?"
 date: 2026-03-23 11:09:27 +0000
-categories: [open-source, community, ai, engineering-culture]
-tags: [vouch, trust, open-source, ai, community, access-control, ghostty, mitchellh]
+categories: [open-source, community]
+tags: [vouch, trust, open-source, ai, community, access-control, ghostty, mitchellh, engineering-culture]
 ---
 
 [Vouch](https://github.com/mitchellh/vouch) is a community trust management system by Mitchell Hashimoto — yes, the HashiCorp co-founder, the person who gave us Vagrant, Terraform, and a bunch of other tools that became industry furniture. He has gone back to open source with [Ghostty](https://github.com/ghostty-org/ghostty), his terminal emulator, and Vouch was born out of the problems he encountered managing contributions to that project. It is currently experimental. It is also, I think, an honest and interesting response to a real problem.

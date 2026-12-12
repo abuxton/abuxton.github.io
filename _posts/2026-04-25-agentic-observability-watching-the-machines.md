@@ -2,8 +2,8 @@
 layout: post
 title: "Agentic Observability: Watching the Machines That Work for You"
 date: 2026-04-25 08:28:12 +0000
-categories: [ai, engineering, observability, agents]
-tags: [ai-agents, observability, copilot, claude, openai, codex, langfuse, phoenix, gridwatch, llmops, metrics, dashboards]
+categories: [ai, engineering]
+tags: [ai-agents, observability, copilot, claude, openai, codex, langfuse, phoenix, gridwatch, llmops, metrics, dashboards, agents]
 ---
 
 There is a particular kind of irony in the current state of AI-assisted development. We have built AI agents that work on our behalf — writing code, reviewing pull requests, researching problems, running pipelines — and yet we have almost no systematic way to watch what they are doing. We can see the output. We rarely see the process.

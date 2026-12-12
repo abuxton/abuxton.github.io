@@ -2,8 +2,8 @@
 layout: post
 title: "tf-slate: Building a Terraform State Finder for the Age of Agents"
 date: 2026-05-02 20:00:00 +0000
-categories: [development, terraform, ai, tools]
-tags: [terraform, go, state-management, ai-agents, infrastructure-as-code, cli, tui, open-source, state-sprawl]
+categories: [development, terraform]
+tags: [terraform, go, state-management, ai-agents, infrastructure-as-code, cli, tui, open-source, state-sprawl, ai, tools]
 ---
 
 There is a repository I built called [tf-slate](https://github.com/abuxton/tf-slate). It is a Go CLI that walks a filesystem looking for Terraform state files, summarises what it finds, and drops you into an interactive terminal where you can inspect, list, or destroy resources — or just open a shell in the directory and get on with your day.

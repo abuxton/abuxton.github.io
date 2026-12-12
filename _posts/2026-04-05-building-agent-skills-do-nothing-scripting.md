@@ -2,8 +2,8 @@
 layout: post
 title: "Building Agent Skills: Do-Nothing Scripting and Gradual Automation"
 date: 2026-04-05 16:10:13 +0000
-categories: [development, automation, agents]
-tags: [skills, do-nothing-scripting, automation, github-copilot, go, bash, agentskills]
+categories: [development, automation]
+tags: [skills, do-nothing-scripting, automation, github-copilot, go, bash, agentskills, agents]
 ---
 
 There is a repository I have been quietly building called [abuxton/Skills](https://github.com/abuxton/Skills). It is a collection of agent skills — instruction files for coding agents like GitHub Copilot — built following the [agentskills.io specification](https://agentskills.io/specification) and published via npm as `@abuxton/skills`. This post is an attempt to document where it came from, where it is now, and one particular skill that I find genuinely interesting: `do-nothing-scripting`.

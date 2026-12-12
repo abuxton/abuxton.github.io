@@ -2,7 +2,7 @@
 layout: post
 title: "Using HashiCorp Packer to Build a Private Docker Registry"
 date: 2026-06-14 19:00:00 +0000
-categories: [development, docker, terraform]
+categories: [development, docker]
 tags: [packer, hashicorp, docker-registry, private-registry, terraform, aws, infrastructure]
 ---
 
