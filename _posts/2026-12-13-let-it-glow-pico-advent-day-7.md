@@ -96,7 +96,7 @@ GP5 was healthy. GP2 read `0` even with the pull-up trying to lift it, so someth
 
 **Step five: unplug it and look.** And there it was. LED 1 was in back to front. Its legs ran 4-3-2-1 instead of 1-2-3-4. That meant its GND leg wasn't connected to anything, and the GP2 data wire was going into its 5 V leg instead of its data-in leg. An LED with no ground can't light. And a pin wired into an unpowered LED's 5 V leg reads as being tied low.
 
-I'm not sure exactly when it got turned round. My best guess is while I was working round it to fit the slider. I'm also the person who wrote "find the longest leg" in Friday's post. The longest leg is second from the left. I had it second from the right.
+I know exactly how it happened, too. I'd knocked it out picking up the board to start today's activities, and put it back in the wrong way round. I'm also the person who wrote "find the longest leg" in Friday's post. The longest leg is second from the left. I had it second from the right.
 
 Turned round, plugged back in, and the pin check came back `1` then `0` for both pins. Then both LEDs lit: red and blue, exactly as asked. Day 7 ran start to finish after that.
 
