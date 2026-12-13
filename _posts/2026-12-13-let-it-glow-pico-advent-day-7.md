@@ -71,6 +71,21 @@ The guide works through an example: 40249 times 0.00389 is 156.6, which rounds t
 
 The extras: a dimmer that averages several readings and has a "dead zone" at each end, so it really does turn off and doesn't twitch; a colour dial that sweeps both LEDs round the rainbow; and a cross-fade, where one LED brightens as the other dims.
 
+### A slider for sound
+
+Once the slider made sense to me, my first thought was a volume knob. That's what a potentiometer is on an old radio or an amp: turn it and the sound gets louder or quieter. So I wondered what it could do for sound here, and that turned into one more extra, [`08_theremin.py`](https://github.com/abuxton/pihut-advent/blob/main/day07/08_theremin.py).
+
+It turns out the slider is better at *pitch* than volume, at least on a Pico. On a radio, the potentiometer sits in the path of the audio signal itself and divides it down, exactly like it divides the 3.3 V here. The Pico doesn't make an audio signal. It makes sound by switching a pin on and off very quickly with PWM, the same trick as Day 2's fading LED. How *fast* it switches is the note you hear. How long each pulse stays on changes the loudness a little, but it changes the sound too, so it makes a poor volume control. So the script uses the slider the way a theremin does: slide up and the note rises from a low 200 Hz hum to a 2000 Hz squeak.
+
+```python
+buzzer.freq(LOW_HZ + reading * (HIGH_HZ - LOW_HZ) // 65535)
+buzzer.duty_u16(32768)   # on half the time: a square wave, the loudest tone
+```
+
+That's Activity 3's scaling again, with a frequency where the brightness used to be.
+
+The catch: the Pico H has no speaker, and nothing in the calendar makes a sound. It needs a *passive* piezo buzzer, which will play whatever note it's sent. An *active* buzzer only beeps at one fixed pitch. The wiring is GP15 to one leg and GND to the other. I'm not wiring one up this time, so this one is **untested**: the code's there, and the lesson lets you skip the step. If you've got a buzzer in a drawer, I'd love to know if it squeaks.
+
 ## The debugging bit
 
 So: the slider worked. The numbers climbed and fell exactly as they should. And the LEDs did nothing.
@@ -120,6 +135,7 @@ Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/t
 
 - [The Pi Hut: Day 7 – Time to Slide](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-7-time-to-slide)
 - [abuxton/pihut-advent, Day 7](https://github.com/abuxton/pihut-advent/tree/main/day07)
+- [MicroPython docs: machine.PWM](https://docs.micropython.org/en/latest/library/machine.PWM.html)
 - [Let it Glow, Day 6: Colour at Last, Just Not in the Order I Expected]({% post_url 2026-12-11-let-it-glow-pico-advent-day-6 %})
 - [Let it Glow, Day 3: Two Buttons and Debouncing the Hard Way]({% post_url 2026-12-05-let-it-glow-pico-advent-day-3 %})
 - [MicroPython docs: machine.ADC](https://docs.micropython.org/en/latest/library/machine.ADC.html)
