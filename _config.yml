@@ -29,6 +29,12 @@ social:
 
 linkedin: adambuxton
 
+# Site-wide author: jekyll-seo-tag adds it to every post's BlogPosting
+# JSON-LD as a Person, so AI answer engines can tie posts to their author.
+author:
+  name: Adam Buxton
+  url: https://github.com/abuxton
+
 # Site avatar — served from the GitHub profile so it stays in sync
 avatar: "https://avatars.githubusercontent.com/u/1231167?v=4"
 
