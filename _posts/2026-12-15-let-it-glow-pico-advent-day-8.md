@@ -100,6 +100,8 @@ Three of my own, two of them using the slider the guide left in:
 - **`10_slider_speed.py`:** the slider sets how fast a light spins round, with a dim tail behind it. One new trick here: `% 12` wraps the LED number back to 0 after 11, so the light goes round and round without an `if`.
 - **`11_slider_gauge.py`:** Day 4's bar graph, but round. The slider lights 0 to 12 LEDs, green, then amber, then red. It reuses Day 7's averaging and dead zones, so it really does reach 0 and 12.
 
+The slider ones were my favourite part of the day. Sliding up to light more of the ring, or to turn it brighter, feels like a proper control, not a demo. And it made me realise how versatile the ring is. Twelve LEDs in a circle can be a clock, a gauge, a progress bar, a spinner or just a pretty light, and the code hardly changes between them. I've already got a project in mind for after the calendar: a physical social meter, with the ring as the display and a small hardware controller to drive it. More on that if it gets built.
+
 ## What's next
 
 The guide says to leave the circuit as it is and that Day 9's instructions come with the box. The README says it's a temperature and humidity sensor. After eight days of lights, something that measures the room sounds like a nice change, and in December in the North I already know roughly what it'll say.
