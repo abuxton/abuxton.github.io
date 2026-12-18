@@ -9,60 +9,70 @@ image:
   alt: The Obsidian graph of the HashiCorp docs brain, with each product's notes clustered in its own colour
 ---
 
-I wanted a HashiCorp brain. Not a chatbot, a brain: every page of the HashiCorp docs as plain Markdown notes, linked together, that I can browse in [Obsidian](https://obsidian.md) and that an agent can read without guessing. Terraform, Vault, Consul, Nomad, Packer, Boundary, HCP, the lot, across Community, Enterprise and HCP editions, latest version only. And I was not going to maintain it by hand. If it couldn't be rebuilt from upstream with one command, it wasn't worth having.
+I wanted a HashiCorp brain. Not a chatbot, and definitely not another tab with developer.hashicorp.com open in it next to the other eleven. A brain: every page of the HashiCorp docs as plain Markdown, linked together, that I can poke around in [Obsidian](https://obsidian.md) and that an agent can read instead of confidently making things up about Vault namespaces. Terraform, Vault, Consul, Nomad, Packer, Boundary, HCP, the lot. Community, Enterprise and HCP editions. Latest version only.
 
-On Thursday morning I asked [Claude Code](https://claude.com/claude-code) for a plan. By Friday lunchtime I had [obsidian-vault-hashicorp](https://github.com/abuxton/obsidian-vault-hashicorp), a vault of 5,749 notes that builds in under a minute, and the generic parts of it had already been pulled out into a separate toolkit, [docsbrain](https://github.com/abuxton/obsidian-vault-docsbrain), that can do the same for other documentation sets. Ideation, implementation, then stepping back and refactoring, in about four hours of actual development. That's the bit that still surprises me.
+One rule, set before anything else: I am not maintaining it. I've hand-curated enough wikis in my time to know exactly how that ends, which is six months later with a page called `OLD - do not use (2)`. If it can't be rebuilt from upstream with one command, it isn't worth having.
+
+So on Thursday morning I asked [Claude Code](https://claude.com/claude-code) for a plan. By Friday lunchtime I had [obsidian-vault-hashicorp](https://github.com/abuxton/obsidian-vault-hashicorp), 5,749 notes that rebuild in under a minute, *and* the reusable bits had already been ripped out into their own toolkit, [docsbrain](https://github.com/abuxton/obsidian-vault-docsbrain). Idea, build, step back, refactor. About four hours of actual development, on a Friday, which my own GitHub profile describes as sacred. So much for that.
+
+I'll be honest: the speed is the bit that's stuck with me. Not the typing speed, I've seen agents type fast before. The speed of getting from "I wonder if" to "right, that's working, now what's wrong with how it's shaped?"
 
 ![The Obsidian graph of the HashiCorp docs brain, with each product's notes clustered in its own colour](/assets/img/posts/hashicorp-docs-brain/graph.png)
-_The graph, coloured by product. Generated from [hashicorp/web-unified-docs](https://github.com/hashicorp/web-unified-docs), © HashiCorp, Inc., licensed under the [Business Source License 1.1](https://github.com/hashicorp/web-unified-docs/blob/main/LICENSE)._
+_The finished article, coloured by product. Prettier than it has any right to be. Generated from [hashicorp/web-unified-docs](https://github.com/hashicorp/web-unified-docs), © HashiCorp, Inc., licensed under the [Business Source License 1.1](https://github.com/hashicorp/web-unified-docs/blob/main/LICENSE)._
 
-## Has anyone done this already?
+## Surely someone's done this already?
 
-The first thing I asked for wasn't code. It was a look round GitHub for anyone who'd already built an Obsidian vault from the HashiCorp docs. Nobody had. The nearest neighbours sit alongside it rather than overlapping:
+That was the first question, before a line of code. I asked for a proper look round GitHub, because there's nothing more embarrassing than spending a day building something that's sat there with 2,000 stars the whole time.
 
-- [hashicorp/terraform-mcp-server](https://github.com/hashicorp/terraform-mcp-server) covers the registry and live HCP Terraform data, but doesn't search the product docs.
-- [hashicorp/agent-skills](https://github.com/hashicorp/agent-skills) covers how agents should write Terraform and Packer.
+Nobody had. The nearest neighbours sit alongside it rather than on top of it:
+
+- [hashicorp/terraform-mcp-server](https://github.com/hashicorp/terraform-mcp-server) does the registry and live HCP Terraform data, but doesn't search the product docs.
+- [hashicorp/agent-skills](https://github.com/hashicorp/agent-skills) teaches agents how to write Terraform and Packer.
 - Karpathy's [LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) and [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian) are good models for laying out a vault for agents: an index note and an `AGENTS.md`.
 
-There was no off-the-shelf converter from HashiCorp's MDX docs to a vault, so the importer had to be custom. I answered six questions (who it's for, which products, which versions, how it stays fresh, how much curation, what I already had), got a four-step plan back, and left it overnight.
+And nothing that turns HashiCorp's MDX into a vault, so custom it was. I answered six scoping questions, got a four-step plan back, and, in a rare show of restraint, left it overnight.
 
-## What web-unified-docs actually looks like
+## What's actually in web-unified-docs
 
-[hashicorp/web-unified-docs](https://github.com/hashicorp/web-unified-docs) is the source of developer.hashicorp.com. It's big: about 84,000 `.mdx` files, because it keeps *every* version of every product under `content/<product>/<version>/`. The useful discoveries were:
+[hashicorp/web-unified-docs](https://github.com/hashicorp/web-unified-docs) is the source of developer.hashicorp.com, and it is not small. About 84,000 `.mdx` files, because it keeps *every* version of every product under `content/<product>/<version>/`. Nobody wants Vault 1.4 docs in their brain. Least of all an agent that'll happily quote them at you.
 
-- **The site already knows which version is latest.** Its own build scripts work that out, so the importer does it the same way rather than inventing a rule.
-- **The sidebars are data.** Each product's navigation lives in JSON files, which makes them ready-made hub notes.
-- **Links are site URLs.** `/vault/docs/secrets/kv` in a page maps straight to a note at `vault/docs/secrets/kv.md`, so turning links into wikilinks is a lookup, not guesswork.
-- **It's MDX, not Markdown.** Partials pulled in with `@include`, and JSX components like `<Tabs>` and `<Note>` that Obsidian has never heard of. Those get resolved or flattened into plain Markdown and callouts.
+The good news was that HashiCorp had already done most of the hard thinking:
 
-## Friday morning: the importer
+- **The site knows which version is latest.** Its own build scripts work it out, so the importer does it the same way rather than me inventing a clever rule and getting it wrong.
+- **The sidebars are data.** Each product's navigation is JSON, which makes it a ready-made set of hub notes.
+- **Links are site URLs.** `/vault/docs/secrets/kv` maps straight to a note at `vault/docs/secrets/kv.md`, so turning links into wikilinks is a lookup, not guesswork.
+- **It's MDX, not Markdown.** Partials via `@include`, and JSX components like `<Tabs>` and `<Note>` that Obsidian has never heard of and wouldn't thank you for. They get resolved or flattened into Markdown and callouts.
 
-I attached an empty repo and said go. Eighteen minutes later [PR 1](https://github.com/abuxton/obsidian-vault-hashicorp/pull/1) was up: a Python package called `hcbrain` that clones web-unified-docs, picks the latest version of each product, converts every page, and writes the vault. 5,749 notes across 12 products, in about 30 seconds.
+## Friday morning, before the coffee went cold
 
-Then came the first decision that was mine to make. The generated notes are about 60 MB, and HashiCorp's docs are under the [Business Source License 1.1](https://github.com/hashicorp/web-unified-docs/blob/main/LICENSE). Commit them to a public repo, or not? Not. The repo holds the tooling, which is MIT, and everyone builds their own vault locally. That rule survived everything that came after.
+I attached an empty repo and said crack on. First job, apparently, was pointing out that my local folder was called `obsidian-hashicorp-vault` and the repo was `obsidian-vault-hashicorp`. That one's on me. I said I'd fix it later. Reader, it did get fixed. Eventually.
 
-The next couple of hours went in small, quick PRs:
+Eighteen minutes after that, [PR 1](https://github.com/abuxton/obsidian-vault-hashicorp/pull/1) was up: a Python package called `hcbrain` that clones web-unified-docs, picks the latest version of each product, converts every page and writes the vault. 5,749 notes across 12 products in about 30 seconds.
 
-- **uv and a thin Makefile** ([PR 2](https://github.com/abuxton/obsidian-vault-hashicorp/pull/2)). I asked what it would use to orchestrate the project. The answer was both, each doing one job: uv for Python and dependencies, `make` as the front door so people and agents only need to remember `make setup` and `make sync`. No tox, no nox, no just.
-- **The organiser** ([PR 4](https://github.com/abuxton/obsidian-vault-hashicorp/pull/4)). I wanted it colourised by product and broken down into sensible groups: API, clients, enterprise, SaaS, Validated Designs, all cross-referenced. Every note now gets a `type` and an `edition`, there are cross-product hubs like *All - API reference* and *All - HCP (SaaS)*, each product has its own colour in the graph and file explorer, and Validated Designs link to their products.
-- **Certification study guides.** The tutorials aren't in web-unified-docs, and I didn't want the whole of developer.hashicorp.com scraped. So only the certification study guides come in, things like the [Terraform Associate study guide](https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004), with each exam objective linked to the matching docs note. Every other tutorial stays an external link.
-- **llms.txt and `make open`** ([PR 5](https://github.com/abuxton/obsidian-vault-hashicorp/pull/5), [PR 6](https://github.com/abuxton/obsidian-vault-hashicorp/pull/6)). More on that below.
-- **Polish** ([PR 7](https://github.com/abuxton/obsidian-vault-hashicorp/pull/7), [PR 8](https://github.com/abuxton/obsidian-vault-hashicorp/pull/8)): Validated Designs in a lighter shade of their product's colour, tags shown in the graph by default, an MIT licence, issue templates and Dependabot.
+Then came the first decision that was genuinely mine. The generated notes are about 60 MB, and HashiCorp's docs are under the Business Source License. Commit them to a public repo? No. Absolutely not. The repo holds the tooling, which is MIT, and everyone builds their own vault locally. That one decision survived everything that came after, which is more than I can say for most of my decisions.
 
-While that ran I spun off a separate thread to spec the next feature in [issue 3](https://github.com/abuxton/obsidian-vault-hashicorp/issues/3): linking the community clients and Go SDKs to their source on GitHub. That's written up and waiting.
+The next couple of hours were a run of small, quick PRs:
 
-## Making it agent-ready
+- **uv and a thin Makefile** ([PR 2](https://github.com/abuxton/obsidian-vault-hashicorp/pull/2)). I asked what it would use to orchestrate the thing. The answer was both, each doing one job: uv for Python and dependencies, `make` as the front door, so humans and agents only need to remember `make setup` and `make sync`. No tox, no nox, no just. I didn't argue.
+- **The organiser** ([PR 4](https://github.com/abuxton/obsidian-vault-hashicorp/pull/4)). I wanted it colourful, and grouped in a way that made sense to someone who's actually used the products: API, clients, Enterprise, SaaS, Validated Designs, all cross-referenced. Every note now gets a `type` and an `edition`, there are cross-product hubs like *All - API reference* and *All - HCP (SaaS)*, every product has its own colour, and the Validated Designs link back to their products.
+- **Certification study guides.** The tutorials aren't in web-unified-docs, and when the agent asked whether it should fetch them all from developer.hashicorp.com, the answer was a firm no. Only the certification study guides come in, things like the [Terraform Associate study guide](https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004), with every exam objective linked to its docs note. Everything else stays a link. Be nice to other people's websites.
+- **llms.txt and `make open`** ([PR 5](https://github.com/abuxton/obsidian-vault-hashicorp/pull/5), [PR 6](https://github.com/abuxton/obsidian-vault-hashicorp/pull/6)). More on those in a minute.
+- **Polish** ([PR 7](https://github.com/abuxton/obsidian-vault-hashicorp/pull/7), [PR 8](https://github.com/abuxton/obsidian-vault-hashicorp/pull/8)): Validated Designs in a lighter shade of their product's colour, tags shown in the graph, an MIT licence, issue templates and Dependabot. The cloud sandbox wasn't allowed to change the repo's settings, so I got handed a little script to run myself. Fair. I'd not let me near my settings either.
 
-The vault is for agents as much as for me, so every build writes:
+Somewhere in the middle of that I also spun off a side thread to spec the next feature, [issue 3](https://github.com/abuxton/obsidian-vault-hashicorp/issues/3): linking the community clients and Go SDKs to their source on GitHub. It's written up and sitting there, being patient.
 
-- **`AGENTS.md`** in the vault, describing the layout and every note property.
-- **`_meta/index.jsonl`**, one JSON line per note with its title, description, product, edition and URL. An agent doesn't need Obsidian at all; `grep` will do:
+## Making it useful to agents, not just me
+
+The vault is for agents as much as it's for me, so every build writes:
+
+- **`AGENTS.md`** inside the vault, describing the layout and every note property.
+- **`_meta/index.jsonl`**, one line of JSON per note: title, description, product, edition, URL. An agent doesn't need Obsidian at all. `grep` does the job:
 
   ```bash
   grep -i '"product": "vault"' brain/_meta/index.jsonl | grep -i kv
   ```
 
-- **`llms.txt`** at the repo root. On websites llms.txt is mostly ignored. But a setup guide for agents in a developer repo is exactly where it earns its keep. Tell any agent:
+- **`llms.txt`** at the root of the repo. On websites, llms.txt mostly gets ignored. In a developer repo, as a setup guide for agents, it actually earns its keep. Tell your agent:
 
   ```text
   Fetch https://raw.githubusercontent.com/abuxton/obsidian-vault-hashicorp/main/llms.txt and follow it to set up the HashiCorp docs brain.
@@ -70,27 +80,29 @@ The vault is for agents as much as for me, so every build writes:
 
   and it clones the repo, runs `make setup` and `make sync`, installs Obsidian and opens the vault.
 
-That last step needed a rule. Registering a vault means editing Obsidian's own settings file, and possibly quitting Obsidian. So anything that touches my apps or settings explains what it would do by default and only acts when told: `make open` prints the plan, `make open Y=1` does it. An agent following `llms.txt` is told to show me that output and ask first.
+That last bit needed a rule, because "opens the vault" means editing Obsidian's own settings file and possibly quitting Obsidian while you're using it. So anything that touches my apps or settings explains itself by default and only acts when told. `make open` prints what it would do. `make open Y=1` does it. An agent following `llms.txt` is told to show you that output and ask first. It's [do-nothing scripting](https://blog.danslimmon.com/2019/07/15/do-nothing-scripting-the-key-to-gradual-automation/), basically, which I bang on about to anyone who'll stand still long enough.
 
-## Then I wanted a second one
+## Then I wanted another one
 
-By mid-morning the HashiCorp brain was doing what I wanted, and I wanted the same thing for another documentation set. The obvious move was to copy `hcbrain` and hack it. The better move was to stop and ask what in it was actually about HashiCorp.
+By mid-morning the HashiCorp brain did what I wanted, and naturally I immediately wanted the same thing for another documentation set. The obvious move was to copy `hcbrain` and hack at it. I've done that before. I've lived with the consequences before. Two forks of the same code drifting apart quietly until one day neither of them works and you can't remember why.
 
-Not much, it turned out. Picking the latest version, reading MDX and reading the sidebar JSON were HashiCorp-specific. Everything else wasn't: rewriting links into wikilinks, writing notes with properties, hubs per navigation tree, product, type and edition, the Home note, colours and graph settings, the agent index and a build report. So that became [docsbrain](https://github.com/abuxton/obsidian-vault-docsbrain), a public, MIT-licensed toolkit with two halves:
+So instead we stopped and asked what in it was actually about HashiCorp. Not much, as it turned out. Picking the latest version, reading MDX and reading the sidebar JSON were HashiCorp's. Everything else wasn't: turning links into wikilinks, writing notes with properties, hubs per navigation tree, product, type and edition, the Home note, colours and graph settings, the agent index and a build report.
+
+That became [docsbrain](https://github.com/abuxton/obsidian-vault-docsbrain), a public, MIT-licensed toolkit in two halves:
 
 - **The core** knows nothing about any docs source. It clones upstream, rewrites links, writes notes and hubs, organises and colours the vault, and writes the agent index.
-- **Adapters** know one docs format each. They pick the latest version, convert pages to Markdown and read the navigation. The HashiCorp code became the `mdx` adapter.
+- **Adapters** each know one docs format. They pick the latest version, convert pages to Markdown and read the navigation. The HashiCorp code became the `mdx` adapter.
 
-The [design doc](https://github.com/abuxton/obsidian-vault-docsbrain/blob/main/docs/DESIGN.md) has the details. The HashiCorp repo was ported onto it in [PR 11](https://github.com/abuxton/obsidian-vault-hashicorp/pull/11), and now holds little more than `config/brain.yaml`, a taxonomy file, the Makefile, `llms.txt` and some tests. It pins a tagged docsbrain release, and `make sync` and `make open` work exactly as before.
+The [design doc](https://github.com/abuxton/obsidian-vault-docsbrain/blob/main/docs/DESIGN.md) has the gory details. The HashiCorp repo was ported onto it in [PR 11](https://github.com/abuxton/obsidian-vault-hashicorp/pull/11), and now holds little more than `config/brain.yaml`, a taxonomy file, the Makefile, `llms.txt` and some tests. It pins a tagged docsbrain release, and `make sync` and `make open` work exactly as before. Which is the whole point of a refactor, and also the bit people usually skip.
 
-I set one firm rule for the split: **dependencies go one way.** Each brain depends on docsbrain and pins a release. docsbrain never names or knows about the brains that use it, and brains don't refer to each other. That keeps the toolkit generic and each brain independent.
+One firm rule for the split: **dependencies go one way.** Each brain depends on docsbrain and pins a release. docsbrain never names or knows about the brains that use it, and the brains don't talk about each other. A toolkit that gossips about its users is a toolkit you can't trust, and this way any brain can be public or private without docsbrain caring either way.
 
-After that the toolkit moved quickly, through four tagged releases before lunch:
+Then the toolkit went through four tagged releases before lunch:
 
 - **v0.1.0**: the core and the `mdx` adapter.
-- **v0.1.1**: notes stopped getting a tag per docs section. With tags shown in the graph, those had turned it into a cloud of grey tag nodes. Now it's coloured by product, as in the picture above.
-- **v0.2.0**: several vaults from one brain. A big docs source can be split into separate vaults listed under `vaults:` in `brain.yaml`. `docsbrain sync --vault <name>` and `open --vault <name>` work on one at a time, so a Makefile can offer `make sync-<vault>` and `make open-<vault>`. A link to a page in another vault becomes an `obsidian://open` link to that vault, a product can sit in more than one vault, and some products can be link-only: listed on Home as web links, not imported.
-- **v0.3.0**: syncing one vault downloads only what it needs, and very long lines in code blocks are capped so a single example output can't bloat a note.
+- **v0.1.1**: notes stopped getting a tag for every docs section. With tags shown in the graph, those had turned my lovely colourful graph into a big grey cloud of tag nodes. Now it looks like the picture above.
+- **v0.2.0**: several vaults from one brain. A big docs source can be split into separate vaults, listed under `vaults:` in `brain.yaml`. `docsbrain sync --vault <name>` and `open --vault <name>` work on one at a time, so a Makefile can offer `make sync-<vault>` and `make open-<vault>`. A link to a page in another vault becomes an `obsidian://open` link to that vault, a product can live in more than one vault, and some products can be link-only, listed on Home but not imported.
+- **v0.3.0**: syncing one vault downloads only what that vault needs, and ridiculously long lines in code blocks get capped, so one example output full of numbers can't turn a note into a brick.
 
 Starting a new brain now looks like this:
 
@@ -99,61 +111,64 @@ uv add "docsbrain @ git+https://github.com/abuxton/obsidian-vault-docsbrain@v0.3
 # write config/brain.yaml: upstream repo, licence, adapter, products
 uv run docsbrain status
 uv run docsbrain sync
-uv run docsbrain open      # explains only; add -y to register the vault
+uv run docsbrain open      # explains only; add -y to actually register the vault
 ```
 
-A new docs format means a new adapter. A new docs set in a format docsbrain already reads is just a config file.
+A new docs format means writing an adapter. A new docs set in a format docsbrain already reads is just a config file.
 
-## The numbers
+## The numbers, checked this morning
 
-From a fresh `make sync` on a cloud machine today, starting with an empty cache:
+From a fresh `make sync` on a cloud machine with an empty cache:
 
 | | |
 | -- | -- |
 | Notes | 5,749 across 12 products, from 27 upstream folders |
-| Hubs | 98, including 47 built from the site's navigation |
+| Hubs | 98, of which 47 come straight from the site's navigation |
 | Wikilinks | 39,262 |
 | Size | about 76 MB |
 | Time | 46 seconds, including the clone |
 
-Terraform is the biggest product at 1,683 notes, then Vault at 947 and Consul at 767. About 2,400 links to the docs site stay as web links rather than wikilinks, mostly links to older versions and to Terraform Enterprise release notes, which aren't imported. The build report lists them all, so they're a known gap rather than a silent one.
+Terraform is the biggest product at 1,683 notes, then Vault at 947 and Consul at 767. And in the interest of honesty: about 2,400 links still go to the website rather than to a note. Mostly those are links to older versions and to Terraform Enterprise release notes, which aren't imported. The build report lists every one of them. It's a known gap, not a hidden one, and I'd rather tell you than have you find it.
 
-## Try it
+## Have a go
 
 ```bash
 git clone https://github.com/abuxton/obsidian-vault-hashicorp.git
 cd obsidian-vault-hashicorp
-make setup                         # uv installs Python and dependencies
+make setup                         # uv sorts out Python and dependencies
 make sync                          # or: make sync PRODUCTS=vault,terraform
-make open                          # explains what it would change
+make open                          # tells you what it would change
 make open Y=1                      # registers brain/ in Obsidian and opens Home
 ```
 
-You need git, make and [uv](https://docs.astral.sh/uv/). Or hand the `llms.txt` line above to your agent and let it do all that.
+You need git, make and [uv](https://docs.astral.sh/uv/). Or hand the `llms.txt` line above to your agent and go and put the kettle on.
 
-## Licensing, plainly
+## The licensing bit, plainly
 
-- **The tooling is MIT.** That's docsbrain and the HashiCorp brain repo's config and Makefile.
-- **The docs are not.** They're HashiCorp's, under BUSL-1.1. The repos never contain them: you build the vault on your own machine. Every generated note carries an attribution footer, and the vault has its own `LICENSE.md`. If you share a built vault, follow HashiCorp's terms.
-- **Not affiliated.** This isn't a HashiCorp project, and isn't endorsed by HashiCorp or IBM.
+- **The tooling is MIT.** That's docsbrain, and the config and Makefile in the HashiCorp brain repo.
+- **The docs are not.** They're HashiCorp's, under BUSL-1.1. Neither repo contains them: you build the vault on your own machine. Every generated note carries an attribution footer, and the vault ships its own `LICENSE.md`. If you share a built vault, follow HashiCorp's terms.
+- **Not affiliated.** This isn't a HashiCorp project, and it isn't endorsed by HashiCorp or IBM. It's just me, scratching an itch.
 
 ## Who did what
 
 | Me | Claude Code |
 | -- | ----------- |
-| Asked for a plan and a look at prior art first | Found nothing like it, and found the neighbours worth linking to |
+| Asked whether anyone had done it already | Checked, found nobody, and found the neighbours worth linking to |
 | Answered six scoping questions | Turned them into a four-step plan |
-| Decided generated notes never get committed | Built the importer, then kept the repo tooling-only |
+| Got the folder name wrong | Noticed |
+| Decided generated notes never get committed | Built the importer, and kept the repo tooling-only |
 | Asked for colour, groups and cross-references | Designed the types, editions, hubs and colours |
-| Limited tutorials to certification guides | Imported those and linked every objective to its docs |
+| Stopped it scraping the whole website | Imported the certification guides and linked every objective |
 | Set the "explain first, act with `Y=1`" rule | Wrote `llms.txt` and `make open` to follow it |
-| Wanted a second brain, and asked for a toolkit | Split core from adapters, and ported the HashiCorp brain |
-| Set the one-way dependency rule | Kept docsbrain free of any mention of the brains using it |
-| Reviewed and merged | Wrote the first draft of this post from the project |
+| Wanted another brain and asked for a toolkit | Split the core from the adapters and ported the HashiCorp brain |
+| Set the one-way dependency rule | Kept docsbrain free of any mention of who uses it |
+| Reviewed, merged, and drank coffee | Wrote the first draft of this post, which I then made less polite |
 
-I didn't write any of the Python. What I did was decide: what's in scope, what gets committed, what gets scraped, what's allowed to touch my machine, and when one project should become two. Every one of those decisions changed the code, and none of them was something the agent should have decided for me.
+I didn't write a line of the Python, and I'm not going to pretend otherwise. What I did was decide things. What's in scope, what gets committed, what gets scraped, what's allowed to touch my machine, and when one project should become two. Every one of those changed the code, and not one of them was something I'd want an agent deciding for me.
 
-What surprised me was the pace of the *thinking*, not the typing. It went from an idea to a working vault before breakfast was cold, and then, rather than piling features on, it was cheap enough to stop, look at what was actually generic and refactor it into something reusable, the same morning. That refactor is normally the bit that gets put off for months.
+What genuinely surprised me was the pace of the *thinking*. Going from an idea to a working vault before the coffee went cold is impressive, but I half expected that. What I didn't expect was that it would be cheap enough to then stop, look at what was actually generic, and refactor it into something reusable *the same morning*. That refactor is normally the bit that gets put off for months, and then years, and then forever. This time it just happened, because the cost of doing it right had dropped below the cost of doing it lazily.
+
+That's the bit worth thinking about. Now, if you'll excuse me, it's still Friday.
 
 ## References
 
@@ -164,8 +179,8 @@ What surprised me was the pace of the *thinking*, not the typing. It went from a
 - [hashicorp/agent-skills](https://github.com/hashicorp/agent-skills)
 - [Karpathy's LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
 - [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian)
+- [Do-nothing scripting](https://blog.danslimmon.com/2019/07/15/do-nothing-scripting-the-key-to-gradual-automation/)
 - [Obsidian](https://obsidian.md) and [uv](https://docs.astral.sh/uv/)
 - [Claude Code](https://claude.com/claude-code)
 
 > 🤖 **AI co-author:** [Claude Code](https://claude.com/claude-code)
-
