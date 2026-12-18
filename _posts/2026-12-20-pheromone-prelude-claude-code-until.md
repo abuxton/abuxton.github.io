@@ -54,7 +54,11 @@ Pheromone was built spec-first. Most of the early work went through [Speckit](ht
 
 OpenSpec skills are installed in there too. Installed is the operative word. They never became how the work actually got done, and I'll be honest about the difference in January, because "I installed it" and "I used it" are not the same sentence, however much my GitHub history would like them to be.
 
-The next step is [Until](https://until.dev/readme). It keeps the plan in Git, like the specs do, but carves the work up differently: a ticket becomes a plan, a person reviews the plan, agents claim the jobs in it, and a check confirms the result. I'm setting it up on Pheromone now and haven't used it on real work yet, so I'm not going to tell you what it's like. That would be making it up, and I'd rather tell you in January, with examples, including the bits that go wrong.
+The next step is [Until](https://until.dev/readme). It keeps the plan in Git, like the specs do, but carves the work up differently: a ticket becomes a plan, a person reviews the plan, agents claim the jobs in it, and a check confirms the result.
+
+Why Until? Full disclosure, because that's how this blog works: I'm friends with the people who build it. That's not the only reason, though. The way it works lines up with what I'm interested in and how I actually use AI, so it's a good fit for Pheromone, and I'll be talking it through with the team behind it (hello, Dylan) as we go. You can weigh what I say about it with that in mind.
+
+I'm setting it up on Pheromone now and haven't used it on real work yet, so I'm not going to tell you what it's like. That would be making it up, and I'd rather tell you in January, with examples, including the bits that go wrong.
 
 What I want to find out is fairly simple. Spec-driven development gave the agent an awful lot to read. Does a reviewed plan give me a better place to put my judgement? Or just a new place to forget to?
 
