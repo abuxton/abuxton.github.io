@@ -168,6 +168,8 @@ I didn't write a line of the Python, and I'm not going to pretend otherwise. Wha
 
 What genuinely surprised me was the pace of the *thinking*. Going from an idea to a working vault before the coffee went cold is impressive, but I half expected that. What I didn't expect was that it would be cheap enough to then stop, look at what was actually generic, and refactor it into something reusable *the same morning*. That refactor is normally the bit that gets put off for months, and then years, and then forever. This time it just happened, because the cost of doing it right had dropped below the cost of doing it lazily.
 
+And it isn't just the refactor. The docs got done too. Proper ones: a README, a usage guide, a contributing guide, a design doc, `AGENTS.md` and `llms.txt`, written alongside the code rather than promised for "next sprint". Then there's the vault itself, which is docs all the way down, rebuilt from upstream every time instead of slowly rotting in a wiki. Docs are usually the first thing to go when you're in a hurry, and they're [technical debt](https://en.wikipedia.org/wiki/Technical_debt) just as much as the dodgy code is: you borrow time now and pay it back later, with interest, usually at 2am, usually to whoever inherits it. This time nothing got borrowed. Who needs technical debt? Not me. I've got enough of the other kind.
+
 That's the bit worth thinking about. Now, if you'll excuse me, it's still Friday.
 
 ## References
