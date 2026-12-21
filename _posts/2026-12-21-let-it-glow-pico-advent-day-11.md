@@ -66,12 +66,11 @@ Keypad pin 1 goes to 3V3 OUT, not VBUS. VBUS is 5 V and the Pico's inputs want 3
 ![The breadboard on a Linux-commands mouse mat with the LED strand looped around it. The keypad's clear ribbon runs over the Pico to a black header strip pushed into the breadboard, and the keypad itself, keys 1 to 4, lies flat on the mat in front. Box 11 sits behind](/assets/img/posts/let-it-glow-day-11/keypad-fitted-before-wiring.jpeg){: width="450" height="600" }
 _The keypad fitted, before the jumpers went on. That black header strip, half in the keypad's socket and half in the breadboard, is the weak point. Box 11 looks on._
 
-The keypad works. The key finder found all four keys. But I'll say it: it's a terrible component. It's a free-floating connector between the ribbon and the board. It doesn't clip into anything. It sits half in the keypad's socket ("don't force it if there's a gap", remember) and half in the breadboard, held in by friction and hope. The ribbon's springy, so every key press gives it a little tug, and it works itself loose. More than once a key just stopped doing anything, and every time the fix was to push the header back in.
+The keypad works. The key finder found all four keys. But I'll be honest with you: it's a terrible component. It's a free-floating connector between the ribbon and the board. It doesn't clip into anything. It sits half in the keypad's socket ("don't force it if there's a gap", remember) and half in the breadboard, held in by friction and hope. The ribbon's springy, so every key press gives it a little tug, and it works itself loose. More than once a key just stopped doing anything, and every time the fix was to push the header back in.
 
 So if you're building along, check the connector each time you press a key, or at least every time a key seems to have died. Push the header home before you go blaming your code. Tape the ribbon to the desk so the tape takes the pull, not the joint. And if a key works when you press it hard but not gently, it's the connector, not you.
 
 First thing in the calendar I'd call a bodge rather than a part.
-
 ### A new day, a new debug adventure
 
 At one point keys 2 and 3 worked and 1 and 4 didn't. I restarted the step and a different lot worked. That's maddening, because a script that only reads some of the keys looks exactly like a bug in the script. So the scripts grew a `DEBUG` switch. With it on, every time any key goes up or down, the Pico prints all four:
@@ -119,7 +118,7 @@ elif state == 1 and key1.value() == key2.value() == key3.value() == key4.value()
     state = 0
 ```
 
-Once a key's been pressed, `state` is 1 and nothing else gets read until every key is back up. That last line is a chained comparison: `a == b == c == 0` is only true when they're all 0. Neat. The guide's own verdict is "If it works, it works!", and it owns up that the short delay is "not a perfect solution" to switch bounce. Interrupts are the proper answer, and they're for another day.
+Once a key's been pressed, `state` is 1 and nothing else gets read until every key is back up. That last line is a chained comparison: `a == b == c == 0` is only true when they're all 0. Proper tidy, that. The guide's own verdict is "If it works, it works!", and it owns up that the short delay is "not a perfect solution" to switch bounce. Interrupts are the proper answer, and they're for another day.
 
 **The secret present list.** Activity 5 pulls it all together. Every key press goes into a list called `userentry` and prints a `*`, like a cash machine. Once there are four, it gets compared with the passcode:
 
@@ -138,7 +137,7 @@ A passcode of 1, 2, 3, 4 on a four-key pad is about as secure as hiding the pres
 
 **The stop button, still.** As promised on Day 10, everything here that loops forever stops on the Pico's BOOTSEL button as well as Ctrl+C. The `pause()` helper went in from the start this time.
 
-And it's satisfying. Something's flashing, you reach over, press the little white button on the Pico, and it stops, lights off, tidy. No hunting for the terminal. That button's been sat there since Day 1 doing nothing but firmware updates, and it's finally pulling its weight. Strictly speaking it isn't an interrupt: `pause()` checks the button every 10 ms while it waits, which is polling. From the desk, though, it feels like one. And next to a keypad that might fall out at any moment, it's nice to have one button I can trust.
+And it's satisfying. Something's flashing, you reach over, press the little white button on the Pico, and it stops, lights off, tidy. No hunting for the terminal. That button's been sat there since Day 1 doing nowt but firmware updates, and it's finally earning its keep. Strictly speaking it isn't an interrupt: `pause()` checks the button every 10 ms while it waits, which is polling. From the desk, though, it feels like one. And next to a keypad that might fall out at any moment, it's nice to have one button I can trust.
 
 ### Extras
 
