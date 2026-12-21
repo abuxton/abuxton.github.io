@@ -3,7 +3,8 @@ layout: post
 title: "Let it Glow, Day 11: Merry Membrane, and a Passcode for the Presents"
 date: 2026-12-21 07:18:52 +0000
 categories: [hardware, learning]
-tags: [raspberry-pi-pico, micropython, advent, christmas, do-nothing-scripting, claude-code, electronics, raspberry-pi, pihut, advent2026, keypad]
+tags: [raspberry-pi-pico, micropython, advent, christmas, do-nothing-scripting, claude-code, electronics, raspberry-pi, pihut, advent2026, keypad, mermaid]
+mermaid: true
 ---
 
 Right. Box eleven, the 21st of December, and the last box but one. [Day 10]({% post_url 2026-12-19-let-it-glow-pico-advent-day-10 %}) left my desk looking like Kingston Falls, fifteen lights flashing away on a string, plus a stop button on the Pico so I didn't have to go hunting for the keyboard. Day 11 gives me a keyboard anyway. A very small one.
@@ -85,6 +86,40 @@ Key 1: aqua and green
 
 No more guessing. If I'm pressing a key and it stays at 0, the Pico never saw it, so it's the connector. If it goes to 1 and nothing happens, it's the code. Keys 1 and 4 turn out to be on header pins 3 and 4, side by side in the middle of the strip, so a header sat at a slight angle can lose exactly that pair. Header pushed home, and the colour selector read all four cleanly. 0 to 1 and back, no flicker.
 
+Here's step 15, the colour selector, as the guide writes it. Every 100 ms it asks each key in turn whether it's down, and if one is, it paints the strand:
+
+```mermaid
+flowchart TD
+    A[wait 100 ms] --> B{key 1 down?}
+    B -- yes --> B1[paint aqua and green] --> A
+    B -- no --> C{key 2 down?}
+    C -- yes --> C1[paint white and blue] --> A
+    C -- no --> D{key 3 down?}
+    D -- yes --> D1[paint yellow and pink] --> A
+    D -- no --> E{key 4 down?}
+    E -- yes --> E1[strand off] --> A
+    E -- no --> A
+```
+
+Spot the problem. Every "no" goes quietly back round the loop. If the Pico never sees my key press, that's exactly the same as me not pressing anything. Nothing happens, and nothing tells you why.
+
+And here it is with the debug switch on:
+
+```mermaid
+flowchart TD
+    A[wait 100 ms] --> R[read all four keys]
+    R --> X{anything changed?}
+    X -- yes --> P["print: keys 1 2 3 4: 0 1 0 0"] --> K
+    X -- no --> K{which key is down?}
+    K -- "1, 2 or 3" --> K1["print the key and its colours"] --> K2[paint that pair] --> A
+    K -- 4 --> K4["print: Key 4: off"] --> K5[strand off] --> A
+    K -- none --> A
+```
+
+Two extra boxes, and they're the whole point. The first one reports what the Pico *sees*, before the code decides anything, and it only speaks up when something changes, so it isn't spamming the screen. The second says what the code *did* with it. So now a dud press tells you which half to blame: no `keys` line means the Pico never saw it (push the header in), and a `keys` line with no `Key` line means the code's wrong. Debugging is mostly cutting the problem in half until there's only one bit left to blame, and this does the first cut for you every time you press a key.
+
+A word on the diagrams, while we're here. They're [Mermaid](https://mermaid.js.org), which is text that the blog turns into pictures when the page loads, so they sit in the post like any other bit of markdown and get reviewed in the pull request with everything else. It's the first time I've used them on here. Part of this calendar has been poking at what tools I've actually got for writing these posts, as well as what the Pico can do, and Mermaid was sat in the blog's theme the whole time, switched off. Same as BOOTSEL, really.
+
 Then a script "broke". It hadn't. Claude had been running the colour selector for me in the background and hadn't stopped it, and only one thing can talk to the Pico over USB at a time, so my lesson couldn't connect. It looked for all the world like the debug change had broken something. Stop one, start the other, fine. So, two things to check before you blame the code: is the hardware actually connected, and is something else already using it?
 
 The block LED had its turn too. Activity 3 flashes it while you hold a key. The keys were getting through, the debug lines said so, and the LED just sat there. So Claude blinked GP6 on its own, no keypad involved, to cut the problem in half. Dark. I turned the LED round. Still dark. In the end I had the wires too far apart, or the LED misaligned, whichever way you want to look at it: one leg wasn't in the lane it was meant to be in. Lined up, it blinked first time. Seven days after Day 7's backwards LED, I'm still finding new ways to put one LED in a breadboard wrong.
@@ -119,6 +154,21 @@ elif state == 1 and key1.value() == key2.value() == key3.value() == key4.value()
 ```
 
 Once a key's been pressed, `state` is 1 and nothing else gets read until every key is back up. That last line is a chained comparison: `a == b == c == 0` is only true when they're all 0. Proper tidy, that. The guide's own verdict is "If it works, it works!", and it owns up that the short delay is "not a perfect solution" to switch bounce. Interrupts are the proper answer, and they're for another day.
+
+As a picture, it's two states and the rule for getting between them:
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "state = 0, waiting" as Waiting
+    state "state = 1, key down" as Held
+    [*] --> Waiting
+    Waiting --> Held: a key reads 1, print it
+    Held --> Held: still held, ignore it
+    Held --> Waiting: all four keys read 0
+```
+
+The present list in activity 5 runs on exactly this, with one extra step: each trip from waiting to key down also adds the key to the list, and once the list has four in it, the loop stops and checks the code.
 
 **The secret present list.** Activity 5 pulls it all together. Every key press goes into a list called `userentry` and prints a `*`, like a cash machine. Once there are four, it gets compared with the passcode:
 
