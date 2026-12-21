@@ -122,6 +122,28 @@ Use a maximum of two category levels for Chirpy: it only reads the first two
 (top level and sub-category). Put any further topics in `tags`. Both
 `categories` and `tags` must be YAML arrays.
 
+### Voice
+
+Write posts in the author's voice from the first draft: **Northern, English
+(UK), humorous and slightly self-deprecating.** That's his own guidance.
+
+- Use UK spelling and natural, modern Northern English: chatty openers
+  ("Right."), "put the kettle on", contractions, everyday British slang (kit,
+  dodgy, bin it), short punchy fragments, plain opinions, and jokes at his own
+  expense.
+- Don't force dialect. No "nowt", "summat", "owt" or similar: he's Northern
+  and English, not an 1800s peasant.
+- Never invent personal experiences, opinions, memories or relatives. Only
+  write what he said or did. If a line needs a personal detail you don't
+  have, ask, or leave it out.
+- Use his own words from the session where you can. A phrase he typed is
+  better than a polished one you wrote.
+- Keep it from sounding like a tidy, explanatory agent: avoid neat colon
+  reveals and "two lessons for the price of one" summaries.
+
+For examples, see the commits that rewrote drafts in his voice:
+`git log --grep voice`.
+
 ### Code Blocks
 
 Write code as fenced Markdown blocks with a language identifier, for example
