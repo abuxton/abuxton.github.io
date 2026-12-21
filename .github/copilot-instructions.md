@@ -18,6 +18,9 @@ The project is structured with a Makefile for task automation, and Ruby gems are
 - For AI-co-authored posts, pass both `agent` and `agent_url` to `make new-post`
   so the required visible `🤖` AI co-author attribution is scaffolded.
 - Adhere to the post front matter convention below for consistency across blog entries.
+- Write posts in the author's voice: Northern, English (UK), humorous and
+  slightly self-deprecating, with no forced dialect and no invented personal
+  details. See the **Voice** section in `AGENTS.md`.
 - Treat `gh-pages` as the site source branch. Create content branches from it
   and target it with pull requests; GitHub Actions builds and deploys the
   site after merge.
