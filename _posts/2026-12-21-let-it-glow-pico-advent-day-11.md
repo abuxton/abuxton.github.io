@@ -137,7 +137,7 @@ A passcode of 1, 2, 3, 4 on a four-key pad is about as secure as hiding the pres
 
 **The stop button, still.** As promised on Day 10, everything here that loops forever stops on the Pico's BOOTSEL button as well as Ctrl+C. The `pause()` helper went in from the start this time.
 
-And it's satisfying. Something's flashing, you reach over, press the little white button on the Pico, and it stops, lights off, tidy. No hunting for the terminal. That button's been sat there since Day 1 doing nowt but firmware updates, and it's finally earning its keep. Strictly speaking it isn't an interrupt: `pause()` checks the button every 10 ms while it waits, which is polling. From the desk, though, it feels like one. And next to a keypad that might fall out at any moment, it's nice to have one button I can trust.
+And it's satisfying. Something's flashing, you reach over, press the little white button on the Pico, and it stops, lights off, tidy. No hunting for the terminal. That button's been sat there since Day 1 doing nothing but firmware updates, and it's finally earning its keep. Strictly speaking it isn't an interrupt: `pause()` checks the button every 10 ms while it waits, which is polling. From the desk, though, it feels like one. And next to a keypad that might fall out at any moment, it's nice to have one button I can trust.
 
 ### Extras
 
