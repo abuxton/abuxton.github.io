@@ -202,12 +202,12 @@ The guide says "Tomorrow is the last day :(", and to leave everything where it i
 
 The guide's recap signs off with "Hopefully you'll remembrane all of that...get it?" I got it. I'm letting it go, because it's Christmas.
 
-Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/day11) if you're playing along. Put the kettle on, push the header back in, and I'll see you for the last box.
+Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day11) if you're playing along. Put the kettle on, push the header back in, and I'll see you for the last box.
 
 ## References
 
 - [The Pi Hut: Day 11 – Merry Membrane](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-11-merry-membrane)
-- [abuxton/pihut-advent, Day 11](https://github.com/abuxton/pihut-advent/tree/main/day11)
+- [abuxton/pihut-advent, Day 11](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day11)
 - [MicroPython docs: machine.Pin](https://docs.micropython.org/en/latest/library/machine.Pin.html)
 - [Let it Glow, Day 10: ULTRA Blinky, or Kingston Falls on My Desk]({% post_url 2026-12-19-let-it-glow-pico-advent-day-10 %})
 - [Let it Glow, Day 3: Two Buttons and Debouncing the Hard Way]({% post_url 2026-12-05-let-it-glow-pico-advent-day-3 %})

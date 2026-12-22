@@ -55,7 +55,7 @@ To talk to the board from the terminal there's [`mpremote`](https://docs.micropy
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install mpremote
-.venv/bin/mpremote run day01/01_hello.py   # run a file from your machine on the Pico
+.venv/bin/mpremote run let-it-glow/day01/01_hello.py   # run a file from your machine on the Pico
 .venv/bin/mpremote                         # a live Python prompt on the board (Ctrl+X to leave)
 ```
 
@@ -103,7 +103,7 @@ That's a [do-nothing script](https://blog.danslimmon.com/2019/07/15/do-nothing-s
 - **command:** a shell command, explained and shown before anything happens
 
 ```text
-$ ./day01/teach.sh --list
+$ ./let-it-glow/day01/teach.sh --list
 Day 1 – Let's Get Started – execution order
   1. [explain]  What's in box #1
   2. [manual]   Seat the Pico in the breadboard

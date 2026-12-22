@@ -115,12 +115,12 @@ The ring turns out to be good at this. Yesterday it was a decoration. Today it's
 
 The guide says to leave everything as it is, and that tomorrow's box has more blinky bits. The README says it's string lights, about fifteen addressable LEDs on a wire. After a day of measuring, something to hang up sounds about right.
 
-Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/day09) if you're playing along. Put the kettle on, and I'll see you in two days.
+Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day09) if you're playing along. Put the kettle on, and I'll see you in two days.
 
 ## References
 
 - [The Pi Hut: Day 9 – Ice Cold Coding](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-9-ice-cold-coding)
-- [abuxton/pihut-advent, Day 9](https://github.com/abuxton/pihut-advent/tree/main/day09)
+- [abuxton/pihut-advent, Day 9](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day09)
 - [flrrth/pico-dht20](https://github.com/flrrth/pico-dht20)
 - [MicroPython docs: machine.I2C](https://docs.micropython.org/en/latest/library/machine.I2C.html)
 - [Let it Glow, Day 8: Twelve LEDs, One Wire]({% post_url 2026-12-15-let-it-glow-pico-advent-day-8 %})

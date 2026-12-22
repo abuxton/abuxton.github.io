@@ -134,12 +134,12 @@ The fix was two wires: swap them back, then replay the steps. It was a proper bi
 
 For once the recap doesn't tell me what to keep. The guide just says to leave the circuit as it is and it'll say what to keep in the morning. Tomorrow's the Star Wars calendar, then Day 6 is a pair of addressable RGB LEDs, and the guide calls it a "blinky day". After a week of single-colour red, I'm ready for some colour.
 
-Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/day05) if you're playing along. Put the kettle on, find a cocktail stick, and I'll see you in two days.
+Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day05) if you're playing along. Put the kettle on, find a cocktail stick, and I'll see you in two days.
 
 ## References
 
 - [The Pi Hut: Day 5 – Switch the DIP](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-5-switch-the-dip)
-- [abuxton/pihut-advent, Day 5](https://github.com/abuxton/pihut-advent/tree/main/day05)
+- [abuxton/pihut-advent, Day 5](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day05)
 - [Let it Glow, Day 4: Five LEDs, One List and a Resistor With a Dot]({% post_url 2026-12-07-let-it-glow-pico-advent-day-4 %})
 - [Let it Glow, Day 3: Two Buttons and Debouncing the Hard Way]({% post_url 2026-12-05-let-it-glow-pico-advent-day-3 %})
 - [Pico pinout](https://pico.pinout.xyz)

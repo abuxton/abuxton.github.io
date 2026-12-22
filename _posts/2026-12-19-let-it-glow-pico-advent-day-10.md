@@ -143,12 +143,12 @@ Raising `KeyboardInterrupt` is the trick: it's the same thing Ctrl+C does, so th
 
 The guide says to leave the circuit as it is, and that tomorrow's box is "another control component". The README says it's a membrane keypad. Buttons, a slider, a keypad and fifteen lights on a string: the Peltzers would be proud.
 
-Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/day10) if you're playing along. Put the kettle on, keep the strand dry, and I'll see you in two days.
+Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day10) if you're playing along. Put the kettle on, keep the strand dry, and I'll see you in two days.
 
 ## References
 
 - [The Pi Hut: Day 10 – ULTRA Blinky](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-10-ultra-blinky)
-- [abuxton/pihut-advent, Day 10](https://github.com/abuxton/pihut-advent/tree/main/day10)
+- [abuxton/pihut-advent, Day 10](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day10)
 - [MicroPython docs: neopixel](https://docs.micropython.org/en/latest/library/neopixel.html)
 - [Let it Glow, Day 9: Ice Cold Coding, and a Library That Moved On]({% post_url 2026-12-17-let-it-glow-pico-advent-day-9 %})
 - [Let it Glow, Day 8: Twelve LEDs, One Wire]({% post_url 2026-12-15-let-it-glow-pico-advent-day-8 %})

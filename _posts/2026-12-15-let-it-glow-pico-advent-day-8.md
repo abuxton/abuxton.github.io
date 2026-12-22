@@ -106,12 +106,12 @@ The slider ones were my favourite part of the day. Sliding up to light more of t
 
 The guide says to leave the circuit as it is and that Day 9's instructions come with the box. The README says it's a temperature and humidity sensor. After eight days of lights, something that measures the room sounds like a nice change, and in December in the North I already know roughly what it'll say.
 
-Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/day08) if you're playing along. Put the kettle on, and I'll see you in two days.
+Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day08) if you're playing along. Put the kettle on, and I'll see you in two days.
 
 ## References
 
 - [The Pi Hut: Day 8 – Rainbow Ring](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-8-rainbow-ring)
-- [abuxton/pihut-advent, Day 8](https://github.com/abuxton/pihut-advent/tree/main/day08)
+- [abuxton/pihut-advent, Day 8](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day08)
 - [MicroPython docs: neopixel](https://docs.micropython.org/en/latest/library/neopixel.html)
 - [Let it Glow, Day 7: The Slider Worked, the LED Was Facing the Wrong Way]({% post_url 2026-12-13-let-it-glow-pico-advent-day-7 %})
 - [Let it Glow, Day 6: Colour at Last, Just Not in the Order I Expected]({% post_url 2026-12-11-let-it-glow-pico-advent-day-6 %})
