@@ -116,12 +116,12 @@ Watching 15 tip over into 16, every light going out at once and one coming on at
 
 The recap ends with the usual capitals: *leave the circuit in place*. Tomorrow's the Star Wars calendar. Then Day 5 is a five-way DIP switch, which my brain insists is pronounced "dip" as in crisps. Five switches and five LEDs: I suspect I can see where this is going.
 
-Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/day04) if you're playing along. Put the kettle on, mind the flat corner, and I'll see you in two days.
+Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day04) if you're playing along. Put the kettle on, mind the flat corner, and I'll see you in two days.
 
 ## References
 
 - [The Pi Hut: Day 4 – Brilliant Bar Graphs](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-4-brilliant-bar-graphs)
-- [abuxton/pihut-advent, Day 4](https://github.com/abuxton/pihut-advent/tree/main/day04)
+- [abuxton/pihut-advent, Day 4](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day04)
 - [Let it Glow, Day 3: Two Buttons and Debouncing the Hard Way]({% post_url 2026-12-05-let-it-glow-pico-advent-day-3 %})
 - [Let it Glow: Learning the Raspberry Pi Pico One Advent Box at a Time]({% post_url 2026-12-01-let-it-glow-pico-advent-day-1 %})
 - [Pico pinout](https://pico.pinout.xyz)

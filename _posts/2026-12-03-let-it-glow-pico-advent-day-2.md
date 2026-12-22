@@ -139,12 +139,12 @@ The nice trick is that `.venv/bin/python -m mpremote` kept working throughout, b
 
 The lesson ends with a recap and an instruction in capitals: *leave the circuit in place*. Tomorrow belongs to the Star Wars calendar, so the LED gets a day off. Then Day 3 is buttons, so it finally gets something to react to, which means inputs, and probably me learning what "debouncing" means the hard way.
 
-Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/day02) if you're playing along at home. Put the kettle on, mind the polarity, and I'll see you in two days. May the Force be with you in the meantime.
+Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day02) if you're playing along at home. Put the kettle on, mind the polarity, and I'll see you in two days. May the Force be with you in the meantime.
 
 ## References
 
 - [The Pi Hut: Day 2 – Lighting LEDs](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-2-lighting-leds)
-- [abuxton/pihut-advent, Day 2](https://github.com/abuxton/pihut-advent/tree/main/day02)
+- [abuxton/pihut-advent, Day 2](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day02)
 - [Let it Glow: Learning the Raspberry Pi Pico One Advent Box at a Time]({% post_url 2026-12-01-let-it-glow-pico-advent-day-1 %})
 - [Pico pinout](https://pico.pinout.xyz)
 - [Python docs: venv](https://docs.python.org/3/library/venv.html)

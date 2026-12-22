@@ -126,12 +126,12 @@ A shorter list this time. I'm choosing to call that progress.
 
 The recap ends with the usual capitals: *leave the circuit in place*. Tomorrow's the Star Wars calendar again. Then Day 4 is a five-segment bar graph, so the LED is about to get four friends, plus a network resistor that I'll have to look up.
 
-Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/day03) if you're playing along. Put the kettle on, put your buttons across the gap, and I'll see you in two days.
+Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day03) if you're playing along. Put the kettle on, put your buttons across the gap, and I'll see you in two days.
 
 ## References
 
 - [The Pi Hut: Day 3 – Incredible Inputs](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-3-incredible-inputs)
-- [abuxton/pihut-advent, Day 3](https://github.com/abuxton/pihut-advent/tree/main/day03)
+- [abuxton/pihut-advent, Day 3](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day03)
 - [Let it Glow, Day 2: One LED, One Resistor and a Folder I Shouldn't Have Moved]({% post_url 2026-12-03-let-it-glow-pico-advent-day-2 %})
 - [Let it Glow: Learning the Raspberry Pi Pico One Advent Box at a Time]({% post_url 2026-12-01-let-it-glow-pico-advent-day-1 %})
 - [Pico pinout](https://pico.pinout.xyz)

@@ -73,7 +73,7 @@ The extras: a dimmer that averages several readings and has a "dead zone" at eac
 
 ### A slider for sound
 
-Once the slider made sense to me, my first thought was a volume knob. That's what a potentiometer is on an old radio or an amp: turn it and the sound gets louder or quieter. So I wondered what it could do for sound here, and that turned into one more extra, [`08_theremin.py`](https://github.com/abuxton/pihut-advent/blob/main/day07/08_theremin.py).
+Once the slider made sense to me, my first thought was a volume knob. That's what a potentiometer is on an old radio or an amp: turn it and the sound gets louder or quieter. So I wondered what it could do for sound here, and that turned into one more extra, [`08_theremin.py`](https://github.com/abuxton/pihut-advent/blob/main/let-it-glow/day07/08_theremin.py).
 
 It turns out the slider is better at *pitch* than volume, at least on a Pico. On a radio, the potentiometer sits in the path of the audio signal itself and divides it down, exactly like it divides the 3.3 V here. The Pico doesn't make an audio signal. It makes sound by switching a pin on and off very quickly with PWM, the same trick as Day 2's fading LED. How *fast* it switches is the note you hear. How long each pulse stays on changes the loudness a little, but it changes the sound too, so it makes a poor volume control. So the script uses the slider the way a theremin does: slide up and the note rises from a low 200 Hz hum to a 2000 Hz squeak.
 
@@ -129,12 +129,12 @@ So both lessons gained a debugging step. Day 6 and Day 7 now have a **Check the 
 
 The guide's recap says to leave the circuit as it is, and that Day 8 is "another blinky day". The README's list says that means a 12-LED rainbow ring. Twelve LEDs to put in the right way round. What could possibly go wrong.
 
-Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/day07) if you're playing along. Put the kettle on, check which way your LEDs are facing, and I'll see you in two days.
+Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day07) if you're playing along. Put the kettle on, check which way your LEDs are facing, and I'll see you in two days.
 
 ## References
 
 - [The Pi Hut: Day 7 – Time to Slide](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-7-time-to-slide)
-- [abuxton/pihut-advent, Day 7](https://github.com/abuxton/pihut-advent/tree/main/day07)
+- [abuxton/pihut-advent, Day 7](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day07)
 - [MicroPython docs: machine.PWM](https://docs.micropython.org/en/latest/library/machine.PWM.html)
 - [Let it Glow, Day 6: Colour at Last, Just Not in the Order I Expected]({% post_url 2026-12-11-let-it-glow-pico-advent-day-6 %})
 - [Let it Glow, Day 3: Two Buttons and Debouncing the Hard Way]({% post_url 2026-12-05-let-it-glow-pico-advent-day-3 %})

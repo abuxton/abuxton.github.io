@@ -119,12 +119,12 @@ The fade uses `range(255)` to count up and `reversed(range(255))` to count down,
 
 The guide doesn't say what to keep for Day 7, only that tomorrow "we jump back to a control component" to use with "our blinky bits". So the LEDs stay in until it says otherwise. Tomorrow's the Star Wars calendar, then Day 7 is a slide potentiometer, and a slider plus two colour LEDs sounds a lot like a dimmer switch to me.
 
-Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/day06) if you're playing along. Put the kettle on, find the longest leg, and I'll see you in two days.
+Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day06) if you're playing along. Put the kettle on, find the longest leg, and I'll see you in two days.
 
 ## References
 
 - [The Pi Hut: Day 6 – See the RGB](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-6-see-the-rgb)
-- [abuxton/pihut-advent, Day 6](https://github.com/abuxton/pihut-advent/tree/main/day06)
+- [abuxton/pihut-advent, Day 6](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day06)
 - [Let it Glow, Day 5: Switches That Stay Put]({% post_url 2026-12-09-let-it-glow-pico-advent-day-5 %})
 - [Let it Glow: Learning the Raspberry Pi Pico One Advent Box at a Time]({% post_url 2026-12-01-let-it-glow-pico-advent-day-1 %})
 - [MicroPython docs: neopixel](https://docs.micropython.org/en/latest/library/neopixel.html)
