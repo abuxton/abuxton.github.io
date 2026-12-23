@@ -1,0 +1,211 @@
+---
+layout: post
+title: "Let it Glow, Day 12: Dazzling Displays, and Somewhere to Put the Words"
+date: 2026-12-23 09:00:00 +0000
+categories: [hardware, learning]
+tags: [raspberry-pi-pico, micropython, advent, christmas, do-nothing-scripting, claude-code, electronics, raspberry-pi, pihut, advent2026, lcd, i2c, mermaid]
+mermaid: true
+---
+
+<!-- DRAFT: every TODO(adam) below needs your words, your result or your photo. Delete each comment as you go. Nothing here claims anything happened at the desk yet. -->
+
+Right. Box twelve, the 23rd of December, and the last one. [Day 11]({% post_url 2026-12-21-let-it-glow-pico-advent-day-11 %}) gave me a keypad held in by friction and hope, and a present list that could only print to my terminal. Day 12 gives me a screen. Somewhere to put the words, at last.
+
+<!-- TODO(adam): opener. How you feel about the last box, anything from the morning. -->
+
+## What's in box twelve
+
+- A 16×2 LCD: two rows of sixteen characters, with a little board soldered on the back
+- Four male-to-female jumper wires
+
+![The contents of box twelve: a 16x2 LCD with its I2C backpack and four jumper wires](https://cdn.shopify.com/s/files/1/0176/3274/files/let-it-glow-day-12-contents.jpg?v=1701995012){: width="600" height="343" }
+_Box twelve. Image: [The Pi Hut, Let it Glow Day 12: Dazzling Displays](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-12-dazzling-displays)._
+
+<!-- TODO(adam): swap for your own photo of the box if you've got one: assets/img/posts/let-it-glow-day-12/ -->
+
+The board on the back is the clever bit. It's called a backpack, and it's got a tiny blue screw for the contrast and a black jumper on two pins that turns the backlight on. Neither of those is optional, as it turns out.
+
+## The theory, with a brew
+
+**Why the backpack?** A bare LCD wants about ten wires. Ten. On a breadboard that's already got a strand of fairy lights wrapped round it. The backpack is an I2C chip that takes the two wires from [Day 9]({% post_url 2026-12-17-let-it-glow-pico-advent-day-9 %}), SDA and SCL, and drives all ten for you. Four jumpers instead of ten. Lovely.
+
+**Two devices, one bus.** The temperature sensor comes back today, and it shares those same two wires with the screen. That works because everything on an I2C bus has an address, and only answers to its own. The LCD is `0x27`; the sensor is `0x38`. The Pico shouts a name down the wire and the right one answers.
+
+```mermaid
+flowchart LR
+    P["Pico<br/>GP14 SDA, GP15 SCL"] --- B(("I2C bus"))
+    B --- L["LCD backpack<br/>0x27"]
+    B --- S["temperature sensor<br/>0x38"]
+```
+
+Some backpacks come as `0x3F` instead, so the first thing the lesson does is scan the bus and name what answers:
+
+```text
+0x27 - LCD backpack
+0x38 - temperature sensor
+```
+
+<!-- TODO(adam): paste your real scan output (step 13). If yours said 0x3F, that's a story. -->
+
+**A library again.** Like the sensor on Day 9, someone's already written the hard part. Two files, `lcd_api.py` (what to say to the LCD) and `pico_i2c_lcd.py` (how to say it over I2C), from [T-622/RPI-PICO-I2C-LCD](https://github.com/T-622/RPI-PICO-I2C-LCD). The guide has you copy and paste them into Thonny. The lesson downloads a pinned copy and `mpremote cp`s them across instead, same as Day 9. After that it's this:
+
+```python
+i2c = I2C(1, sda=Pin(14), scl=Pin(15), freq=400000)
+lcd = I2cLcd(i2c, 0x27, 2, 16)   # address, rows, columns
+lcd.putstr("Hello, World!")
+```
+
+The guide describes the library as "Marvellous!", and I'm not going to argue.
+
+## Building it
+
+The keypad comes out, and I can't say I'll miss it. The block LED goes back in its box. The strand stays where it is, still on VBUS, GP2 and GND. The temperature sensor comes back from Day 9, top left, waffle side facing you. Then the LCD's four wires, female ends on the backpack:
+
+```text
+LCD backpack
+
+GND ──► GND     (pin 38)
+VCC ──► VBUS    (pin 40)   5 V, next to the strand's wire
+SDA ──► GP14    (pin 19)
+SCL ──► GP15    (pin 20)
+
+temperature sensor (waffle side facing you)
+
+1 ──► 3V3 OUT (pin 36)   NOT VBUS
+2 ──► GP14    (pin 19)   same lane as the LCD's SDA
+3 ──► GND     (pin 18)
+4 ──► GP15    (pin 20)   same lane as the LCD's SCL
+
+strand: unchanged from Day 10
+```
+
+![Breadboard diagram of the complete Day 12 circuit: the blue temperature sensor top left, the strand's three wires at the top right with an arrow labelled 'Striped wire!', and the 16x2 LCD off the bottom right, its GND, VCC, SDA and SCL jumpers looping back to the Pico, with SDA and SCL meeting the sensor's wires at pins 19 and 20](https://cdn.shopify.com/s/files/1/0176/3274/files/Day_12_complete_blog.jpg?v=1702340017){: width="600" height="854" }
+_The finished circuit. The guide says "We really recommend triple-checking everything!", and after Day 7 and Day 11 I'm in no position to disagree. Image: [The Pi Hut, Let it Glow Day 12: Dazzling Displays](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-12-dazzling-displays)._
+
+The one to watch: **the LCD wants 5 V and the sensor wants 3.3 V.** Two power wires, right next to each other, going to different pins. Swap them and you'll have a bad day.
+
+<!-- TODO(adam): photo of your wired-up board. How the build went: anything misaligned this time? -->
+
+### Contrast, or a row of white blocks
+
+Power it up and the backlight comes on. That doesn't mean you'll see anything. If the contrast is off you get either nothing at all or a top row of solid white blocks. The fix is the little blue screw on the back: turn it slowly, a bit at a time, usually clockwise, with some text on the screen so you can see when it appears. The guide says it's delicate and stops at both ends, so don't force it.
+
+<!-- TODO(adam): what yours did when you first powered up, and how much fiddling the screw took. -->
+
+## The code
+
+Nine activities from the guide:
+
+| Script | What it does | New idea |
+|---|---|---|
+| `01_hello.py` | "Hello, World!", and set the contrast | `I2cLcd`, `putstr()` |
+| `02_everything.py` | A tour of the library | `move_to()`, backlight, cursors |
+| `03_counter.py` | A counter that flickers | `clear()` |
+| `04_better_counter.py` | A counter that doesn't | only write what changes |
+| `05_environment.py` | Live temperature and humidity | fixed-width numbers |
+| `06_high_low.py` | Current, lowest and highest | tracking a min and max |
+| `07_strand_colours.py` | The LCD names the strand's colour | a list to fix a dictionary's order |
+| `08_random_colour.py` | Random colours and their RGB values | `random.randint()` |
+| `09_scrolling.py` | Scrolling text | slices |
+
+**Rows and columns.** `move_to(column, row)` puts the cursor somewhere, counting from 0: columns 0 to 15, rows 0 and 1. `putstr()` writes from there. Write past column 15 and it wraps onto the next row, which the everything script shows you on purpose.
+
+**Writing doesn't rub out.** This is the whole day, really. The screen keeps whatever's on it until something writes over it. Activity 3 gets round that by calling `clear()` every second and redrawing, and it flickers like a dodgy strip light. Activity 4 writes `Count: ` once and then only rewrites the number:
+
+```python
+lcd.putstr("Count: ")
+for i in range(500):
+    lcd.move_to(7, 0)       # just after "Count: "
+    lcd.putstr(str(i))
+```
+
+No clear, no flicker. That's fine for a counter that only goes up, because each number is at least as long as the last. Temperatures go down, though. The guide warns you: drop from 10.1 to 9.9 and you get `9.91`, because the old `1` is still sat at the end. Its answer is to clear the screen. The lesson's answer is to make every number the same width:
+
+```python
+lcd.putstr("{:5.1f}".format(21.4))   # " 21.4": always 5 characters, spaces in front
+```
+
+Five characters every time, so the new number always covers the old one. Boring. Works.
+
+<!-- TODO(adam): did you see the flicker in activity 3? Your room's temperature and humidity on the screen would make a nice photo. -->
+
+**Lowest and highest.** Activity 6 takes the first reading as both the low and the high, then checks every new one with `<` and `>`. Only a new record gets rewritten. The quickest way to test the high is to breathe on the sensor, which I've done before, and which still feels a bit daft.
+
+<!-- TODO(adam): only keep that last line if you breathed on it again today. -->
+
+**Naming the colours.** Activity 7 brings the strand in: a dictionary of colour names to colours, the strand shows one, and the screen says which. The guide points out that a dictionary doesn't promise to keep things in order. So the lesson loops over a list of names instead, and uses the dictionary to look each one up. The list decides the order and the dictionary does the lookup.
+
+**Random colours.** Activity 8 picks three random numbers from 0 to 255 every five seconds, shows the colour on the strand and its R, G and B on the screen. The guide's recap calls it "Our usual re-use of your newfound knowledge (hello there random!)". The lesson sends a fifth of each value to the strand so it doesn't blind you, same as Day 10. The screen still shows the full numbers.
+
+**Scrolling.** Activity 9 shows the first sixteen characters, `text[:16]`, then moves the first character to the end, `text[1:] + text[0]`, and shows it again. Do that every half a second and the message slides left. Sixteen spaces on the end leave a gap before it comes back round.
+
+**The stop button.** Still there. Everything that loops stops on BOOTSEL as well as Ctrl+C, and clears the screen on the way out.
+
+### Extras
+
+- **`00_i2c_scan.py`:** scans the bus and names what it finds, and if only one device answers, it tells you which one to go and check.
+- **`10_custom_chars.py`:** draw your own characters. Every character on the screen is a grid of dots, 5 wide and 8 tall. `custom_char(slot, rows)` stores one of your own in one of eight slots, as eight numbers, one per row of dots:
+
+  ```python
+  TREE = [0b00100,
+          0b01110,
+          0b00100,
+          0b01110,
+          0b11111,
+          0b01110,
+          0b11111,
+          0b00100]
+  lcd.custom_char(0, TREE)
+  lcd.putstr(chr(0) + " Let it Glow! " + chr(0))
+  ```
+
+  Squint at the ones and you can see the tree. A snowflake and a present get the same treatment. Snow falls at random on the bottom row and the strand twinkles warm white.
+
+- **`11_christmas_countdown.py`:** a countdown to Christmas, to the second. The catch is the Pico doesn't know what day it is. Its clock starts at 2021 every time it powers up. The lesson runs `mpremote rtc --set` first, which copies the time from the computer onto it. Then `time.mktime()` turns Christmas into a number of seconds, and `divmod()` splits what's left into days, hours, minutes and seconds:
+
+  ```text
+  Christmas in:
+    1d 14h 03m 22s
+  ```
+
+  The bottom row is rewritten every second at a fixed width, activity 4's trick again. Candy cane on the strand, and on Christmas Day itself it says Merry Christmas and the strand goes rainbow.
+
+<!-- TODO(adam): photo of the custom characters and/or the countdown on the screen. -->
+
+## That's the calendar
+
+<!-- TODO(adam): your verdict on Day 12, and on the whole thing. Favourite box, least favourite (the keypad?), what you'd tell someone buying it next year. Only what you think: I've left this for you. -->
+
+The guide signs off with "That's it folks, it's the end of Let it Glow :(", and explains it's twelve days, not twenty-five, to keep it affordable. Twelve boxes, then:
+
+1. [Day 1]({% post_url 2026-12-01-let-it-glow-pico-advent-day-1 %}): the Pico, and getting started
+2. [Day 2]({% post_url 2026-12-03-let-it-glow-pico-advent-day-2 %}): one LED, one resistor
+3. [Day 3]({% post_url 2026-12-05-let-it-glow-pico-advent-day-3 %}): two buttons
+4. [Day 4]({% post_url 2026-12-07-let-it-glow-pico-advent-day-4 %}): a bar graph
+5. [Day 5]({% post_url 2026-12-09-let-it-glow-pico-advent-day-5 %}): DIP switches
+6. [Day 6]({% post_url 2026-12-11-let-it-glow-pico-advent-day-6 %}): RGB LEDs
+7. [Day 7]({% post_url 2026-12-13-let-it-glow-pico-advent-day-7 %}): a slider
+8. [Day 8]({% post_url 2026-12-15-let-it-glow-pico-advent-day-8 %}): a ring of twelve
+9. [Day 9]({% post_url 2026-12-17-let-it-glow-pico-advent-day-9 %}): a temperature sensor
+10. [Day 10]({% post_url 2026-12-19-let-it-glow-pico-advent-day-10 %}): a strand of fifteen
+11. [Day 11]({% post_url 2026-12-21-let-it-glow-pico-advent-day-11 %}): a keypad
+12. Day 12: a screen
+
+And the repo's got room for The Pi Hut's other Pico calendar, 2022's [12 Projects of Codemas](https://thepihut.com/pages/maker-advent-2022-guides), which has its own folder waiting for next December.
+
+The guide's last line is "Have a Merry Blinkmas and a Blinky New Year, from everyone at The Pi Hut!" I've let worse puns go this month.
+
+Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day12) if you're playing along. Put the kettle on, and Merry Christmas.
+
+## References
+
+- [The Pi Hut: Day 12 – Dazzling Displays](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-12-dazzling-displays)
+- [abuxton/pihut-advent, Day 12](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day12)
+- [T-622/RPI-PICO-I2C-LCD](https://github.com/T-622/RPI-PICO-I2C-LCD), the LCD library
+- [MicroPython docs: machine.I2C](https://docs.micropython.org/en/latest/library/machine.I2C.html)
+- [mpremote docs](https://docs.micropython.org/en/latest/reference/mpremote.html)
+- [Let it Glow, Day 11: Merry Membrane, and a Passcode for the Presents]({% post_url 2026-12-21-let-it-glow-pico-advent-day-11 %})
+- [Let it Glow, Day 9: Ice Cold Coding, and a Library That Moved On]({% post_url 2026-12-17-let-it-glow-pico-advent-day-9 %})
+- [Pico pinout](https://pico.pinout.xyz)
+
+> 🤖 **AI co-author:** [Claude Code](https://claude.com/claude-code)
