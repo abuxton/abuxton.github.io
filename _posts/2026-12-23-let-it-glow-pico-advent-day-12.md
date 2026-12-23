@@ -227,12 +227,15 @@ A couple more:
 It's in [`let-it-glow/day12.5`](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day12.5), with a lesson like every other day.
 
 There were other things I thought of to extend even this little addition. ( random line from a text file, randomise the lights on power, just for example) I could keep going; the one thing this fun little kit has done is light a very big creative spark for electronics; it was smouldering interest before. 
+
 - Something I was looking at during lockdown (yes, that long ago!) but was limited by funds and space, but now realise I can proxy reducing the need for both until I have them. [https://github.com/abuxton/mc-loom-sim](https://github.com/abuxton/mc-loom-sim)
 - A thing that amuses me, so I thought to build. [https://github.com/abuxton/my-social-meter](https://github.com/abuxton/my-social-meter)
 - I'm the Big generation. And with the new emergence of A.I., why would I not consider this [https://github.com/abuxton/my-zoltar](https://github.com/abuxton/my-zoltar)
 - Apple is bringing one of the books that formed my adult life to TV, and across social media I fell down a rabbit hole of cyberdecks. So of course I crossed the two in ideation [https://github.com/abuxton/my-cyber-books](https://github.com/abuxton/my-cyber-books)
 
-## That's the calendar
+But those are for you, the reader, to keep an eye on or await 2027 updates to this space and see...
+
+## That's it for the calendar
 
 Fiddly wires aside, it was a fun day. And unlike a certain keypad, the screen's a proper, reusable component. It's going on the pile.
 
