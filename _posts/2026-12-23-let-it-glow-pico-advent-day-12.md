@@ -203,7 +203,7 @@ A few other bits:
 
 - **Two rows.** A `|` splits the message: top row before it, bottom row after. A row that fits sits still in the middle; a longer one scrolls.
 - **Plain English only.** The screen's built-in font is letters, numbers and punctuation, plus your eight pictures. A `£` or a phone emoji comes out as `?`.
-- **No computer needed.** MicroPython runs a file called `main.py` every time the Pico powers up. Copy the scroller on as `main.py` and it'll show your message from any USB plug. `say.sh --save-only` changes the message while it's installed, and the lesson has a step to take it off again. Do that before the next project, or it'll start every time you plug the Pico in.
+- **No computer needed.** MicroPython runs a file called `main.py` every time the Pico powers up. Copy the scroller on as `main.py`, and it'll show your message from any USB plug. `say.sh --save-only` changes the message while it's installed, and the lesson has a step to take it off again. Do that before the next project, or it'll start every time you plug the Pico in.
 
 ### Will it run off a battery pack?
 
@@ -225,6 +225,12 @@ A couple more:
 - **New message?** Back on the laptop, `say.sh --save-only "..."`. mpremote stops `main.py` to make the change.
 
 It's in [`let-it-glow/day12.5`](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day12.5), with a lesson like every other day.
+
+I could keep going: the one thing this fun little kit has done is light a very big creative spark for electronics; it was smouldering interest before. 
+- Something I was looking at during lockdown (yes, that long ago!) but was limited by funds and space, but now realise I can proxy reducing the need for both until I have them. [https://github.com/abuxton/mc-loom-sim](https://github.com/abuxton/mc-loom-sim)
+- A thing that amuses me, so I thought to build. [https://github.com/abuxton/my-social-meter](https://github.com/abuxton/my-social-meter)
+- I'm the Big generation. And with the new emergence of A.I., why would I not consider this [https://github.com/abuxton/my-zoltar](https://github.com/abuxton/my-zoltar)
+- Apple is bringing one of the books that formed my adult life to TV, and across social media I fell down a rabbit hole of cyberdecks. So of course I crossed the two in ideation [https://github.com/abuxton/my-cyber-books](https://github.com/abuxton/my-cyber-books)
 
 ## That's the calendar
 
