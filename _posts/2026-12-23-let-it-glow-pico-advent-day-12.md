@@ -211,6 +211,9 @@ The first thing I asked once it worked: can I just plug the Pico into a micro US
 
 **Yes, once it's `main.py`.** The pack powers the Pico, MicroPython runs `main.py` at power-up, and off it goes. Message, twinkle, the lot. No laptop.
 
+![The breadboard and the LCD on a white shelf, away from the desk, with a single black USB cable running off to the right to the battery pack. The screen is lit blue, scrolling part of 'a Blinky New Year' on the top row with the emoticons along the bottom](/assets/img/posts/let-it-glow-day-12/on-battery-power.jpeg){: width="553" height="311" }
+_Off the desk, onto a shelf, and running off a battery pack. No laptop in sight. "...and a Blinky New Year" on its way round the top row._
+
 **And it's regulated, twice.** The pack puts out a regulated 5 V, because that's what USB is. Then the Pico has its own regulator on board, which turns that into a steady 3.3 V for its chip and the 3V3 OUT pin, so the sensor and the GPIO pins are looked after. The strand and the LCD are on VBUS, pin 40, which is the USB 5 V passed straight through. The Pico doesn't regulate that, but it doesn't need to: the pack already has, same as the laptop does.
 
 **The catch is it doesn't draw enough.** Roughly 25 mA for the Pico, 20 to 30 for the backlight, and a few each for the LEDs, because the twinkle never goes past 40. Call it 60 to 100 mA all in. Plenty of power banks decide nothing's plugged in below about 100 mA and switch themselves off after half a minute. So if the screen goes dark, blame the pack, not the code. Some have a low-power mode for exactly this, often a double press of the button. The flip side: a 10,000 mAh pack should keep it going for well over a day.
