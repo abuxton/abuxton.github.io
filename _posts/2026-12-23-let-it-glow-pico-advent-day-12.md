@@ -7,21 +7,20 @@ tags: [raspberry-pi-pico, micropython, advent, christmas, do-nothing-scripting, 
 mermaid: true
 ---
 
-<!-- DRAFT: every TODO(adam) below needs your words, your result or your photo. Delete each comment as you go. Nothing here claims anything happened at the desk yet. -->
-
 Right. Box twelve, the 23rd of December, and the last one. [Day 11]({% post_url 2026-12-21-let-it-glow-pico-advent-day-11 %}) gave me a keypad held in by friction and hope, and a present list that could only print to my terminal. Day 12 gives me a screen. Somewhere to put the words, at last.
 
-<!-- TODO(adam): opener. How you feel about the last box, anything from the morning. -->
+It's not the only advent calendar on the go round here, either.
+
+![A LEGO Star Wars advent calendar on a shelf against a white wall, most of its doors torn open, with a row of tiny LEGO spaceships lined up along the top of the box](/assets/img/posts/let-it-glow-day-12/the-other-advent-calendar.jpeg){: width="600" height="450" }
+_The other advent calendar. The Star Wars one is going well, thanks for asking. It's got a few more doors to go than this one._
 
 ## What's in box twelve
 
 - A 16×2 LCD: two rows of sixteen characters, with a little board soldered on the back
 - Four male-to-female jumper wires
 
-![The contents of box twelve: a 16x2 LCD with its I2C backpack and four jumper wires](https://cdn.shopify.com/s/files/1/0176/3274/files/let-it-glow-day-12-contents.jpg?v=1701995012){: width="600" height="343" }
-_Box twelve. Image: [The Pi Hut, Let it Glow Day 12: Dazzling Displays](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-12-dazzling-displays)._
-
-<!-- TODO(adam): swap for your own photo of the box if you've got one: assets/img/posts/let-it-glow-day-12/ -->
+![Box twelve open on a white shelf, the LCD still in its plastic bag inside. Behind it, the breadboard still has the Day 11 keypad plugged in, with the keypad lying flat in front, and the rest of the calendar's boxes are stacked in their drawer at the back](/assets/img/posts/let-it-glow-day-12/box-twelve-and-the-keypad.jpeg){: width="450" height="600" }
+_Box twelve, opened. The LCD's still in its bag, and the Day 11 keypad is still plugged in, enjoying its last few minutes on the board._
 
 The board on the back is the clever bit. It's called a backpack, and it's got a tiny blue screw for the contrast and a black jumper on two pins that turns the backlight on. Neither of those is optional, as it turns out.
 
@@ -44,8 +43,6 @@ Some backpacks come as `0x3F` instead, so the first thing the lesson does is sca
 0x27 - LCD backpack
 0x38 - temperature sensor
 ```
-
-<!-- TODO(adam): paste your real scan output (step 13). If yours said 0x3F, that's a story. -->
 
 **A library again.** Like the sensor on Day 9, someone's already written the hard part. Two files, `lcd_api.py` (what to say to the LCD) and `pico_i2c_lcd.py` (how to say it over I2C), from [T-622/RPI-PICO-I2C-LCD](https://github.com/T-622/RPI-PICO-I2C-LCD). The guide has you copy and paste them into Thonny. The lesson downloads a pinned copy and `mpremote cp`s them across instead, same as Day 9. After that it's this:
 
@@ -84,13 +81,14 @@ _The finished circuit. The guide says "We really recommend triple-checking every
 
 The one to watch: **the LCD wants 5 V and the sensor wants 3.3 V.** Two power wires, right next to each other, going to different pins. Swap them and you'll have a bad day.
 
-<!-- TODO(adam): photo of your wired-up board. How the build went: anything misaligned this time? -->
+And it's fiddly. Fiddly wires, and more wiring chaos than the Gremlins loose in a RadioShack, and that's *with* the backpack on the LCD. Without it you'd be finding homes for a load more on a board that's already full. On [Day 10]({% post_url 2026-12-19-let-it-glow-pico-advent-day-10 %}) my desk looked like Kingston Falls. Today the Gremlins have got into the electronics shop.
+
+![The finished Day 12 circuit on a Linux-commands mouse mat: the breadboard with the temperature sensor at the left and the Pico in the middle, a tangle of red, orange, yellow, black and white jumpers looping over the top, the LED strand glowing blue as it winds round the mat, and the LCD propped at the right reading 'Strand colour: Blue'](/assets/img/posts/let-it-glow-day-12/strand-colour-blue.jpeg){: width="450" height="600" }
+_Activity 7 working: the strand's blue, and the screen says so. Count the jumpers. Go on._
 
 ### Contrast, or a row of white blocks
 
 Power it up and the backlight comes on. That doesn't mean you'll see anything. If the contrast is off you get either nothing at all or a top row of solid white blocks. The fix is the little blue screw on the back: turn it slowly, a bit at a time, usually clockwise, with some text on the screen so you can see when it appears. The guide says it's delicate and stops at both ends, so don't force it.
-
-<!-- TODO(adam): what yours did when you first powered up, and how much fiddling the screw took. -->
 
 ## The code
 
@@ -127,11 +125,7 @@ lcd.putstr("{:5.1f}".format(21.4))   # " 21.4": always 5 characters, spaces in f
 
 Five characters every time, so the new number always covers the old one. Boring. Works.
 
-<!-- TODO(adam): did you see the flicker in activity 3? Your room's temperature and humidity on the screen would make a nice photo. -->
-
-**Lowest and highest.** Activity 6 takes the first reading as both the low and the high, then checks every new one with `<` and `>`. Only a new record gets rewritten. The quickest way to test the high is to breathe on the sensor, which I've done before, and which still feels a bit daft.
-
-<!-- TODO(adam): only keep that last line if you breathed on it again today. -->
+**Lowest and highest.** Activity 6 takes the first reading as both the low and the high, then checks every new one with `<` and `>`. Only a new record gets rewritten. The quickest way to test the high is to breathe on the sensor, as on Day 9.
 
 **Naming the colours.** Activity 7 brings the strand in: a dictionary of colour names to colours, the strand shows one, and the screen says which. The guide points out that a dictionary doesn't promise to keep things in order. So the lesson loops over a list of names instead, and uses the dictionary to look each one up. The list decides the order and the dictionary does the lookup.
 
@@ -170,11 +164,9 @@ Five characters every time, so the new number always covers the old one. Boring.
 
   The bottom row is rewritten every second at a fixed width, activity 4's trick again. Candy cane on the strand, and on Christmas Day itself it says Merry Christmas and the strand goes rainbow.
 
-<!-- TODO(adam): photo of the custom characters and/or the countdown on the screen. -->
-
 ## That's the calendar
 
-<!-- TODO(adam): your verdict on Day 12, and on the whole thing. Favourite box, least favourite (the keypad?), what you'd tell someone buying it next year. Only what you think: I've left this for you. -->
+Fiddly wires aside, it was a fun day. And unlike a certain keypad, the screen's a proper, reusable component. It's going on the pile.
 
 The guide signs off with "That's it folks, it's the end of Let it Glow :(", and explains it's twelve days, not twenty-five, to keep it affordable. Twelve boxes, then:
 
