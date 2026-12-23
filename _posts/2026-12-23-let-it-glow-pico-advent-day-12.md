@@ -177,6 +177,11 @@ So there's a Day 12.5. It comes in two halves, because the Pico can't see my key
 ./let-it-glow/day12.5/say.sh "Merry Christmas /tree|from the Pico /smile"
 ```
 
+Or run it with no message and it asks you. My first go, the classic:
+
+![A photo of the laptop screen mid-lesson: step 7 lists the emoticons, /tree to /smile, and step 8 has run say.sh, which lists them again and waits at 'Your message:' with '/tree this is a test! /star' typed in](/assets/img/posts/let-it-glow-day-12/say-sh-in-the-lesson.jpeg){: width="450" height="600" }
+_Steps 7 and 8 of the lesson. The emoticon list, then `Your message: /tree this is a test! /star`. Every first message is a test message. It's the law._
+
 The file's the clever bit, if anything here is. The Pico's got a little filesystem, like a tiny USB stick, and that's where the libraries went on Days 9 and 12. A text file goes on the same way, and `open("message.txt")` reads it just like Python on the laptop would. New words, no new code.
 
 **Emoticons.** Type a slash and a name and you get a picture. The LCD only has eight slots for home-made characters, so there are eight: Day 12's `/tree`, `/snow` and `/present`, plus `/star`, `/bell`, `/heart`, `/cane` and `/smile`. `/gift` and `/snowflake` work too, and `//` gets you a plain slash for anyone who wants to scroll a file path at their family. The swapping is a loop over the characters: see a `/`, collect the letters after it, and if they spell a name on the list, put in that picture instead.
@@ -190,6 +195,9 @@ EMOTICONS = {
 ```
 
 `say.sh --emoticons` lists them by reading that dictionary straight out of `scroller.py`, so if you draw your own, the list keeps up.
+
+![The LCD propped at the edge of the desk mat, lit blue, with a row of the little home-made emoticons across it, and the breadboard and its jumpers behind](/assets/img/posts/let-it-glow-day-12/emoticons-on-the-lcd.jpeg){: width="311" height="553" }
+_The emoticons on the real thing. Tiny, five dots wide, and very pleased with themselves._
 
 A few other bits:
 
