@@ -9,7 +9,7 @@ mermaid: true
 
 Right. Box twelve, the 23rd of December, and the last one. [Day 11]({% post_url 2026-12-21-let-it-glow-pico-advent-day-11 %}) gave me a keypad held in by friction and hope, and a present list that could only print to my terminal. Day 12 gives me a screen. Somewhere to put the words, at last.
 
-It's not the only advent calendar on the go round here, either.
+It's not the only advent calendar on the go round here, mind.
 
 ![A LEGO Star Wars advent calendar on a shelf against a white wall, most of its doors torn open, with a row of tiny LEGO spaceships lined up along the top of the box](/assets/img/posts/let-it-glow-day-12/the-other-advent-calendar.jpeg){: width="600" height="450" }
 _The other advent calendar. The Star Wars one is going well, thanks for asking. It's got a few more doors to go than this one._
@@ -22,13 +22,13 @@ _The other advent calendar. The Star Wars one is going well, thanks for asking. 
 ![Box twelve open on a white shelf, the LCD still in its plastic bag inside. Behind it, the breadboard still has the Day 11 keypad plugged in, with the keypad lying flat in front, and the rest of the calendar's boxes are stacked in their drawer at the back](/assets/img/posts/let-it-glow-day-12/box-twelve-and-the-keypad.jpeg){: width="450" height="600" }
 _Box twelve, opened. The LCD's still in its bag, and the Day 11 keypad is still plugged in, enjoying its last few minutes on the board._
 
-The board on the back is the clever bit. It's called a backpack, and it's got a tiny blue screw for the contrast and a black jumper on two pins that turns the backlight on. Neither of those is optional, as it turns out.
+The board on the back is the clever bit. It's called a backpack. It's got a tiny blue screw for the contrast and a black jumper on two pins for the backlight, and you need both.
 
 ## The theory, with a brew
 
-**Why the backpack?** A bare LCD wants about ten wires. Ten. On a breadboard that's already got a strand of fairy lights wrapped round it. The backpack is an I2C chip that takes the two wires from [Day 9]({% post_url 2026-12-17-let-it-glow-pico-advent-day-9 %}), SDA and SCL, and drives all ten for you. Four jumpers instead of ten. Lovely.
+**Why the backpack?** A bare LCD wants about ten wires. Ten. On a breadboard that's already got fairy lights wrapped round it like a Christmas tree in a pub. The backpack is an I2C chip that takes the two wires from [Day 9]({% post_url 2026-12-17-let-it-glow-pico-advent-day-9 %}), SDA and SCL, and drives all ten for you. Four jumpers instead of ten. Lovely stuff.
 
-**Two devices, one bus.** The temperature sensor comes back today, and it shares those same two wires with the screen. That works because everything on an I2C bus has an address, and only answers to its own. The LCD is `0x27`; the sensor is `0x38`. The Pico shouts a name down the wire and the right one answers.
+**Two devices, one bus.** The temperature sensor comes back today, and it shares those same two wires with the screen. That works because everything on an I2C bus has an address, and only answers to its own. The LCD is `0x27`; the sensor is `0x38`. The Pico shouts a name down the wire and the right one puts its hand up.
 
 ```mermaid
 flowchart LR
@@ -44,7 +44,7 @@ Some backpacks come as `0x3F` instead, so the first thing the lesson does is sca
 0x38 - temperature sensor
 ```
 
-**A library again.** Like the sensor on Day 9, someone's already written the hard part. Two files, `lcd_api.py` (what to say to the LCD) and `pico_i2c_lcd.py` (how to say it over I2C), from [T-622/RPI-PICO-I2C-LCD](https://github.com/T-622/RPI-PICO-I2C-LCD). The guide has you copy and paste them into Thonny. The lesson downloads a pinned copy and `mpremote cp`s them across instead, same as Day 9. After that it's this:
+**A library again.** Like the sensor on Day 9, someone else has already done the hard bit, bless them. Two files, `lcd_api.py` (what to say to the LCD) and `pico_i2c_lcd.py` (how to say it over I2C), from [T-622/RPI-PICO-I2C-LCD](https://github.com/T-622/RPI-PICO-I2C-LCD). The guide has you copy and paste them into Thonny. The lesson downloads a pinned copy and `mpremote cp`s them across instead, same as Day 9. After that it's this:
 
 ```python
 i2c = I2C(1, sda=Pin(14), scl=Pin(15), freq=400000)
@@ -56,7 +56,7 @@ The guide describes the library as "Marvellous!", and I'm not going to argue.
 
 ## Building it
 
-The keypad comes out, and I can't say I'll miss it. The block LED goes back in its box. The strand stays where it is, still on VBUS, GP2 and GND. The temperature sensor comes back from Day 9, top left, waffle side facing you. Then the LCD's four wires, female ends on the backpack:
+The keypad comes out. I won't miss it. The block LED goes back in its box. The strand stays where it is, still on VBUS, GP2 and GND. The temperature sensor comes back from Day 9, top left, waffle side facing you. Then the LCD's four wires, female ends on the backpack:
 
 ```text
 LCD backpack
@@ -79,16 +79,16 @@ strand: unchanged from Day 10
 ![Breadboard diagram of the complete Day 12 circuit: the blue temperature sensor top left, the strand's three wires at the top right with an arrow labelled 'Striped wire!', and the 16x2 LCD off the bottom right, its GND, VCC, SDA and SCL jumpers looping back to the Pico, with SDA and SCL meeting the sensor's wires at pins 19 and 20](https://cdn.shopify.com/s/files/1/0176/3274/files/Day_12_complete_blog.jpg?v=1702340017){: width="600" height="854" }
 _The finished circuit. The guide says "We really recommend triple-checking everything!", and after Day 7 and Day 11 I'm in no position to disagree. Image: [The Pi Hut, Let it Glow Day 12: Dazzling Displays](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-12-dazzling-displays)._
 
-The one to watch: **the LCD wants 5 V and the sensor wants 3.3 V.** Two power wires, right next to each other, going to different pins. Swap them and you'll have a bad day.
+The one to watch: **the LCD wants 5 V and the sensor wants 3.3 V.** Two power wires, right next to each other, going to different pins. Swap them and you'll have a bad day, and so will the sensor.
 
-And it's fiddly. Fiddly wires, and more wiring chaos than the Gremlins loose in a RadioShack, and that's *with* the backpack on the LCD. Without it you'd be finding homes for a load more on a board that's already full. On [Day 10]({% post_url 2026-12-19-let-it-glow-pico-advent-day-10 %}) my desk looked like Kingston Falls. Today the Gremlins have got into the electronics shop.
+And it's fiddly. Fiddly wires, and more wiring chaos than the Gremlins loose in a RadioShack, and that's *with* the backpack on the LCD. Without it you'd be finding homes for a load more on a board that's already rammed. On [Day 10]({% post_url 2026-12-19-let-it-glow-pico-advent-day-10 %}) my desk looked like Kingston Falls. Today the Gremlins have got into the electronics shop.
 
 ![The finished Day 12 circuit on a Linux-commands mouse mat: the breadboard with the temperature sensor at the left and the Pico in the middle, a tangle of red, orange, yellow, black and white jumpers looping over the top, the LED strand glowing blue as it winds round the mat, and the LCD propped at the right reading 'Strand colour: Blue'](/assets/img/posts/let-it-glow-day-12/strand-colour-blue.jpeg){: width="450" height="600" }
 _Activity 7 working: the strand's blue, and the screen says so. Count the jumpers. Go on._
 
 ### Contrast, or a row of white blocks
 
-Power it up and the backlight comes on. That doesn't mean you'll see anything. If the contrast is off you get either nothing at all or a top row of solid white blocks. The fix is the little blue screw on the back: turn it slowly, a bit at a time, usually clockwise, with some text on the screen so you can see when it appears. The guide says it's delicate and stops at both ends, so don't force it.
+Power it up and the backlight comes on. Don't get excited. That doesn't mean you'll see anything. If the contrast is off you get either nothing at all or a top row of solid white blocks. The fix is the little blue screw on the back: turn it slowly, a bit at a time, usually clockwise, with some text on the screen so you can see when it appears. The guide says it's delicate and stops at both ends, so don't force it.
 
 ## The code
 
@@ -127,13 +127,13 @@ Five characters every time, so the new number always covers the old one. Boring.
 
 **Lowest and highest.** Activity 6 takes the first reading as both the low and the high, then checks every new one with `<` and `>`. Only a new record gets rewritten. The quickest way to test the high is to breathe on the sensor, as on Day 9.
 
-**Naming the colours.** Activity 7 brings the strand in: a dictionary of colour names to colours, the strand shows one, and the screen says which. The guide points out that a dictionary doesn't promise to keep things in order. So the lesson loops over a list of names instead, and uses the dictionary to look each one up. The list decides the order and the dictionary does the lookup.
+**Naming the colours.** Activity 7 brings the strand in: a dictionary of colour names to colours, the strand shows one, and the screen says which. The guide points out that a dictionary doesn't promise to keep things in order. So the lesson loops over a list of names instead, and asks the dictionary for each colour as it goes.
 
-**Random colours.** Activity 8 picks three random numbers from 0 to 255 every five seconds, shows the colour on the strand and its R, G and B on the screen. The guide's recap calls it "Our usual re-use of your newfound knowledge (hello there random!)". The lesson sends a fifth of each value to the strand so it doesn't blind you, same as Day 10. The screen still shows the full numbers.
+**Random colours.** Activity 8 picks three random numbers from 0 to 255 every five seconds, shows the colour on the strand and its R, G and B on the screen. The guide's recap calls it "Our usual re-use of your newfound knowledge (hello there random!)". The lesson sends a fifth of each value to the strand so you've still got your eyesight on Boxing Day, same as Day 10. The screen still shows the full numbers.
 
 **Scrolling.** Activity 9 shows the first sixteen characters, `text[:16]`, then moves the first character to the end, `text[1:] + text[0]`, and shows it again. Do that every half a second and the message slides left. Sixteen spaces on the end leave a gap before it comes back round.
 
-**The stop button.** Still there. Everything that loops stops on BOOTSEL as well as Ctrl+C, and clears the screen on the way out.
+**The stop button.** Still there, still satisfying. Everything that loops stops on BOOTSEL as well as Ctrl+C, and clears the screen on the way out.
 
 ### Extras
 
@@ -166,7 +166,7 @@ Five characters every time, so the new number always covers the old one. Boring.
 
 ## Bonus: Day 12.5, say it on the screen
 
-Twelve boxes, and I wasn't quite done. Activity 9's scrolling text is great, but the message is baked into the code, and changing it means editing Python. I wanted to type something at the keyboard and have it scroll across the screen. With the Day 12 pictures in it, obviously.
+Twelve boxes, and I wasn't quite done. Activity 9's scrolling text is great, but the message is baked into the code, and changing it means editing Python. I wanted to type something at the keyboard and have it scroll across the screen, with the Day 12 pictures in it. Obviously. So I asked for a bonus.
 
 So there's a Day 12.5. It comes in two halves, because the Pico can't see my keyboard:
 
@@ -182,7 +182,7 @@ Or run it with no message and it asks you. My first go, the classic:
 ![A photo of the laptop screen mid-lesson: step 7 lists the emoticons, /tree to /smile, and step 8 has run say.sh, which lists them again and waits at 'Your message:' with '/tree this is a test! /star' typed in](/assets/img/posts/let-it-glow-day-12/say-sh-in-the-lesson.jpeg){: width="450" height="600" }
 _Steps 7 and 8 of the lesson. The emoticon list, then `Your message: /tree this is a test! /star`. Every first message is a test message. It's the law._
 
-The file's the clever bit, if anything here is. The Pico's got a little filesystem, like a tiny USB stick, and that's where the libraries went on Days 9 and 12. A text file goes on the same way, and `open("message.txt")` reads it just like Python on the laptop would. New words, no new code.
+The file's the clever bit, if any of it is. The Pico's got a little filesystem, like a tiny USB stick, and that's where the libraries went on Days 9 and 12. A text file goes on the same way, and `open("message.txt")` reads it just like Python on the laptop would. New words, no new code.
 
 **Emoticons.** Type a slash and a name and you get a picture. The LCD only has eight slots for home-made characters, so there are eight: Day 12's `/tree`, `/snow` and `/present`, plus `/star`, `/bell`, `/heart`, `/cane` and `/smile`. `/gift` and `/snowflake` work too, and `//` gets you a plain slash for anyone who wants to scroll a file path at their family. The swapping is a loop over the characters: see a `/`, collect the letters after it, and if they spell a name on the list, put in that picture instead.
 
@@ -205,6 +205,22 @@ A few other bits:
 - **Plain English only.** The screen's built-in font is letters, numbers and punctuation, plus your eight pictures. A `£` or a phone emoji comes out as `?`.
 - **No computer needed.** MicroPython runs a file called `main.py` every time the Pico powers up. Copy the scroller on as `main.py` and it'll show your message from any USB plug. `say.sh --save-only` changes the message while it's installed, and the lesson has a step to take it off again. Do that before the next project, or it'll start every time you plug the Pico in.
 
+### Will it run off a battery pack?
+
+The first thing I asked once it worked: can I just plug the Pico into a micro USB battery pack, and it'll run the lights and the message? And is the USB power self-regulating?
+
+**Yes, once it's `main.py`.** The pack powers the Pico, MicroPython runs `main.py` at power-up, and off it goes. Message, twinkle, the lot. No laptop.
+
+**And it's regulated, twice.** The pack puts out a regulated 5 V, because that's what USB is. Then the Pico has its own regulator on board, which turns that into a steady 3.3 V for its chip and the 3V3 OUT pin, so the sensor and the GPIO pins are looked after. The strand and the LCD are on VBUS, pin 40, which is the USB 5 V passed straight through. The Pico doesn't regulate that, but it doesn't need to: the pack already has, same as the laptop does.
+
+**The catch is it doesn't draw enough.** Roughly 25 mA for the Pico, 20 to 30 for the backlight, and a few each for the LEDs, because the twinkle never goes past 40. Call it 60 to 100 mA all in. Plenty of power banks decide nothing's plugged in below about 100 mA and switch themselves off after half a minute. So if the screen goes dark, blame the pack, not the code. Some have a low-power mode for exactly this, often a double press of the button. The flip side: a 10,000 mAh pack should keep it going for well over a day.
+
+A couple more:
+
+- **Any micro USB cable will do**, even a charge-only one. Nothing needs to talk to the Pico.
+- **BOOTSEL still stops it**, and it stays stopped until you unplug it and plug it back in. Don't hold BOOTSEL while plugging in, though: that's firmware mode.
+- **New message?** Back on the laptop, `say.sh --save-only "..."`. mpremote stops `main.py` to make the change.
+
 It's in [`let-it-glow/day12.5`](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day12.5), with a lesson like every other day.
 
 ## That's the calendar
@@ -226,9 +242,9 @@ The guide signs off with "That's it folks, it's the end of Let it Glow :(", and 
 11. [Day 11]({% post_url 2026-12-21-let-it-glow-pico-advent-day-11 %}): a keypad
 12. Day 12: a screen, and half a day more to type on it
 
-And the repo's got room for The Pi Hut's other Pico calendar, 2022's [12 Projects of Codemas](https://thepihut.com/pages/maker-advent-2022-guides), which has its own folder waiting for next December.
+And the repo's already got room for The Pi Hut's other Pico calendar, 2022's [12 Projects of Codemas](https://thepihut.com/pages/maker-advent-2022-guides), which has its own folder waiting for next December.
 
-The guide's last line is "Have a Merry Blinkmas and a Blinky New Year, from everyone at The Pi Hut!" I've let worse puns go this month.
+The guide's last line is "Have a Merry Blinkmas and a Blinky New Year, from everyone at The Pi Hut!" I've let worse puns go this month. Not many, mind.
 
 Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day12) if you're playing along. Put the kettle on, and Merry Christmas.
 
