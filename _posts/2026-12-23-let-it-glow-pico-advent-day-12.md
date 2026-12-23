@@ -164,6 +164,41 @@ Five characters every time, so the new number always covers the old one. Boring.
 
   The bottom row is rewritten every second at a fixed width, activity 4's trick again. Candy cane on the strand, and on Christmas Day itself it says Merry Christmas and the strand goes rainbow.
 
+## Bonus: Day 12.5, say it on the screen
+
+Twelve boxes, and I wasn't quite done. Activity 9's scrolling text is great, but the message is baked into the code, and changing it means editing Python. I wanted to type something at the keyboard and have it scroll across the screen. With the Day 12 pictures in it, obviously.
+
+So there's a Day 12.5. It comes in two halves, because the Pico can't see my keyboard:
+
+- **`say.sh`** runs on the laptop. It asks for a message, saves it to a file, `mpremote cp`s that across to the Pico as `message.txt`, and starts the scroller.
+- **`scroller.py`** runs on the Pico. It opens `message.txt`, swaps the emoticons in, and scrolls it.
+
+```bash
+./let-it-glow/day12.5/say.sh "Merry Christmas /tree|from the Pico /smile"
+```
+
+The file's the clever bit, if anything here is. The Pico's got a little filesystem, like a tiny USB stick, and that's where the libraries went on Days 9 and 12. A text file goes on the same way, and `open("message.txt")` reads it just like Python on the laptop would. New words, no new code.
+
+**Emoticons.** Type a slash and a name and you get a picture. The LCD only has eight slots for home-made characters, so there are eight: Day 12's `/tree`, `/snow` and `/present`, plus `/star`, `/bell`, `/heart`, `/cane` and `/smile`. `/gift` and `/snowflake` work too, and `//` gets you a plain slash for anyone who wants to scroll a file path at their family. The swapping is a loop over the characters: see a `/`, collect the letters after it, and if they spell a name on the list, put in that picture instead.
+
+```python
+EMOTICONS = {
+    "tree":  [0b00100, 0b01110, 0b00100, 0b01110, 0b11111, 0b01110, 0b11111, 0b00100],
+    "heart": [0b00000, 0b01010, 0b11111, 0b11111, 0b01110, 0b00100, 0b00000, 0b00000],
+    # ...and six more
+}
+```
+
+`say.sh --emoticons` lists them by reading that dictionary straight out of `scroller.py`, so if you draw your own, the list keeps up.
+
+A few other bits:
+
+- **Two rows.** A `|` splits the message: top row before it, bottom row after. A row that fits sits still in the middle; a longer one scrolls.
+- **Plain English only.** The screen's built-in font is letters, numbers and punctuation, plus your eight pictures. A `£` or a phone emoji comes out as `?`.
+- **No computer needed.** MicroPython runs a file called `main.py` every time the Pico powers up. Copy the scroller on as `main.py` and it'll show your message from any USB plug. `say.sh --save-only` changes the message while it's installed, and the lesson has a step to take it off again. Do that before the next project, or it'll start every time you plug the Pico in.
+
+It's in [`let-it-glow/day12.5`](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day12.5), with a lesson like every other day.
+
 ## That's the calendar
 
 Fiddly wires aside, it was a fun day. And unlike a certain keypad, the screen's a proper, reusable component. It's going on the pile.
@@ -181,7 +216,7 @@ The guide signs off with "That's it folks, it's the end of Let it Glow :(", and 
 9. [Day 9]({% post_url 2026-12-17-let-it-glow-pico-advent-day-9 %}): a temperature sensor
 10. [Day 10]({% post_url 2026-12-19-let-it-glow-pico-advent-day-10 %}): a strand of fifteen
 11. [Day 11]({% post_url 2026-12-21-let-it-glow-pico-advent-day-11 %}): a keypad
-12. Day 12: a screen
+12. Day 12: a screen, and half a day more to type on it
 
 And the repo's got room for The Pi Hut's other Pico calendar, 2022's [12 Projects of Codemas](https://thepihut.com/pages/maker-advent-2022-guides), which has its own folder waiting for next December.
 
@@ -193,6 +228,7 @@ Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/t
 
 - [The Pi Hut: Day 12 – Dazzling Displays](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-12-dazzling-displays)
 - [abuxton/pihut-advent, Day 12](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day12)
+- [abuxton/pihut-advent, Day 12.5](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day12.5), the bonus
 - [T-622/RPI-PICO-I2C-LCD](https://github.com/T-622/RPI-PICO-I2C-LCD), the LCD library
 - [MicroPython docs: machine.I2C](https://docs.micropython.org/en/latest/library/machine.I2C.html)
 - [mpremote docs](https://docs.micropython.org/en/latest/reference/mpremote.html)
