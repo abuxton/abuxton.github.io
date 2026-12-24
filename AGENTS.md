@@ -140,9 +140,19 @@ Write posts in the author's voice from the first draft: **Northern, English
   better than a polished one you wrote.
 - Keep it from sounding like a tidy, explanatory agent: avoid neat colon
   reveals and "two lessons for the price of one" summaries.
+- Read before you write. For a post in a series, read the previous post or
+  two first (for Let it Glow, the day before) and match their openings,
+  running jokes and sign-offs, so the series reads as one person.
+- Ground technical explanation in what actually happened at the desk: what he
+  built, what broke and how it got fixed. Write as someone sharing the
+  workbench, not issuing documentation.
+- Back opinions up, or flag them as opinion ("I think", "in my view").
+  Opinions with no evidence behind them are one of his pet hates, so don't
+  put them in his mouth.
 
 For examples, see the commits that rewrote drafts in his voice:
-`git log --grep voice`.
+`git log --grep voice`. Red Circle Games (`abuxton/rcg`), his other blog,
+uses the same voice in a softer, more reflective register.
 
 ### Code Blocks
 
