@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" width="1100" height="660" font-family="Helvetica, Arial, sans-serif">
+<rect width="1100" height="660" fill="#ffffff"/>
+<text x="40" y="50" font-size="26" font-weight="bold" fill="#222">Day 13: wire the Flipper to the Pico</text>
+<text x="40" y="78" font-size="16" fill="#555">Five Day 11 jumpers. TX goes to RX, and RX to TX: they cross. 5V shares the + rail.</text>
+<rect x="60" y="330" width="440" height="210" rx="40" fill="#f68a1e"/>
+<rect x="80" y="350" width="400" height="170" rx="28" fill="#fbf7f0"/>
+<rect x="110" y="400" width="170" height="90" rx="10" fill="#9aa58a" stroke="#555" stroke-width="3"/>
+<circle cx="380" cy="445" r="44" fill="#f68a1e"/><circle cx="380" cy="445" r="16" fill="#e0761a"/>
+<circle cx="455" cy="410" r="14" fill="#f68a1e"/>
+<text x="195" y="512" font-size="15" text-anchor="middle" fill="#555">Flipper Zero, screen facing you</text>
+<rect x="104" y="318" width="12" height="12" fill="#c9c9c9" stroke="#666" stroke-width="1.5"/>
+<text x="110" y="344" font-size="11" text-anchor="middle" fill="#444">1</text>
+<rect x="124" y="318" width="12" height="12" fill="#c9c9c9" stroke="#666" stroke-width="1.5"/>
+<text x="130" y="344" font-size="11" text-anchor="middle" fill="#444">2</text>
+<rect x="144" y="318" width="12" height="12" fill="#c9c9c9" stroke="#666" stroke-width="1.5"/>
+<text x="150" y="344" font-size="11" text-anchor="middle" fill="#444">3</text>
+<rect x="164" y="318" width="12" height="12" fill="#c9c9c9" stroke="#666" stroke-width="1.5"/>
+<text x="170" y="344" font-size="11" text-anchor="middle" fill="#444">4</text>
+<rect x="184" y="318" width="12" height="12" fill="#c9c9c9" stroke="#666" stroke-width="1.5"/>
+<text x="190" y="344" font-size="11" text-anchor="middle" fill="#444">5</text>
+<rect x="204" y="318" width="12" height="12" fill="#c9c9c9" stroke="#666" stroke-width="1.5"/>
+<text x="210" y="344" font-size="11" text-anchor="middle" fill="#444">6</text>
+<rect x="224" y="318" width="12" height="12" fill="#c9c9c9" stroke="#666" stroke-width="1.5"/>
+<text x="230" y="344" font-size="11" text-anchor="middle" fill="#444">7</text>
+<rect x="244" y="318" width="12" height="12" fill="#c9c9c9" stroke="#666" stroke-width="1.5"/>
+<text x="250" y="344" font-size="11" text-anchor="middle" fill="#444">8</text>
+<rect x="264" y="318" width="12" height="12" fill="#c9c9c9" stroke="#666" stroke-width="1.5"/>
+<text x="270" y="344" font-size="11" text-anchor="middle" fill="#444">9</text>
+<rect x="284" y="318" width="12" height="12" fill="#c9c9c9" stroke="#666" stroke-width="1.5"/>
+<text x="290" y="344" font-size="11" text-anchor="middle" fill="#444">10</text>
+<rect x="324" y="318" width="12" height="12" fill="#c9c9c9" stroke="#666" stroke-width="1.5"/>
+<text x="330" y="344" font-size="11" text-anchor="middle" fill="#444">11</text>
+<rect x="344" y="318" width="12" height="12" fill="#c9c9c9" stroke="#666" stroke-width="1.5"/>
+<text x="350" y="344" font-size="11" text-anchor="middle" fill="#444">12</text>
+<rect x="364" y="318" width="12" height="12" fill="#c9c9c9" stroke="#666" stroke-width="1.5"/>
+<text x="370" y="344" font-size="11" text-anchor="middle" fill="#444">13</text>
+<rect x="384" y="318" width="12" height="12" fill="#c9c9c9" stroke="#666" stroke-width="1.5"/>
+<text x="390" y="344" font-size="11" text-anchor="middle" fill="#444">14</text>
+<rect x="404" y="318" width="12" height="12" fill="#c9c9c9" stroke="#666" stroke-width="1.5"/>
+<text x="410" y="344" font-size="11" text-anchor="middle" fill="#444">15</text>
+<rect x="424" y="318" width="12" height="12" fill="#c9c9c9" stroke="#666" stroke-width="1.5"/>
+<text x="430" y="344" font-size="11" text-anchor="middle" fill="#444">16</text>
+<rect x="444" y="318" width="12" height="12" fill="#c9c9c9" stroke="#666" stroke-width="1.5"/>
+<text x="450" y="344" font-size="11" text-anchor="middle" fill="#444">17</text>
+<rect x="464" y="318" width="12" height="12" fill="#c9c9c9" stroke="#666" stroke-width="1.5"/>
+<text x="470" y="344" font-size="11" text-anchor="middle" fill="#444">18</text>
+<text x="270" y="300" font-size="12" text-anchor="middle" fill="#999">9 is 3V3: not this one</text>
+<line x1="270" y1="304" x2="270" y2="316" stroke="#bbb" stroke-width="1.5"/>
+<rect x="715" y="168" width="40" height="30" rx="4" fill="#bbb" stroke="#777" stroke-width="2"/>
+<line x1="700" y1="158" x2="770" y2="208" stroke="#d62828" stroke-width="5"/>
+<line x1="770" y1="158" x2="700" y2="208" stroke="#d62828" stroke-width="5"/>
+<text x="692" y="178" font-size="15" font-weight="bold" text-anchor="end" fill="#d62828">USB unplugged!</text>
+<rect x="660" y="198" width="150" height="390" rx="8" fill="#1f7a3a"/>
+<text x="735" y="430" font-size="18" text-anchor="middle" fill="#e8f5e9" transform="rotate(-90 735 430)">Raspberry Pi Pico</text>
+<circle cx="672" cy="225" r="5" fill="#e6c35c"/><circle cx="798" cy="225" r="5" fill="#e6c35c"/>
+<circle cx="672" cy="242" r="5" fill="#e6c35c"/><circle cx="798" cy="242" r="5" fill="#e6c35c"/>
+<circle cx="672" cy="259" r="5" fill="#e6c35c"/><circle cx="798" cy="259" r="5" fill="#e6c35c"/>
+<circle cx="672" cy="276" r="5" fill="#e6c35c"/><circle cx="798" cy="276" r="5" fill="#e6c35c"/>
+<circle cx="672" cy="293" r="5" fill="#e6c35c"/><circle cx="798" cy="293" r="5" fill="#e6c35c"/>
+<circle cx="672" cy="310" r="5" fill="#e6c35c"/><circle cx="798" cy="310" r="5" fill="#e6c35c"/>
+<circle cx="672" cy="327" r="5" fill="#e6c35c"/><circle cx="798" cy="327" r="5" fill="#e6c35c"/>
+<circle cx="672" cy="344" r="5" fill="#e6c35c"/><circle cx="798" cy="344" r="5" fill="#e6c35c"/>
+<circle cx="672" cy="361" r="5" fill="#e6c35c"/><circle cx="798" cy="361" r="5" fill="#e6c35c"/>
+<circle cx="672" cy="378" r="5" fill="#e6c35c"/><circle cx="798" cy="378" r="5" fill="#e6c35c"/>
+<circle cx="672" cy="395" r="5" fill="#e6c35c"/><circle cx="798" cy="395" r="5" fill="#e6c35c"/>
+<circle cx="672" cy="412" r="5" fill="#e6c35c"/><circle cx="798" cy="412" r="5" fill="#e6c35c"/>
+<circle cx="672" cy="429" r="5" fill="#e6c35c"/><circle cx="798" cy="429" r="5" fill="#e6c35c"/>
+<circle cx="672" cy="446" r="5" fill="#e6c35c"/><circle cx="798" cy="446" r="5" fill="#e6c35c"/>
+<circle cx="672" cy="463" r="5" fill="#e6c35c"/><circle cx="798" cy="463" r="5" fill="#e6c35c"/>
+<circle cx="672" cy="480" r="5" fill="#e6c35c"/><circle cx="798" cy="480" r="5" fill="#e6c35c"/>
+<circle cx="672" cy="497" r="5" fill="#e6c35c"/><circle cx="798" cy="497" r="5" fill="#e6c35c"/>
+<circle cx="672" cy="514" r="5" fill="#e6c35c"/><circle cx="798" cy="514" r="5" fill="#e6c35c"/>
+<circle cx="672" cy="531" r="5" fill="#e6c35c"/><circle cx="798" cy="531" r="5" fill="#e6c35c"/>
+<circle cx="672" cy="548" r="5" fill="#e6c35c"/><circle cx="798" cy="548" r="5" fill="#e6c35c"/>
+<text x="684" y="229" font-size="12" text-anchor="start" fill="#e8f5e9">1 GP0</text>
+<text x="684" y="246" font-size="12" text-anchor="start" fill="#e8f5e9">2 GP1</text>
+<text x="684" y="263" font-size="12" text-anchor="start" fill="#e8f5e9">3 GND</text>
+<text x="786" y="229" font-size="12" text-anchor="end" fill="#e8f5e9">VBUS 40</text>
+<text x="786" y="246" font-size="12" text-anchor="end" fill="#e8f5e9">39</text>
+<text x="786" y="263" font-size="12" text-anchor="end" fill="#e8f5e9">GND 38</text>
+<text x="786" y="297" font-size="12" text-anchor="end" fill="#e8f5e9">3V3 36</text>
+<rect x="966" y="200" width="28" height="390" rx="4" fill="#f3f3f3" stroke="#ccc"/>
+<line x1="998" y1="205" x2="998" y2="585" stroke="#d62828" stroke-width="2"/>
+<rect x="977" y="212" width="6" height="6" fill="#888"/>
+<rect x="977" y="229" width="6" height="6" fill="#888"/>
+<rect x="977" y="246" width="6" height="6" fill="#888"/>
+<rect x="977" y="263" width="6" height="6" fill="#888"/>
+<rect x="977" y="280" width="6" height="6" fill="#888"/>
+<rect x="977" y="297" width="6" height="6" fill="#888"/>
+<rect x="977" y="314" width="6" height="6" fill="#888"/>
+<rect x="977" y="331" width="6" height="6" fill="#888"/>
+<rect x="977" y="348" width="6" height="6" fill="#888"/>
+<rect x="977" y="365" width="6" height="6" fill="#888"/>
+<rect x="977" y="382" width="6" height="6" fill="#888"/>
+<rect x="977" y="399" width="6" height="6" fill="#888"/>
+<rect x="977" y="416" width="6" height="6" fill="#888"/>
+<rect x="977" y="433" width="6" height="6" fill="#888"/>
+<rect x="977" y="450" width="6" height="6" fill="#888"/>
+<rect x="977" y="467" width="6" height="6" fill="#888"/>
+<rect x="977" y="484" width="6" height="6" fill="#888"/>
+<rect x="977" y="501" width="6" height="6" fill="#888"/>
+<rect x="977" y="518" width="6" height="6" fill="#888"/>
+<rect x="977" y="535" width="6" height="6" fill="#888"/>
+<rect x="977" y="552" width="6" height="6" fill="#888"/>
+<rect x="977" y="569" width="6" height="6" fill="#888"/>
+<text x="980" y="612" font-size="13" font-weight="bold" text-anchor="middle" fill="#d62828">+ rail</text>
+<text x="980" y="628" font-size="12" text-anchor="middle" fill="#d62828">5V only</text>
+<polyline points="803,225 980,225" fill="none" stroke="#7b2cbf" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="110,318 110,110 1040,110 1040,300 980,300" fill="none" stroke="#d62828" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="330,318 330,140 828,140 828,259 803,259" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="370,318 370,242 667,242" fill="none" stroke="#f77f00" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="390,318 390,225 667,225" fill="none" stroke="#d4a017" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="980,400 1060,400" fill="none" stroke="#d62828" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="980,450 1060,450" fill="none" stroke="#d62828" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="980" cy="225" r="5" fill="#333"/>
+<circle cx="980" cy="300" r="5" fill="#333"/>
+<circle cx="980" cy="400" r="5" fill="#333"/>
+<circle cx="980" cy="450" r="5" fill="#333"/>
+<text x="120" y="104" font-size="14" font-weight="bold" text-anchor="start" fill="#d62828">1 (5V) → + rail</text>
+<text x="340" y="134" font-size="14" font-weight="bold" text-anchor="start" fill="#222">11 (GND) → GND, pin 38, with the LCD's</text>
+<text x="405" y="219" font-size="14" font-weight="bold" text-anchor="start" fill="#b8860b">14 (RX) → GP0, pin 1</text>
+<text x="405" y="262" font-size="14" font-weight="bold" text-anchor="start" fill="#f77f00">13 (TX) → GP1, pin 2</text>
+<text x="908" y="218" font-size="14" font-weight="bold" text-anchor="middle" fill="#7b2cbf">VBUS → + rail</text>
+<text x="1060" y="392" font-size="14" font-weight="bold" text-anchor="end" fill="#d62828">LCD VCC</text>
+<text x="1060" y="442" font-size="14" font-weight="bold" text-anchor="end" fill="#d62828">strand +</text>
+<text x="40" y="580" font-size="14" fill="#444">The LCD's other wires and the strand's data and GND stay as Day 12.</text>
+<text x="40" y="602" font-size="14" fill="#444">The sensor stays on 3V3, pin 36: never on the + rail.</text>
+<text x="40" y="624" font-size="14" fill="#444">Never connect the Flipper's 5V and the Pico's USB at the same time.</text>
+</svg>
