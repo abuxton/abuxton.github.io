@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "A Motorcycle Loom on the Desk, Days 1 and 2: Battery, Earth and a Blinking Mega"
+date: 2026-12-26 12:15:30 +0000
 categories: [hardware, learning]
 tags: [arduino, arduino-mega, motorcycle, electronics, do-nothing-scripting, claude-code, wireviz, fault-finding, mermaid]
 mermaid: true
