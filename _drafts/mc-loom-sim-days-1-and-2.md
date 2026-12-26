@@ -6,29 +6,29 @@ tags: [arduino, arduino-mega, motorcycle, electronics, do-nothing-scripting, cla
 mermaid: true
 ---
 
-Right. The advent calendar's empty. I signed off [Day 13]({% post_url 2026-12-24-let-it-glow-pico-advent-day-13 %}) saying that was it until I thought of something else, probably in Betwixmas. It's Betwixmas.
+Right. The advent calendar's empty. I signed off [Day 13]({% post_url 2026-12-24-let-it-glow-pico-advent-day-13 %}) saying that was it until I thought of something else, probably in Betwixmas. Then I [wired the Flipper up again the same day]({% post_url 2026-12-24-let-it-glow-pico-advent-day-13-ghost-of-christmas-present %}), so that went well. It's Boxing Day now, and I've thought of something else.
 
-In the interest of honesty, I'd already thought of it. The first commit in [abuxton/mc-loom-sim](https://github.com/abuxton/mc-loom-sim) is from the 8th of December, when I'd still got most of the advent boxes to open. It's a motorcycle wiring loom, on a desk, with no motorcycle; I made most of the components a present from my wife, so that worked out well. 
+In the interest of honesty, I'd thought of it weeks ago. The first commit in [abuxton/mc-loom-sim](https://github.com/abuxton/mc-loom-sim) is from the 8th of December, when I'd still got most of the advent boxes to open. It's a motorcycle wiring loom, on a desk, with no motorcycle; I made most of the components a present from my wife, so that worked out well. 
 
 ## Why, though
 
-I've wanted to properly understand bike electrics for a while. Following the colours on a diagram is one thing. I want to know why the indicators sit on a permanent feed, what the ignition relay is really switching, and where to start when something stops working.
+Mostly for the fun of building it. But also so I can understand how a bike's electrics hang together, and practise fault finding on something that can't leave me at the side of the road.
 
-The grown-up answer is a [motogadget mo.unit](https://manuals.motogadget.com/mo-unit/en/), a little box that replaces a custom bike's fuses, relays and flasher, and runs the whole loom from push buttons. It also costs more than I'd like to spend on something I'm going to poke at on the kitchen table.
+It's standing in for a [motogadget mo.unit](https://manuals.motogadget.com/mo-unit/en/), a little box that replaces a custom bike's fuses, relays and flasher and runs the whole loom from push buttons. A real one's hundreds of pounds. As a teaching aid, an Arduino and a bag of LEDs is a fair bit cheaper.
 
-So this is the cheap version. An Arduino Mega plays the mo.unit. LEDs (light-emitting diodes) are the bulbs, a buzzer's the horn and a little motor's the starter. Once it all works, I get to break it on purpose and practise finding out why.
+So an Arduino Mega plays the mo.unit. LEDs (light-emitting diodes) are the bulbs, a buzzer's the horn and a little motor's the starter. Once it all works, I get to break it on purpose.
 
 It's a teaching model, mind. Everything on the board runs at 5V, and it isn't a wiring guide for a real bike.
 
 ## What I'm pinching from the advent calendar
 
-The Pico boxes taught me how I like to learn this stuff, so the format's coming with me:
+If it isn't broken, don't fix it. (Give it until Day 11.) Same format as the Pico boxes:
 
-- **One thing a day.** One new part, one new idea, and stop.
+- **A bit at a time.** One part of the loom a day, then stop.
 - **I drive.** Every day has a `teach.sh`, a [do-nothing script](https://blog.danslimmon.com/2019/07/15/do-nothing-scripting-the-key-to-gradual-automation/) that explains each step, shows me the command, and runs nothing unless I press `r`. That came out of [Day 1 of the calendar]({% post_url 2026-12-01-let-it-glow-pico-advent-day-1 %}), when Claude did the lot for me in two minutes and I learned nothing.
-- **The mistakes stay in.** They've been the best bits.
+- **The mistakes stay in.** There's a "buttom" in this one. Bear with me.
 
-There's no nice person at The Pi Hut writing the guide this time, though. Claude writes each day's code and lesson, I do the wiring, and nothing gets written until I'm ready for it, so each day can use what the last one taught us.
+There's no nice person at The Pi Hut writing the guide this time, though. Claude writes each day's code and lesson, I do the wiring, and nothing gets written until I'm ready for it, so each day can use whatever went wrong on the last one.
 
 | Day | Topic |
 |---|---|
@@ -90,7 +90,7 @@ That module has a USB socket on it. The plan, written by Claude back on the 8th,
 
 It's an output. It's there to power other things. ELEGOO's datasheet says so in red: "Do not attempt to use it to power the MB-V2". Power goes in through the round socket next door, from the kit's 9V adaptor. Claude found that in the datasheet while writing the Day 2 lesson, before I'd plugged anything in, and corrected its own plan.
 
-Read the datasheet. Especially the red bits.
+So that's one mark to the datasheet, and one off the robot.
 
 ### One earth, two supplies
 
@@ -106,7 +106,7 @@ flowchart LR
     M == "GND" === E
 ```
 
-The Mega's on USB and the bench is on the power module, so there are two 5V supplies on one desk. They share an earth, one wire from the Mega's GND to the earth rail, and nothing else. Join the two 5Vs and they push against each other, and one of them is my laptop.
+The Mega's on USB and the bench is on the power module, so there are two 5V supplies on one desk. They share an earth, one wire from the Mega's GND to the earth rail, and nothing else. Join the two 5Vs and they push against each other, and one of them's my Mac.
 
 There's a third rail doing nothing at all. That's the ignition feed, and it stays dead until Day 3's relay switches it on. It's the key being out.
 
@@ -115,9 +115,9 @@ The first lamp doesn't touch the Mega: battery, LED, resistor, earth.
 ![A breadboard with the power module on one end and its green light on. A red and a black wire run from the far end to a white LED, which is lit](/assets/img/posts/mc-loom-sim-days-1-2/battery-lamp.jpg){: width="500" height="542" }
 _The battery lamp. No Mega in sight._
 
-The second lights when I hold a button, and that one does go through the Mega. It's the spare circuit, and I'm calling it heated grips.
+The second lights when I hold a button, and that one does go through the Mega. It's the spare circuit, AUX2 (that's auxiliary, the second one). Call it heated grips.
 
-A wiring diagram's fine for what joins to what, but I wanted to see which hole to put things in. So I asked for more visual help, and Claude drew each step as a picture of the actual breadboard, with the Mega borrowed from [Wokwi](https://wokwi.com).
+The wiring diagram wasn't doing it for me. I needed more visual help, so I asked Claude to draw the actual breadboard and the actual ELEGOO bits, like the thing we'd used before that I couldn't remember the name of. It was [Wokwi](https://wokwi.com). The Mega in the picture's theirs, and the breadboard's drawn to match mine:
 
 ![Drawing of the Day 2 breadboard with numbered connections: the Mega above, with GND, D32 and D6 wired down to the earth rail, the button and the AUX2 lamp, and the power module on the right](/assets/img/posts/mc-loom-sim-days-1-2/day02-breadboard.svg){: width="1168" height="1123" }
 _The plan. Everything's square and nothing crosses the keyboard._
@@ -125,22 +125,22 @@ _The plan. Everything's square and nothing crosses the keyboard._
 ![The real Day 2 bench: the breadboard between a keyboard and a mouse mat, with a green button, an unlit red LED and a lit yellow LED, and jumper wires looping over to the Mega behind](/assets/img/posts/mc-loom-sim-days-1-2/day02-bench.jpg){: width="600" height="678" }
 _The reality. The yellow one's the battery lamp, and it's on. The red one's the heated grips, waiting for me to press the button._
 
-I'm going to need a tidier workbench. That's for sure.
+I'm going to need a tidier workbench, that is for sure.
 
 ### Then break it
 
 Pull the one wire joining the Mega's earth to the bench. The battery lamp should stay lit, and the button and the heated grips should both stop working, though nobody's touched either of them.
 
-That's what I'm building this for. Two things dead, neither of them broken, and the answer's the wire they share.
+Two things dead and neither of them broken. That's the sort of fault I want to get good at finding.
 
 > **TODO(Adam):** did it do that? What did you see?
 {: .prompt-warning }
 
 ## Things that tripped me up
 
-**The missing buttom.** The ELEGOO kit was short of a button. Or, as the guide in its own lid has it, a "buttom". Love a good typo. So I went and sequestered one from the Pi Hut calendar, out of [Day 3's box]({% post_url 2026-12-05-let-it-glow-pico-advent-day-3 %}). I did say I was pinching things from it.
+**The missing buttom.** The ELEGOO kit's missing a button. Or, as it says in its lid guide, a "buttom". Love a good typo. Anyway, I went and sequestered one from the advent calendar, out of [Day 3's box]({% post_url 2026-12-05-let-it-glow-pico-advent-day-3 %}), which is why there's a big green one in the photo. Day 4's the handlebar controls and wants a lot more than one, so I'm ordering some. Amazon for the win.
 
-**The earth. Already.** The light wouldn't light, and the problem was the ground on the Mega. The day's lesson is that a bad earth stops things that aren't broken, and I'd managed to prove it before I got to the step where you do it on purpose.
+**The earth, obviously.** I got to the button and the lamp, and the light wasn't lighting. It was the ground on the Mega. On the day that's all about earths, two steps after the one where you pull one out on purpose to see what happens. Of all the days.
 
 > **TODO(Adam):** what was actually wrong with the ground? And a close-up of the "buttom" in the lid. `day01/NOTES.md` and `day02/NOTES.md` are the places to jot them as you go.
 {: .prompt-warning }
