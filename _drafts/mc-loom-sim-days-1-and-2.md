@@ -50,8 +50,8 @@ There's no nice person at The Pi Hut writing the guide this time, though. Claude
 
 No wiring on [Day 1](https://github.com/abuxton/mc-loom-sim/tree/main/day01). Check the kit, install `arduino-cli`, and get the Mac and the Mega talking.
 
-> **TODO(Adam):** a photo of the kit out of its box, and anything that was missing or a surprise.
-{: .prompt-warning }
+![The ELEGOO Mega kit open on the desk: a compartment box of parts, the Mega at the front, a yellow fan blade, a bundle of jumper wires, and a picture guide to every part inside the lid](/assets/img/posts/mc-loom-sim-days-1-2/elegoo-mega-kit.jpg){: width="450" height="600" }
+_The box of bits. The lid tells you what everything is, more or less. We'll come back to the lid._
 
 The first sketch is Blink, but at indicator speed. UK lighting regulations say an indicator has to flash between 60 and 120 times a minute, so this one does 90, bang in the middle: 333 milliseconds on, 333 off.
 
@@ -66,6 +66,9 @@ if (now - lastToggle >= FLASH_HALF_PERIOD_MS) {
 There's no `delay()` in it. `delay()` stops the whole board, and in a couple of days the Mega's going to have a key, some relays and a row of buttons to keep an eye on while the indicators flash.
 
 The second sketch says hello over USB and repeats back whatever I type. Opening the serial port restarts the Mega, so the hello turns up every time you connect. Harmless today. Less so once there's an engine "running".
+
+![The ELEGOO Mega on a white desk, plugged in by its blue USB cable, with its green power light on](/assets/img/posts/mc-loom-sim-days-1-2/mega-on-usb.jpg){: width="500" height="500" }
+_The Mega, plugged in and awake._
 
 > **TODO(Adam):** how it went. Did it upload first time? What did you type at it?
 {: .prompt-warning }
@@ -107,10 +110,22 @@ The Mega's on USB and the bench is on the power module, so there are two 5V supp
 
 There's a third rail doing nothing at all. That's the ignition feed, and it stays dead until Day 3's relay switches it on. It's the key being out.
 
-The first lamp doesn't touch the Mega: battery, LED, resistor, earth. The second lights when I hold a button, and that one does go through the Mega. It's the spare circuit, and I'm calling it heated grips.
+The first lamp doesn't touch the Mega: battery, LED, resistor, earth.
 
-> **TODO(Adam):** a photo with the AUX2 lamp lit, and how the wiring went.
-{: .prompt-warning }
+![A breadboard with the power module on one end and its green light on. A red and a black wire run from the far end to a white LED, which is lit](/assets/img/posts/mc-loom-sim-days-1-2/battery-lamp.jpg){: width="500" height="542" }
+_The battery lamp. No Mega in sight._
+
+The second lights when I hold a button, and that one does go through the Mega. It's the spare circuit, and I'm calling it heated grips.
+
+A wiring diagram's fine for what joins to what, but I wanted to see which hole to put things in. So I asked for more visual help, and Claude drew each step as a picture of the actual breadboard, with the Mega borrowed from [Wokwi](https://wokwi.com).
+
+![Drawing of the Day 2 breadboard with numbered connections: the Mega above, with GND, D32 and D6 wired down to the earth rail, the button and the AUX2 lamp, and the power module on the right](/assets/img/posts/mc-loom-sim-days-1-2/day02-breadboard.svg){: width="1168" height="1123" }
+_The plan. Everything's square and nothing crosses the keyboard._
+
+![The real Day 2 bench: the breadboard between a keyboard and a mouse mat, with a green button, an unlit red LED and a lit yellow LED, and jumper wires looping over to the Mega behind](/assets/img/posts/mc-loom-sim-days-1-2/day02-bench.jpg){: width="600" height="678" }
+_The reality. The yellow one's the battery lamp, and it's on. The red one's the heated grips, waiting for me to press the button._
+
+I'm going to need a tidier workbench. That's for sure.
 
 ### Then break it
 
@@ -123,7 +138,11 @@ That's what I'm building this for. Two things dead, neither of them broken, and 
 
 ## Things that tripped me up
 
-> **TODO(Adam):** yours to fill in. `day01/NOTES.md` and `day02/NOTES.md` are the places to jot them as you go.
+**The missing buttom.** The ELEGOO kit was short of a button. Or, as the guide in its own lid has it, a "buttom". Love a good typo. So I went and sequestered one from the Pi Hut calendar, out of [Day 3's box]({% post_url 2026-12-05-let-it-glow-pico-advent-day-3 %}). I did say I was pinching things from it.
+
+**The earth. Already.** The light wouldn't light, and the problem was the ground on the Mega. The day's lesson is that a bad earth stops things that aren't broken, and I'd managed to prove it before I got to the step where you do it on purpose.
+
+> **TODO(Adam):** what was actually wrong with the ground? And a close-up of the "buttom" in the lid. `day01/NOTES.md` and `day02/NOTES.md` are the places to jot them as you go.
 {: .prompt-warning }
 
 ## What's next
@@ -138,6 +157,7 @@ Day 3 is the ignition: a real key switch, the relay board, and that dead rail co
 - [Road Vehicles Lighting Regulations 1989, Schedule 7](https://www.legislation.gov.uk/uksi/1989/1796/schedule/7), for the indicator flash rate
 - [arduino-cli docs](https://arduino.github.io/arduino-cli/)
 - [WireViz](https://github.com/wireviz/WireViz)
+- [Wokwi Elements](https://github.com/wokwi/wokwi-elements), the Mega in the breadboard picture (MIT licence, © 2020 Uri Shaked)
 - [Dan Slimmon: Do-nothing scripting](https://blog.danslimmon.com/2019/07/15/do-nothing-scripting-the-key-to-gradual-automation/)
 
 I wrote this with AI help. Claude Code wrote the design, the sketches and the lessons, and drew the diagrams. The wiring and the button pressing are mine.
