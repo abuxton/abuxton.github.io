@@ -8,7 +8,7 @@ mermaid: true
 
 Right. The advent calendar's empty. I signed off [Day 13]({% post_url 2026-12-24-let-it-glow-pico-advent-day-13 %}) saying that was it until I thought of something else, probably in Betwixmas. It's Betwixmas.
 
-In the interest of honesty, I'd already thought of it. The first commit in [abuxton/mc-loom-sim](https://github.com/abuxton/mc-loom-sim) is from the 8th of December, when I'd still got most of the advent boxes to open. It's a motorcycle wiring loom, on a desk, with no motorcycle.
+In the interest of honesty, I'd already thought of it. The first commit in [abuxton/mc-loom-sim](https://github.com/abuxton/mc-loom-sim) is from the 8th of December, when I'd still got most of the advent boxes to open. It's a motorcycle wiring loom, on a desk, with no motorcycle; I made most of the components a present from my wife, so that worked out well. 
 
 ## Why, though
 
