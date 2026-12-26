@@ -26,7 +26,7 @@ If it isn't broken, don't fix it. (Give it until Day 11.) Same format as the Pic
 
 - **A bit at a time.** One part of the loom a day, then stop.
 - **I drive.** Every day has a `teach.sh`, a [do-nothing script](https://blog.danslimmon.com/2019/07/15/do-nothing-scripting-the-key-to-gradual-automation/) that explains each step, shows me the command, and runs nothing unless I press `r`. That came out of [Day 1 of the calendar]({% post_url 2026-12-01-let-it-glow-pico-advent-day-1 %}), when Claude did the lot for me in two minutes and I learned nothing.
-- **The mistakes stay in.** There's a "buttom" in this one. Bear with me.
+- **The mistakes stay in.** There are five "buttoms" missing from this one. Bear with me.
 
 There's no nice person at The Pi Hut writing the guide this time, though. Claude writes each day's code and lesson, I do the wiring, and nothing gets written until I'm ready for it, so each day can use whatever went wrong on the last one.
 
@@ -70,8 +70,7 @@ The second sketch says hello over USB and repeats back whatever I type. Opening 
 ![The ELEGOO Mega on a white desk, plugged in by its blue USB cable, with its green power light on](/assets/img/posts/mc-loom-sim-days-1-2/mega-on-usb.jpg){: width="500" height="500" }
 _The Mega, plugged in and awake._
 
-> **TODO(Adam):** how it went. Did it upload first time? What did you type at it?
-{: .prompt-warning }
+Day 1 went well, then. Apart from the buttoms. We'll get to the buttoms.
 
 The wiring diagrams are text files, drawn by [WireViz](https://github.com/wireviz/WireViz), which is made for exactly this sort of thing. Each day's file only lists what's new, and new parts come out yellow. So here's the whole loom so far:
 
@@ -129,21 +128,22 @@ I'm going to need a tidier workbench, that is for sure.
 
 ### Then break it
 
-Pull the one wire joining the Mega's earth to the bench. The battery lamp should stay lit, and the button and the heated grips should both stop working, though nobody's touched either of them.
+Pull the one wire joining the Mega's earth to the bench. The battery lamp should stay lit, and the button and the heated grips should both stop working, though nobody's touched either of them. I pulled it, and that's what it did.
 
 Two things dead and neither of them broken. That's the sort of fault I want to get good at finding.
 
-> **TODO(Adam):** did it do that? What did you see?
-{: .prompt-warning }
-
 ## Things that tripped me up
 
-**The missing buttom.** The ELEGOO kit's missing a button. Or, as it says in its lid guide, a "buttom". Love a good typo. Anyway, I went and sequestered one from the advent calendar, out of [Day 3's box]({% post_url 2026-12-05-let-it-glow-pico-advent-day-3 %}), which is why there's a big green one in the photo. Day 4's the handlebar controls and wants a lot more than one, so I'm ordering some. Amazon for the win.
+**The missing buttoms.** The ELEGOO kit's missing its buttons. Or, as it says in its lid guide, its "buttoms". All five of them. Love a good typo.
 
-**The earth, obviously.** I got to the button and the lamp, and the light wasn't lighting. It was the ground on the Mega. On the day that's all about earths, two steps after the one where you pull one out on purpose to see what happens. Of all the days.
+![Close-up of the ELEGOO kit's lid guide: a drawing of a small black push button, labelled "Buttom, 5PCS"](/assets/img/posts/mc-loom-sim-days-1-2/buttom.jpg){: width="418" height="235" }
+_Five pieces, it says. I've got none._
 
-> **TODO(Adam):** what was actually wrong with the ground? And a close-up of the "buttom" in the lid. `day01/NOTES.md` and `day02/NOTES.md` are the places to jot them as you go.
-{: .prompt-warning }
+Anyway, I went and sequestered one from the advent calendar, out of [Day 3's box]({% post_url 2026-12-05-let-it-glow-pico-advent-day-3 %}), which is why there's a big green one in the photo. Day 4's the handlebar controls and wants a lot more than one, so I'm ordering some. Amazon for the win.
+
+**The earth, obviously.** I got to the button and the lamp, and the light wasn't lighting. It was the ground on the Mega, and it was my own doing. As always, I'd tried jumping ahead, and I bent some pins attaching the breakout board.
+
+Day 1's lesson says, in plain English, "Don't fit the breakout to the Mega yet." Day 2's says to press it down evenly, a bit at a time. So I can't even blame the robot.
 
 ## What's next
 
