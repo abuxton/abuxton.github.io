@@ -12,6 +12,9 @@ Right. The bike's got a key.
 
 It works. It definitely looks like something out of the Gremlins' Christmas party so far, but it works.
 
+![The real Day 3 bench on a white desk: the blue eight-relay board beside the breadboard, the Mega behind, the key switch lying at the back on its red and black leads, and jumper wires looping over all of it](/assets/img/posts/mc-loom-sim-day-3/bench.jpg){: width="1200" height="924" }
+_The bench, unplugged. The key's the bit lying down at the back left. Don't feed it after midnight._
+
 ## Why a key needs a relay
 
 A relay's a switch worked by an electromagnet. A small current through the coil pulls a contact over, and the contact carries the big current. So on a bike the key only has to work the coil. The heavy stuff goes from the battery, through the relay, to whatever wants it, and never goes near the key.
@@ -56,7 +59,7 @@ Here's how it should look with the key on:
 ![Drawing of the Day 3 bench with the key on: the Mega at the top, the breadboard in the middle with the battery lamp and the ignition LED lit, the key switch on the left, and the eight-relay board below with relay 1 switched on](/assets/img/posts/mc-loom-sim-day-3/key-on.svg){: width="880" height="887" }
 _The plan, again. All square corners and good intentions. Mine's the Gremlins one._
 
-The green lamp's straight off the battery, so it's on whatever the key's doing. The blue one's on the ignition rail, so it's only on with the key. Permanent live and switched live, side by side.
+The green lamp (yellow on mine) is straight off the battery, so it's on whatever the key's doing. The blue one's on the ignition rail, so it's only on with the key. Permanent live and switched live, side by side.
 
 The heated grips from Day 2 have gone quiet, by the way. The new firmware doesn't know about buttons until Day 4.
 
@@ -72,6 +75,11 @@ It's a sneaky one. The Mega gives the order, the relay does as it's told and cli
 Daft thing is, that's step 28. The lesson has you pull that exact wire on purpose, so you can see what it does. I did it three steps early, by accident, and had to work out which wire it was.
 
 Step 26 now tells you to check that wire if you get a click and no light. You're welcome.
+
+**The breakout board, still.** The one with the pins I bent on Day 2. It's sat on the desk upside down, and I still need to fix it. The Mega's managing without for now, with the wires straight into its own sockets.
+
+![The same bench from the other end, with the breakout board upside down at the front, showing its rows of pins](/assets/img/posts/mc-loom-sim-day-3/breakout.jpg){: width="1200" height="980" }
+_The breakout at the front, thinking about what I did to it._
 
 ## The loom so far
 
