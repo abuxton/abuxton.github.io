@@ -13,7 +13,7 @@ Right. The bike's got a key.
 It works. It definitely looks like something out of the Gremlins' Christmas party so far, but it works.
 
 ![The real Day 3 bench on a white desk: the blue eight-relay board beside the breadboard, the Mega behind, the key switch lying at the back on its red and black leads, and jumper wires looping over all of it](/assets/img/posts/mc-loom-sim-day-3/bench.jpg){: width="1200" height="924" }
-_The bench, unplugged. The key's the bit lying down at the back left. Don't feed it after midnight._
+_The bench. The key's the bit lying down at the back left. Don't feed it after midnight._
 
 ## Why a key needs a relay
 
