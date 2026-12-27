@@ -33,6 +33,8 @@ There are eight relays on the board, and today only the first one's got a job. T
 
 VCC runs the side that listens to the Mega. JD-VCC runs the coils. The jumper's there so you can run both from one supply, and I've got two: the Mega's on USB, and the bench is on its own power module. Leave the jumper on and it joins the two 5Vs together, and that's the one thing Day 2 said never to do. So it comes off before a single wire goes on.
 
+The bit of blue on those pins in the photo is the jumper. It's on the middle pin only, so it's not lost, and it's not doing anything meaningful.
+
 ## LOW means on
 
 The relay board's inputs are backwards. Pull one LOW and its relay comes on. Leave it HIGH and it's off.
