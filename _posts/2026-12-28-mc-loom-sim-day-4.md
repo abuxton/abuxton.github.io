@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "A Motorcycle Loom on the Desk, Day 4: Handlebars, Smoke and No Buttoms"
+title: "A Motorcycle Loom on the Desk, Day 4: Handlebars, Smoke and Late Buttoms"
 date: 2026-12-28 15:10:00 +0000
 categories: [hardware, learning]
 tags: [arduino, arduino-mega, motorcycle, electronics, debouncing, do-nothing-scripting, claude-code, wireviz, fault-finding]
@@ -8,9 +8,9 @@ tags: [arduino, arduino-mega, motorcycle, electronics, debouncing, do-nothing-sc
 
 Right. It's the 28th of December, and today the motorcycle I haven't got gets its handlebars. [Day 3]({% post_url 2026-12-27-mc-loom-sim-day-3 %}) gave it a key and a relay, and I signed off saying more button(m)s were arriving tomorrow.
 
-It's tomorrow. They haven't. First world problem, I know.
+It's tomorrow. They hadn't. First world problem, I know.
 
-So this is a day about five buttons, with none of the five buttons in it. I did set fire to something, mind. Well, it smoked.
+So most of this day about five buttons has none of the five buttons in it. I did set fire to something, mind. Well, it smoked.
 
 ![The handlebar breadboard wired up beside the Mega, which has a breakout board full of blue screw terminals on top. Yellow, white, green, grey and orange wires loop between the two, and there are no buttons on the handlebar board](/assets/img/posts/mc-loom-sim-day-4/handlebars.jpg){: width="1200" height="1200" }
 _The handlebars. Five buttons' worth of wire and not a buttom in sight. There's a mistake in this picture as well, and we'll get to it._
@@ -22,8 +22,8 @@ It looks more and more like something a Gremlin built to catch Gizmo.
 - The breakout board, back from the dead, with its pins straightened
 - A second breadboard, a little one, to be the handlebars. We have plenty of extra breadboards
 - Eleven more jumper wires
-- A really useful box lid, which the whole lot now sits on
-- Five push buttons, allegedly
+- A really useful box lid, for the whole lot to sit on
+- Five push buttons, eventually
 
 ## The theory, with a brew
 
@@ -110,7 +110,16 @@ I sent Claude the photo, and that's what it came back with. Give the robot its m
 
 Everything wired, no post. But all a button does is join two wires together, and a jumper wire can do that. So I finished the day with a jumper wire, touching it across where each button's going to go. Quick touch, `left: tap`. Leave it in, `left: hold`. The Mega can't tell the difference between a button and me with a bit of wire.
 
-The heated grips have got a real button, the big green one I pinched from the advent calendar, and they're back as promised. On Day 2 I had to keep my finger on it. Now it's press for on and press for off, and they go off with the key.
+The heated grips had a real button all along, the big green one I pinched from the advent calendar, and they're back as promised. On Day 2 I had to keep my finger on it. Now it's press for on and press for off, and they go off with the key.
+
+### And then the post came
+
+![The handlebar breadboard with its five buttons fitted, capped in yellow, blue, black, green and red, beside the Mega on a grey repair mat](/assets/img/posts/mc-loom-sim-day-4/buttons.jpg){: width="360" height="327" }
+_Buttoms! Left, right, light, start and horn, from the top._
+
+A whole box of them, with coloured caps. In they went where the jumper had been, and they all work. The caps don't match the wires, before anyone writes in. Yellow's the only one that does.
+
+The advent calendar's got its button back as well. There's a new green one on the heated grips. And the lot's moved off the box lid and onto a proper mat with little compartments for the parts, so that's the tidier workbench I said I needed after Day 2. We'll see how long it lasts.
 
 ## Then break it
 
@@ -134,9 +143,7 @@ The code's in [`firmware/loom`](https://github.com/abuxton/mc-loom-sim/tree/day-
 
 ## What's next
 
-The buttons, if they ever turn up. I'll push them in, run it again and take a proper photo.
-
-Then Day 5 is indicators and hazards, which means amber lamps, two more relays, and that `left: hold` finally doing something.
+Day 5 is indicators and hazards, which means amber lamps, two more relays, and that `left: hold` finally doing something.
 
 Everything's in [abuxton/mc-loom-sim](https://github.com/abuxton/mc-loom-sim/tree/day-04/day04) if you're playing along. Put the kettle on, and check your fourth stripe.
 
