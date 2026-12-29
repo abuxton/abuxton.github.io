@@ -1,0 +1,17 @@
+<svg viewBox="0 0 480 430" role="img" aria-labelledby="pv-wire-t">
+<title id="pv-wire-t">The conversation down the USB serial line: Ctrl-C, Ctrl-A for the raw REPL, Ctrl-D for a soft reset, the raw-paste request, the script in 128-byte windows, then Ctrl-D to finish.</title>
+<rect class="pv-box" x="2" y="8" width="146" height="34" rx="6"/><text class="pv-title" x="75" y="30" text-anchor="middle">Mac · mpremote</text>
+<rect class="pv-box" x="332" y="8" width="146" height="34" rx="6"/><text class="pv-title" x="405" y="30" text-anchor="middle">Pico · MicroPython</text>
+<path class="pv-soft" d="M75,42 V426"/><path class="pv-soft" d="M405,42 V426"/>
+<g data-show="1-" data-hl="1"><path class="pv-arrow" d="M77,78 H401"/><text class="pv-mono" x="240" y="72" text-anchor="middle">\r \x03 · Ctrl-C, stop</text></g>
+<g data-show="2-" data-hl="2"><path class="pv-arrow" d="M77,116 H401"/><text class="pv-mono" x="240" y="110" text-anchor="middle">\r \x01 · Ctrl-A, raw REPL</text></g>
+<g data-show="2-" data-hl="2"><path class="pv-arrow-back" d="M403,148 H79"/><text class="pv-mono" x="240" y="142" text-anchor="middle">raw REPL; CTRL-B to exit &gt;</text></g>
+<g data-show="3-" data-hl="3"><path class="pv-arrow" d="M77,186 H401"/><text class="pv-mono" x="240" y="180" text-anchor="middle">\x04 · Ctrl-D, soft reset</text></g>
+<g data-show="3-" data-hl="3"><path class="pv-arrow-back" d="M403,218 H79"/><text class="pv-mono" x="240" y="212" text-anchor="middle">MPY: soft reboot … &gt;</text></g>
+<g data-show="4-" data-hl="4"><path class="pv-arrow" d="M77,256 H401"/><text class="pv-mono" x="240" y="250" text-anchor="middle">\x05 A \x01 · raw paste?</text></g>
+<g data-show="4-" data-hl="4"><path class="pv-arrow-back" d="M403,288 H79"/><text class="pv-mono" x="240" y="282" text-anchor="middle">R \x01 · 80 00 · \x01</text></g>
+<g data-show="5-" data-hl="5"><path class="pv-arrow" d="M77,326 H401"/><text class="pv-mono" x="240" y="320" text-anchor="middle">418 bytes, 128 at a time</text></g>
+<g data-show="5-" data-hl="5"><path class="pv-arrow-back" d="M403,358 H79"/><text class="pv-mono" x="240" y="352" text-anchor="middle">\x01 · room for 128 more</text></g>
+<g data-show="6-" data-hl="6"><path class="pv-arrow" d="M77,396 H401"/><text class="pv-mono" x="240" y="390" text-anchor="middle">\x04 · that's the lot</text></g>
+<g data-show="6-" data-hl="6"><path class="pv-arrow-back" d="M403,424 H79"/><text class="pv-mono" x="240" y="418" text-anchor="middle">\x04 · got it</text></g>
+</svg>

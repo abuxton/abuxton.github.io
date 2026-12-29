@@ -1,0 +1,78 @@
+<svg viewBox="0 0 480 430" role="img" aria-labelledby="pv-reg-t">
+<title id="pv-reg-t">From bytecode to silicon: the VM calls machine.Pin, which calls the Pico SDK, which writes the SIO, pad and IO bank registers. Bit 14 of the output-enable and output registers turns on.</title>
+<g data-hl="1"><rect class="pv-box" x="10" y="5" width="460" height="44" rx="6"/><text x="22" y="25">Bytecode VM</text><text class="pv-small pv-mono" x="22" y="41">py/vm.c · IMPORT_NAME, CALL_FUNCTION</text></g>
+<path class="pv-arrow" d="M240,49 V64"/>
+<g data-hl="2,5"><rect class="pv-box" x="10" y="66" width="460" height="44" rx="6"/><text x="22" y="86">machine.Pin, in C</text><text class="pv-small pv-mono" x="22" y="102">ports/rp2/machine_pin.c</text></g>
+<path class="pv-arrow" d="M240,110 V125"/>
+<g data-hl="3-5"><rect class="pv-box" x="10" y="127" width="460" height="44" rx="6"/><text x="22" y="147">Pico SDK</text><text class="pv-small pv-mono" x="22" y="163">gpio_set_dir · gpio_set_function · gpio_put</text></g>
+<path class="pv-arrow" d="M240,171 V186"/>
+<g data-show="3-" data-hl="3"><rect class="pv-box" x="10" y="188" width="460" height="34" rx="6"/><text class="pv-mono" x="22" y="210">SIO GPIO_OE_SET    0xd0000024 ← 0x4000</text></g>
+<g data-show="4-" data-hl="4"><rect class="pv-box" x="10" y="230" width="460" height="54" rx="6"/><text class="pv-mono" x="22" y="252">PADS GPIO14        0x4001c03c  IE on, OD off</text><text class="pv-mono" x="22" y="272">IO_BANK0 GPIO14_CTRL 0x40014074 ← 5 (SIO)</text></g>
+<g data-show="5-" data-hl="5"><rect class="pv-box" x="10" y="292" width="460" height="34" rx="6"/><text class="pv-mono" x="22" y="314">SIO GPIO_OUT_SET   0xd0000014 ← 0x4000</text></g>
+<text class="pv-small" x="52" y="352">GPIO 29</text><text class="pv-small" x="268" y="352" text-anchor="middle">14</text><text class="pv-small" x="470" y="352" text-anchor="end">GPIO 0</text>
+<text class="pv-small pv-mono" x="8" y="373">OE</text>
+<rect class="pv-bit" x="52" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="66" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="80" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="94" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="108" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="122" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="136" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="150" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="164" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="178" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="192" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="206" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="220" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="234" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="248" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="262" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit pv-bit-on" data-show="3-" x="262" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="276" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="290" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="304" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="318" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="332" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="346" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="360" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="374" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="388" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="402" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="416" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="430" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="444" y="362" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="458" y="362" width="12" height="14" rx="2"/>
+<text class="pv-small pv-mono" x="8" y="397">OUT</text>
+<rect class="pv-bit" x="52" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="66" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="80" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="94" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="108" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="122" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="136" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="150" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="164" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="178" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="192" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="206" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="220" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="234" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="248" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="262" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit pv-bit-on" data-show="5-" x="262" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="276" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="290" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="304" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="318" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="332" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="346" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="360" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="374" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="388" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="402" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="416" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="430" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="444" y="386" width="12" height="14" rx="2"/>
+<rect class="pv-bit" x="458" y="386" width="12" height="14" rx="2"/>
+<text class="pv-small" x="8" y="424" data-show="6">Bit 14 is 0x4000. The other 29 bits are left alone.</text>
+</svg>
