@@ -140,6 +140,18 @@ The code's in [`firmware/loom`](https://github.com/abuxton/mc-loom-sim/tree/day-
 
 Day 6 is lights: low beam, high beam, a rear light and the blue one on the dash. That's what the gap in the middle of the lamp board's for.
 
+### Things I'm not buying
+
+The temptation to get one of [these ride-on motorcycles](https://www.costway.co.uk/12v-electric-battery-powered-ride-on-motorcycle-with-training-wheels-black.html) off eBay, just to cut the cockpit off for my workbench and wire it up, is compelling. It's a 12V toy with training wheels, it's meant for a small child, and it'd have actual handlebars.
+
+But I'll be good. For now!
+
+That, and a rubber duck for the handlebars I don't have. If you've not met rubber duck debugging, you explain your problem to the duck, out loud, and somewhere in the middle of it you spot what you've done. It would've been handy today. "Everything else works, there's just no green light" is exactly the sort of thing you should have to say to a duck.
+
+Claude says it's the only thing on the bench that needs no resistor and can't go in backwards. But Claude's my duck already, so a rubber one would only be a proxy for talking to Claude.
+
+They're both on the parts list, under wish list. Claude's drawn the duck.
+
 Everything's in [abuxton/mc-loom-sim](https://github.com/abuxton/mc-loom-sim/tree/day-05/day05) if you're playing along. Put the kettle on, and check your upload actually uploaded.
 
 ## References
