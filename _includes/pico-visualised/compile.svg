@@ -1,0 +1,17 @@
+<svg viewBox="0 0 480 300" role="img" aria-labelledby="pv-cc-t">
+<title id="pv-cc-t">The compiler pipeline on the Pico: bytes from USB go through the lexer, the parser and the compiler, and come out as bytecode in the GC heap.</title>
+<g data-hl="1"><rect class="pv-box" x="10" y="5" width="230" height="44" rx="6"/><text x="22" y="32">418 bytes off the USB</text></g>
+<g data-show="1-" data-hl="1"><text class="pv-small" x="255" y="31">read as they arrive</text></g>
+<path class="pv-arrow" d="M125,49 V66"/>
+<g data-hl="2"><rect class="pv-box" x="10" y="68" width="230" height="44" rx="6"/><text x="22" y="88">Lexer</text><text class="pv-small pv-mono" x="22" y="104">py/lexer.c</text></g>
+<g data-show="2-" data-hl="2"><text class="pv-small pv-mono" x="255" y="88">from · machine · import</text><text class="pv-small pv-mono" x="255" y="104">· Pin · NEWLINE · …</text></g>
+<path class="pv-arrow" d="M125,112 V129"/>
+<g data-hl="3"><rect class="pv-box" x="10" y="131" width="230" height="44" rx="6"/><text x="22" y="151">Parser</text><text class="pv-small pv-mono" x="22" y="167">py/parse.c</text></g>
+<g data-show="3-" data-hl="3"><text class="pv-small pv-mono" x="255" y="151">blockLED = call Pin(</text><text class="pv-small pv-mono" x="255" y="167">  14, Pin.OUT)</text></g>
+<path class="pv-arrow" d="M125,175 V192"/>
+<g data-hl="4"><rect class="pv-box" x="10" y="194" width="230" height="44" rx="6"/><text x="22" y="214">Compiler</text><text class="pv-small pv-mono" x="22" y="230">py/compile.c, emitbc.c</text></g>
+<g data-show="4-" data-hl="4"><text class="pv-small" x="255" y="214">four passes over</text><text class="pv-small" x="255" y="230">the tree</text></g>
+<path class="pv-arrow" d="M125,238 V255"/>
+<g data-hl="5"><rect class="pv-box" x="10" y="257" width="230" height="38" rx="6"/><text x="22" y="281">Bytecode, in the heap</text></g>
+<g data-show="5-" data-hl="5"><text class="pv-small" x="255" y="281">47 bytes, then run</text></g>
+</svg>

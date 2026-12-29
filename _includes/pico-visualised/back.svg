@@ -1,0 +1,12 @@
+<svg viewBox="0 0 480 250" role="img" aria-labelledby="pv-back-t">
+<title id="pv-back-t">The way back: the Pico prints Block LED on!, sends two end markers, then mpremote sends Ctrl-B and lets go of the port.</title>
+<rect class="pv-box" x="2" y="8" width="146" height="34" rx="6"/><text class="pv-title" x="75" y="30" text-anchor="middle">Mac · mpremote</text>
+<rect class="pv-box" x="332" y="8" width="146" height="34" rx="6"/><text class="pv-title" x="405" y="30" text-anchor="middle">Pico · MicroPython</text>
+<path class="pv-soft" d="M75,42 V246"/><path class="pv-soft" d="M405,42 V246"/>
+<g data-show="1-" data-hl="1"><path class="pv-arrow-back" d="M403,82 H79"/><text class="pv-mono" x="240" y="76" text-anchor="middle">Block LED on!</text></g>
+<g data-show="2-" data-hl="2"><path class="pv-arrow-back" d="M403,120 H79"/><text class="pv-mono" x="240" y="114" text-anchor="middle">\x04 · end of output</text></g>
+<g data-show="2-" data-hl="2"><path class="pv-arrow-back" d="M403,152 H79"/><text class="pv-mono" x="240" y="146" text-anchor="middle">\x04 · end of errors (none)</text></g>
+<g data-show="3-" data-hl="3"><path class="pv-arrow" d="M77,190 H401"/><text class="pv-mono" x="240" y="184" text-anchor="middle">\r \x02 · Ctrl-B, friendly REPL</text></g>
+<g data-show="4-" data-hl="4"><text class="pv-mono" x="397" y="226" text-anchor="end">GP14 still high</text></g>
+<g data-show="4-" data-hl="4"><text class="pv-mono" x="83" y="226" text-anchor="start">port closed</text></g>
+</svg>

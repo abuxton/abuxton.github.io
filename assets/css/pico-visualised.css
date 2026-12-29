@@ -1,0 +1,125 @@
+/* Pico Visualised: styles for the step-through diagrams in one post.
+ * Colours come from Chirpy's CSS variables, so light and dark mode both work. */
+
+.pv {
+  --pv-ink: var(--text-color, #34343c);
+  --pv-muted: var(--text-muted-color, #757575);
+  --pv-paper: var(--card-bg, #fff);
+  --pv-line: var(--main-border-color, #ddd);
+  --pv-accent: #d6336c;
+  --pv-led: #ff3b30;
+  --pv-wire: #2f9e44;
+  border: 1px solid var(--pv-line);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  margin: 1.25rem 0 1.5rem;
+  background: var(--pv-paper);
+}
+
+.pv-figure {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.pv-figure svg {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+  font-family: inherit;
+}
+
+.pv-figure.pv-pair svg {
+  flex: 1 1 260px;
+  max-width: 400px;
+}
+
+/* SVG building blocks */
+.pv svg text { fill: var(--pv-ink); font-size: 15px; }
+.pv svg .pv-small { font-size: 13px; fill: var(--pv-muted); }
+.pv svg .pv-mono { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
+.pv svg .pv-title { font-weight: 600; }
+.pv svg .pv-box { fill: var(--pv-paper); stroke: var(--pv-ink); stroke-width: 1.5; }
+.pv svg .pv-soft { fill: none; stroke: var(--pv-muted); stroke-width: 1; stroke-dasharray: 4 3; }
+.pv svg .pv-line { fill: none; stroke: var(--pv-ink); stroke-width: 1.5; }
+.pv svg .pv-arrow { fill: none; stroke: var(--pv-ink); stroke-width: 1.5; marker-end: url(#pv-head); }
+.pv svg .pv-arrow-back { fill: none; stroke: var(--pv-muted); stroke-width: 1.5; stroke-dasharray: 5 3; marker-end: url(#pv-head-muted); }
+.pv-defs .pv-head { fill: var(--text-color, #34343c); }
+.pv-defs .pv-head-muted { fill: var(--text-muted-color, #757575); }
+.pv svg .pv-wire { fill: none; stroke: var(--pv-wire); stroke-width: 3; stroke-linecap: round; }
+.pv svg .pv-led { fill: var(--pv-led); }
+.pv svg .pv-glow { fill: var(--pv-led); opacity: 0.35; }
+.pv svg .pv-bit { fill: var(--pv-paper); stroke: var(--pv-muted); stroke-width: 1; }
+.pv svg .pv-bit-on { fill: var(--pv-accent); stroke: var(--pv-accent); }
+.pv svg .pv-cross { stroke: var(--pv-accent); stroke-width: 2.5; }
+
+/* Current flow: a dashed line that crawls along the wire */
+.pv svg .pv-flow {
+  fill: none;
+  stroke: #fab005;
+  stroke-width: 3;
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+  animation: pv-crawl 1.2s linear infinite;
+}
+
+@keyframes pv-crawl {
+  to { stroke-dashoffset: -24; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv svg .pv-flow { animation: none; }
+}
+
+/* Stepping. Only applies once the script has run (.pv-js). */
+.pv.pv-js svg [data-show] { transition: opacity 0.25s ease; }
+.pv.pv-js svg .pv-off { opacity: 0; pointer-events: none; }
+.pv.pv-js svg .pv-off.pv-ghost { opacity: 0.18; }
+.pv svg .pv-hl.pv-box,
+.pv svg .pv-hl .pv-box { stroke: var(--pv-accent); stroke-width: 3; }
+.pv svg .pv-hl.pv-arrow,
+.pv svg .pv-hl .pv-arrow { stroke: var(--pv-accent); stroke-width: 2.5; marker-end: url(#pv-head-hl); }
+.pv svg .pv-hl.pv-arrow-back,
+.pv svg .pv-hl .pv-arrow-back { stroke: var(--pv-accent); marker-end: url(#pv-head-hl); }
+.pv svg .pv-hl text,
+.pv svg text.pv-hl { fill: var(--pv-accent); }
+.pv-defs .pv-head-hl { fill: #d6336c; }
+.pv-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.pv-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0.25rem;
+}
+
+.pv-controls button {
+  border: 1px solid var(--pv-line);
+  background: var(--pv-paper);
+  color: var(--pv-ink);
+  border-radius: 0.4rem;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.95rem;
+  min-height: 2.5rem;
+  cursor: pointer;
+}
+
+.pv-controls button:hover:not(:disabled) { border-color: var(--pv-accent); }
+.pv-controls button:disabled { opacity: 0.4; cursor: default; }
+.pv-count { font-size: 0.9rem; color: var(--pv-muted); }
+
+.pv-steps { margin: 0.5rem 0 0; }
+.pv.pv-js .pv-steps { list-style: none; padding-left: 0; min-height: 7.5rem; }
+.pv-steps > li { margin-bottom: 0.6rem; }
+.pv-steps > li > strong:first-child { display: block; }
+
+/* Resistor slider */
+.pv-slider .pv-figure svg { max-width: 360px; }
+.pv-slider label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+.pv-slider input[type=range] { width: 100%; accent-color: var(--pv-accent); }
+.pv-slider .pv-readout { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.pv-slider:not(.pv-js) input,
+.pv-slider:not(.pv-js) .pv-readout { display: none; }

@@ -1,0 +1,15 @@
+<svg viewBox="0 0 480 310" role="img" aria-labelledby="pv-venv-t">
+<title id="pv-venv-t">From the shell to the serial port: zsh runs the venv's python, a symlink to Homebrew's Python, which reads pyvenv.cfg, loads mpremote from site-packages and opens /dev/cu.usbmodem.</title>
+<g data-hl="1"><rect class="pv-box" x="10" y="10" width="210" height="50" rx="6"/><text class="pv-title" x="20" y="32">zsh</text><text class="pv-small" x="20" y="50">reads the line you typed</text></g>
+<g data-show="1-" data-hl="1"><path class="pv-arrow" d="M220,35 H256"/></g>
+<g data-show="1-" data-hl="2"><rect class="pv-box" x="260" y="10" width="210" height="50" rx="6"/><text class="pv-mono" x="270" y="32">.venv/bin/python</text><text class="pv-small" x="270" y="50">a symlink, not a Python</text></g>
+<g data-show="2-" data-hl="2"><path class="pv-arrow" d="M365,60 V86"/></g>
+<g data-show="2-" data-hl="2"><rect class="pv-box" x="260" y="90" width="210" height="50" rx="6"/><text class="pv-mono" x="270" y="112">python3.15</text><text class="pv-small" x="270" y="130">the real one, from Homebrew</text></g>
+<g data-show="3-" data-hl="3"><path class="pv-arrow" d="M260,115 H224"/></g>
+<g data-show="3-" data-hl="3"><rect class="pv-box" x="10" y="90" width="210" height="50" rx="6"/><text class="pv-mono" x="20" y="112">.venv/pyvenv.cfg</text><text class="pv-small" x="20" y="130">"you're in a venv"</text></g>
+<g data-show="4-" data-hl="4"><path class="pv-arrow" d="M115,140 V166"/></g>
+<g data-show="4-" data-hl="4"><rect class="pv-box" x="10" y="170" width="210" height="50" rx="6"/><text class="pv-mono" x="20" y="192">site-packages/mpremote</text><text class="pv-small" x="20" y="210">mpremote 1.29.0, run with -m</text></g>
+<g data-show="5"><rect class="pv-box" x="260" y="170" width="210" height="50" rx="6"/><text class="pv-mono" x="270" y="192">.venv/bin/mpremote</text><text class="pv-small" x="270" y="210">#!/Users/…/.venv/bin/python</text><path class="pv-cross" d="M262,172 L468,218 M468,172 L262,218"/></g>
+<g data-show="6-" data-hl="6"><path class="pv-arrow" d="M115,220 V275 H256"/></g>
+<g data-show="6-" data-hl="6"><rect class="pv-box" x="260" y="250" width="210" height="50" rx="6"/><text class="pv-mono" x="270" y="272">/dev/cu.usbmodem…</text><text class="pv-small" x="270" y="290">USB ID 2E8A:0005, locked</text></g>
+</svg>

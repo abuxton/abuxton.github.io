@@ -1,0 +1,12 @@
+<svg viewBox="0 0 480 320" role="img" aria-labelledby="pv-fw-t">
+<title id="pv-fw-t">Inside the Pico: the RP2040 chip with its boot ROM and 264 KB of RAM holding the GC heap, beside 2 MB of flash holding boot2, the MicroPython firmware and the littlefs filesystem.</title>
+<rect class="pv-box" x="5" y="5" width="228" height="310" rx="8"/><text class="pv-title" x="119" y="28" text-anchor="middle">RP2040 chip</text>
+<g data-hl="1"><rect class="pv-box" x="18" y="42" width="202" height="50" rx="6"/><text x="28" y="64">Boot ROM, 16 KB</text><text class="pv-small" x="28" y="82">fixed at the factory</text></g>
+<g data-hl="1"><rect class="pv-box" x="18" y="104" width="202" height="50" rx="6"/><text x="28" y="126">BOOTSEL held?</text><text class="pv-small" x="28" y="144">then be the RPI-RP2 drive</text></g>
+<rect class="pv-box" x="18" y="166" width="202" height="136" rx="6"/><text x="28" y="188">264 KB RAM</text>
+<g data-hl="3"><rect class="pv-box" x="32" y="200" width="174" height="88" rx="6"/><text x="44" y="224">GC heap</text><text class="pv-small" x="44" y="244">objects, bytecode,</text><text class="pv-small" x="44" y="262">"Block LED on!"</text></g>
+<rect class="pv-box" x="247" y="5" width="228" height="310" rx="8"/><text class="pv-title" x="361" y="28" text-anchor="middle">2 MB flash chip</text>
+<g data-hl="2"><rect class="pv-box" x="260" y="42" width="202" height="50" rx="6"/><text x="270" y="64">boot2, 256 bytes</text><text class="pv-small" x="270" y="82">sets up execute-in-place</text></g>
+<g data-hl="2-4"><rect class="pv-box" x="260" y="104" width="202" height="104" rx="6"/><text x="270" y="126">MicroPython v1.29.0</text><text class="pv-small" x="270" y="146">compiler, VM, REPL,</text><text class="pv-small" x="270" y="164">garbage collector, USB,</text><text class="pv-small" x="270" y="182">the machine module</text><text class="pv-small" x="270" y="200">(Day 1's .uf2)</text></g>
+<g data-hl="3"><rect class="pv-box" x="260" y="220" width="202" height="82" rx="6"/><text x="270" y="242">littlefs, mounted at /</text><text class="pv-small" x="270" y="262">boot.py, main.py,</text><text class="pv-small" x="270" y="280">anything you copied</text></g>
+</svg>

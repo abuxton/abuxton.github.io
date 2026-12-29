@@ -260,6 +260,8 @@ The guide's last line is "Have a Merry Blinkmas and a Blinky New Year, from ever
 
 Everything's in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day12) if you're playing along. Put the kettle on, and Merry Christmas.
 
+**Update, 29th of December:** the series now has an epilogue. [Let it Glow, Visualised]({% post_url 2026-12-29-let-it-glow-pico-visualized %}) follows one script from the Mac to the LED, one click at a time.
+
 ## References
 
 - [The Pi Hut: Day 12 – Dazzling Displays](https://thepihut.com/blogs/raspberry-pi-tutorials/let-it-glow-maker-advent-calendar-day-12-dazzling-displays)

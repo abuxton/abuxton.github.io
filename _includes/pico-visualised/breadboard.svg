@@ -1,0 +1,17 @@
+<svg viewBox="0 0 320 280" role="img" aria-labelledby="pv-bb-t">
+<title id="pv-bb-t">Breadboard, simplified: a jumper from pin 19 (GP14) to the resistor's lane, the resistor across to the LED's anode lane, the LED across to the cathode lane, and a jumper from there back to pin 18 (GND).</title>
+<text class="pv-title" x="10" y="20">Breadboard (simplified)</text>
+<rect class="pv-box" x="10" y="40" width="70" height="200" rx="6"/><text x="45" y="145" text-anchor="middle">Pico</text>
+<rect class="pv-box" x="120" y="40" width="190" height="200" rx="8"/>
+<rect class="pv-soft" x="138" y="66" width="164" height="18" rx="9"/>
+<rect class="pv-soft" x="138" y="126" width="164" height="18" rx="9"/>
+<rect class="pv-soft" x="138" y="186" width="164" height="18" rx="9"/>
+<g class="pv-small"><circle cx="150" cy="75" r="3"/><circle cx="180" cy="75" r="3"/><circle cx="210" cy="75" r="3"/><circle cx="240" cy="75" r="3"/><circle cx="270" cy="75" r="3"/><circle cx="150" cy="135" r="3"/><circle cx="180" cy="135" r="3"/><circle cx="210" cy="135" r="3"/><circle cx="240" cy="135" r="3"/><circle cx="270" cy="135" r="3"/><circle cx="150" cy="195" r="3"/><circle cx="180" cy="195" r="3"/><circle cx="210" cy="195" r="3"/><circle cx="240" cy="195" r="3"/><circle cx="270" cy="195" r="3"/></g>
+<g data-hl="1"><path class="pv-wire" d="M80,75 C110,75 120,75 150,75"/><text class="pv-small" x="76" y="66" text-anchor="end">19 · GP14</text></g>
+<g data-hl="2"><path class="pv-line" d="M210,75 V135"/><rect class="pv-box" x="202" y="90" width="16" height="30" rx="4"/><path class="pv-line" d="M202,98 H218 M202,104 H218 M202,110 H218"/><text class="pv-small" x="196" y="110" text-anchor="end">100 Ω</text></g>
+<circle class="pv-glow" cx="270" cy="165" r="22" data-show="4-"/>
+<g data-hl="3"><path class="pv-line" d="M260,135 V150 M280,195 V180"/><rect class="pv-led" x="255" y="150" width="30" height="30" rx="3"/><text class="pv-small" x="250" y="168" text-anchor="end">+ text side</text></g>
+<g data-hl="4"><path class="pv-wire" d="M150,195 C120,195 110,195 80,195"/><text class="pv-small" x="76" y="214" text-anchor="end">18 · GND</text></g>
+<path class="pv-flow" data-show="4-" d="M80,75 H210 V135 H260 V150 M280,180 V195 H80"/>
+<text class="pv-small" x="215" y="232" text-anchor="middle">each lane's 5 holes are joined</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg viewBox="0 0 320 280" role="img" aria-labelledby="pv-sch-t">
+<title id="pv-sch-t">Schematic: GP14 at 3.3 volts, through a 100 ohm resistor, through the red LED, back to GND. About 13 milliamps.</title>
+<text class="pv-title" x="10" y="20">Schematic</text>
+<rect class="pv-box" x="10" y="40" width="70" height="200" rx="6"/><text x="45" y="145" text-anchor="middle">Pico</text>
+<g data-hl="1"><path class="pv-line" d="M80,80 H150"/><text class="pv-small" x="86" y="72">pin 19 · GP14</text></g>
+<text class="pv-small" x="86" y="98" data-show="1-" data-hl="1">3.3 V</text>
+<g data-hl="2"><path class="pv-line" d="M150,80 l6,-9 l10,18 l10,-18 l10,18 l10,-18 l10,18 l10,-18 l4,9 H270 V130"/><text x="190" y="62" text-anchor="middle">100 Ω</text></g>
+<text class="pv-small" x="190" y="104" text-anchor="middle" data-show="2-" data-hl="2">drops 1.3 V</text>
+<circle class="pv-glow" cx="270" cy="144" r="24" data-show="4-"/>
+<g data-hl="3"><path class="pv-led" d="M255,131 H285 L270,157 z"/><path class="pv-line" d="M255,157 H285 M270,157 V220"/><path class="pv-line" d="M288,128 l10,-10 M294,136 l10,-10"/><text class="pv-small" x="240" y="168" text-anchor="end">red LED</text></g>
+<text class="pv-small" x="240" y="150" text-anchor="end" data-show="3-" data-hl="3">≈2.0 V</text>
+<g data-hl="4"><path class="pv-line" d="M270,220 H80"/><text class="pv-small" x="86" y="240">pin 18 · GND</text></g>
+<path class="pv-flow" data-show="4-" d="M80,80 H270 V220 H80"/>
+<text class="pv-mono" x="175" y="212" text-anchor="middle" data-show="4-" data-hl="4">≈ 13 mA</text>
+</svg>
