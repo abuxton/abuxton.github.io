@@ -43,14 +43,14 @@ Before a single byte goes near the Pico, the Mac has to work out what `.venv/bin
 <li><strong>It's a symlink.</strong> <code>.venv/bin/python</code> points to <code>python3.15</code>, which points to <code>/opt/homebrew/opt/python@3.15/bin/python3.15</code>. The venv doesn't hold its own Python. It holds a signpost to Homebrew's.</li>
 <li><strong>Python notices it's in a venv.</strong> On start-up it looks for <code>pyvenv.cfg</code> one folder up from the <code>bin</code> it was started from. It finds <code>home = /opt/homebrew/opt/python@3.15/bin</code> and <code>include-system-site-packages = false</code>, so <code>sys.prefix</code> becomes <code>.venv</code> and imports come from <code>.venv/lib/python3.15/site-packages</code>. That's most of what a venv is: a config file and a folder of packages.</li>
 <li><strong><code>-m mpremote</code> finds the package.</strong> Python looks up a module called <code>mpremote</code>, finds mpremote 1.29.0 in site-packages, and runs its <code>__main__.py</code>. That hands <code>run let-it-glow/day02/01_light_led.py</code> to mpremote's command parser.</li>
-<li><strong>Why not just type <code>mpremote</code>?</strong> There is a <code>.venv/bin/mpremote</code>, but it's a tiny script whose first line is <code>#!/Users/…/PiHut-advent/.venv/bin/python</code>. That's an absolute path, written when the venv was made. Move the folder and it points at nothing, and you get Day 2's "bad interpreter". <code>python -m</code> never reads that line, so it keeps working.</li>
+<li><strong>Why not just type <code>mpremote</code>?</strong> There is a <code>.venv/bin/mpremote</code>, but it's a tiny script whose first line is <code>#!/Users/…/PiHut-advent/.venv/bin/python</code>. That's an absolute path, written by pip when mpremote was installed into the venv. Move the folder and it points at nothing, and you get Day 2's "bad interpreter". <code>python -m</code> never reads that line, so it keeps working.</li>
 <li><strong>mpremote finds the Pico.</strong> You didn't say which port, so mpremote asks pyserial for every serial port, sorts them, and takes the first one with a USB vendor and product ID. The Pico running MicroPython reports <code>2E8A:0005</code> (Raspberry Pi's vendor ID, MicroPython's product ID) and shows up as <code>/dev/cu.usbmodem…</code>. mpremote opens it at 115200 baud, a number USB serial ignores, and takes an <strong>exclusive lock</strong>. That lock is the one-at-a-time rule: while one mpremote holds the port, another one can't have it.</li>
 </ol>
 </div>
 
 ## 1. Down the wire
 
-The Pico appears to the Mac as a USB serial port (USB CDC, the communications device class, if you want the acronym). There are no files being copied here. mpremote just types at the Pico, very fast, using control characters. I'd assumed it was Ctrl-C, Ctrl-A, the script, then Ctrl-D to run it. Close, but reading [mpremote's source](https://github.com/micropython/micropython/tree/v1.29.0/tools/mpremote) turned up two extra steps.
+The Pico appears to the Mac as a USB serial port (USB CDC, the communications device class, if you want the acronym). There are no files being copied here. mpremote just types at the Pico, very fast, using control characters. I'd assumed it was Ctrl-C, Ctrl-A, the script, then Ctrl-D to run it. Close, but [mpremote's source](https://github.com/micropython/micropython/tree/v1.29.0/tools/mpremote) has two extra steps.
 
 <div class="pv" data-pv>
 <div class="pv-figure">{% include pico-visualised/wire.svg %}</div>
@@ -71,16 +71,16 @@ On the Mac, plenty sits between your program and the hardware: a kernel, drivers
 <div class="pv" data-pv>
 <div class="pv-figure">{% include pico-visualised/firmware.svg %}</div>
 <ol class="pv-steps">
-<li><strong>Power on: the boot ROM.</strong> The RP2040 starts in 16 KB of read-only memory that was fixed when the chip was made. It checks the BOOTSEL button first. Held down, it turns the Pico into the <code>RPI-RP2</code> USB drive from Day 1, waiting for a <code>.uf2</code> file. Not held, it boots from flash.</li>
+<li><strong>Power on: the boot ROM.</strong> The RP2040 starts in 16 KB of ROM (read-only memory) that was fixed when the chip was made. It checks the BOOTSEL button first. Held down, it turns the Pico into the <code>RPI-RP2</code> USB drive from Day 1, waiting for a <code>.uf2</code> file (USB Flashing Format, Microsoft's drag-and-drop firmware format). Not held, it boots from flash, and falls back to the drive if there's nothing valid there.</li>
 <li><strong>Flash: boot2, then the firmware.</strong> The first 256 bytes of flash are "boot2", which sets the flash chip up so code can run straight out of it (execute-in-place). Then the MicroPython firmware starts: the <code>.uf2</code> copied across on Day 1 (the repo keeps it as <code>firmware/RPI_PICO-20260824-v1.29.0.uf2</code>).</li>
-<li><strong>MicroPython sets up house.</strong> In <code>ports/rp2/main.c</code> it carves the garbage-collected heap out of RAM, mounts the littlefs file system at <code>/</code>, runs <code>boot.py</code>, starts USB, runs <code>main.py</code> if there is one, and then sits in the REPL waiting for us. It does all of that again on every soft reset.</li>
-<li><strong>So who does the OS's jobs?</strong> Memory: the garbage collector. Files: littlefs. Drivers: the <code>machine</code> module and the Pico SDK under it. A shell: the REPL. Scheduling: nobody. One program runs at a time, and interrupts are the only thing that cut in. It's not an operating system, but it covers most of the jobs one would.</li>
+<li><strong>MicroPython sets up house.</strong> In <code>ports/rp2/main.c</code> it carves the garbage-collected heap out of RAM, mounts the littlefs file system at <code>/</code>, runs <code>boot.py</code>, starts USB, runs <code>main.py</code> if there is one, and then sits in the REPL waiting for us. Apart from carving out the heap, it does all of that again on every soft reset (the heap is swept clean and reused, not carved again).</li>
+<li><strong>So who does the OS's jobs?</strong> Memory: the garbage collector. Files: littlefs. Drivers: the <code>machine</code> module and the Pico SDK under it. A shell: the REPL. Scheduling: almost nobody. Your script runs on its own unless you ask <code>_thread</code> for the second core, and interrupts cut in when they need to. It's not an operating system, but it covers most of the jobs one would.</li>
 </ol>
 </div>
 
 ## 3. Compile, on the Pico
 
-Here's a surprise. The Pico doesn't save your script and then compile it. In raw-paste mode, MicroPython's lexer reads straight from the USB stream, so compiling starts while the bytes are still arriving. Nothing gets written to flash.
+Here's a surprise. The Pico doesn't save your script and then compile it. In raw-paste mode, MicroPython's lexer reads straight from the USB stream, so lexing and parsing start while the bytes are still arriving. The compiler proper waits for the last byte. Nothing gets written to flash.
 
 <div class="pv" data-pv>
 <div class="pv-figure">{% include pico-visualised/compile.svg %}</div>
@@ -93,7 +93,7 @@ Here's a surprise. The Pico doesn't save your script and then compile it. In raw
 </ol>
 </div>
 
-And here's that bytecode. The Pico won't print it for you, so this comes from `mpy-cross` 1.29.0, the same compiler built to run on the Mac, run over the same file. The instructions match what the Pico runs; the numbers after some of them are table indexes, and those will differ on the board.
+And here's that bytecode. The Pico won't print it for you, so this comes from `mpy-cross` 1.29.0, the same compiler built to run on the Mac, run over the same file. The instructions match what the Pico runs. `mpy-tool` has swapped its table indexes for readable names; on the board those indexes differ, but the instructions don't.
 
 ```text
 LOAD_CONST_SMALL_INT 0
@@ -126,16 +126,16 @@ You can see the four lines in there if you squint. `LOAD_CONST_OBJ` is the 13-ch
 
 ## 4. Run: from bytecode to a register
 
-Now the virtual machine (VM) in `py/vm.c` works down that list. Most of it is shuffling names about. The interesting bit is where `Pin(14, Pin.OUT)` and `.value(1)` stop being Python and turn into writes to the chip's registers. I've checked every address here against the Pico SDK's RP2040 register headers.
+Now the virtual machine (VM) in `py/vm.c` works down that list. Most of it is shuffling names about. The interesting bit is where `Pin(14, Pin.OUT)` and `.value(1)` stop being Python and turn into writes to the chip's registers. Every address here is checked against the Pico SDK's RP2040 register headers.
 
 <div class="pv" data-pv>
 <div class="pv-figure">{% include pico-visualised/registers.svg %}</div>
 <ol class="pv-steps">
 <li><strong>Import.</strong> <code>IMPORT_NAME machine</code> doesn't read a file. <code>machine</code> is built into the firmware, written in C. <code>IMPORT_FROM Pin</code> pulls out the <code>Pin</code> class.</li>
 <li><strong><code>Pin(14, Pin.OUT)</code> drops into C.</strong> <code>CALL_FUNCTION 2</code> lands in <code>mp_pin_make_new</code> in <code>ports/rp2/machine_pin.c</code>. Mode is OUT and there's no starting value, so it calls <code>mp_hal_pin_output(14)</code>.</li>
-<li><strong>Make it an output.</strong> The Pico SDK's <code>gpio_set_dir(14, GPIO_OUT)</code> writes <code>0x4000</code> (bit 14) to <code>GPIO_OE_SET</code> at <code>0xd0000024</code>, in the block called SIO. OE means output enable.</li>
-<li><strong>Hand the pin to SIO.</strong> <code>gpio_set_function(14, GPIO_FUNC_SIO)</code> turns on the pad's input enable and turns off its output disable (pad register <code>0x4001c03c</code>). Then it writes <code>5</code> to <code>GPIO14_CTRL</code> at <code>0x40014074</code>, which tells the pin to take orders from SIO rather than from, say, I2C or PWM. The pin is now an output, and still low.</li>
-<li><strong><code>.value(1)</code>: one store.</strong> <code>LOAD_METHOD value</code> and <code>CALL_METHOD 1</code> land in <code>machine_pin_call</code>, which calls <code>gpio_put(14, 1)</code>. That writes <code>0x4000</code> to <code>GPIO_OUT_SET</code> at <code>0xd0000014</code>. One 32-bit write, and GP14 goes to 3.3 V.</li>
+<li><strong>Make it an output.</strong> The Pico SDK's <code>gpio_set_dir(14, GPIO_OUT)</code> writes <code>0x4000</code> (bit 14) to <code>GPIO_OE_SET</code> at <code>0xd0000024</code>, in the block called SIO (single-cycle IO, the fast lane for driving GPIO, general-purpose input/output, pins). OE means output enable.</li>
+<li><strong>Hand the pin to SIO.</strong> <code>gpio_set_function(14, GPIO_FUNC_SIO)</code> turns on the pad's input enable and turns off its output disable (pad register <code>0x4001c03c</code>). Then it writes <code>5</code> to <code>GPIO14_CTRL</code> at <code>0x40014074</code>, which tells the pin to take orders from SIO rather than from, say, I2C or PWM. Last, <code>gpio_set_pulls(14, 0, 0)</code> turns off both pull resistors, because no <code>pull=</code> was given. The pin is now an output, and still low (unless an earlier run left it high, since a soft reset doesn't touch it).</li>
+<li><strong><code>.value(1)</code>: one store.</strong> <code>LOAD_METHOD value</code> and <code>CALL_METHOD 1</code> land in <code>machine_pin_value</code>, which passes straight on to <code>machine_pin_call</code>, which calls <code>gpio_put(14, 1)</code>. That writes <code>0x4000</code> to <code>GPIO_OUT_SET</code> at <code>0xd0000014</code>. One 32-bit write, and GP14 goes to 3.3 V.</li>
 <li><strong>Why "SET" registers?</strong> Writing a 1 sets that bit and writing a 0 leaves it alone. So the Pico never has to read the register, change one bit and write it back, and the other 29 pins can't get trodden on along the way.</li>
 </ol>
 </div>
@@ -155,7 +155,7 @@ That's the software done. Everything after that write is plain physics, and it's
 </ol>
 </div>
 
-And because I can't leave well alone, here's a resistor you can swap. Same paper maths: 1.3 V divided by whatever you pick.
+And here's a resistor you can swap. Same paper maths: 1.3 V divided by whatever you pick.
 
 {% include pico-visualised/slider.html %}
 
@@ -177,13 +177,13 @@ The LED's lit, but the script isn't finished. There's still `print("Block LED on
 
 This is the first version, and it only follows the one script. The later boxes each brought a new idea that deserves the same treatment:
 
-- PIO state machines timing the addressable LEDs ([Day 6]({% post_url 2026-12-11-let-it-glow-pico-advent-day-6 %}), [Day 8]({% post_url 2026-12-15-let-it-glow-pico-advent-day-8 %}), [Day 10]({% post_url 2026-12-19-let-it-glow-pico-advent-day-10 %}))
-- I2C talking to the temperature sensor ([Day 9]({% post_url 2026-12-17-let-it-glow-pico-advent-day-9 %}))
+- PIO (programmable I/O) state machines timing the addressable LEDs ([Day 6]({% post_url 2026-12-11-let-it-glow-pico-advent-day-6 %}), [Day 8]({% post_url 2026-12-15-let-it-glow-pico-advent-day-8 %}), [Day 10]({% post_url 2026-12-19-let-it-glow-pico-advent-day-10 %}))
+- I2C (inter-integrated circuit, a two-wire bus) talking to the temperature sensor ([Day 9]({% post_url 2026-12-17-let-it-glow-pico-advent-day-9 %}))
 - Interrupts and the BOOTSEL stop button (Day 10)
 - The membrane keypad and its pull-downs ([Day 11]({% post_url 2026-12-21-let-it-glow-pico-advent-day-11 %}))
 - The I2C LCD ([Day 12]({% post_url 2026-12-23-let-it-glow-pico-advent-day-12 %}))
 
-I've also left out an in-browser Pico emulator. [rp2040js](https://github.com/wokwi/rp2040js) could run the real firmware and show the register flip live, which is lovely, but it's a whole app. Maybe one for a quiet January.
+I've also left out an in-browser Pico emulator. [rp2040js](https://github.com/wokwi/rp2040js) could run the real firmware and show the register flip live, which is lovely, but it's a whole app. That's version 2 territory.
 
 ## Where the facts came from
 
@@ -195,7 +195,7 @@ Every step above is checked against source, not memory:
 - **The bytecode**: `mpy-cross` 1.29.0 and `tools/mpy-tool.py -d`.
 - **The circuit**: the Day 2 README in [abuxton/pihut-advent](https://github.com/abuxton/pihut-advent/tree/main/let-it-glow/day02).
 
-If you spot a step that's wrong, tell me. I'd rather fix it than have it look clever.
+If you spot a step that's wrong, tell me and I'll fix it.
 
 ## References
 
