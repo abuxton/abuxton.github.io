@@ -57,7 +57,7 @@ That's yesterday's code. The new sketch only knows about one light and one butto
 
 "Everything else works" was the clue, and I'd said it myself. Everything else wasn't supposed to.
 
-I uploaded it again and there it was, flashing away. The wiring had been right all along, which I'd like noted.
+I uploaded it again, and there it was, flashing away. The wiring had been right all along, which I'd like noted.
 
 ## Four out of five thumbs ignored
 
@@ -112,7 +112,7 @@ This thing's been looking more and more like something a Gremlin built to catch 
 ![The whole bench from above: relay board, main breadboard, the Mega under its breakout board and the five coloured handlebar buttons, with a wrap gathering one bundle of wires into an arch](/assets/img/posts/mc-loom-sim-day-5/bench.jpg){: width="1043" height="1200" }
 _This is the tidy version._
 
-On a real bike this is called a loom, and somebody's paid to make it neat.
+On a real bike this is called a loom, and somebody's paid to make it neat. Normally with heat shrink, that will come later, and so will the self inflicted burns that so far I have avoided even with a smoking resistor. 
 
 We've started a [parts list](https://github.com/abuxton/mc-loom-sim/blob/day-05/docs/parts.md) too, with a drawing of everything on the bench and which day needs it. The dodgy 10 ohm resistor from Day 4 has its own section. It's earned it.
 
