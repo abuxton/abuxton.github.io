@@ -18,7 +18,7 @@ They are old and dusty, very dusty. And I'll be honest: I forgot I had written t
 
 I'd obviously stopped mid-refactor some time ago. Two of the finished talks were on `main`. The other five were in an archive branch, where nobody was going to find them. Between them, they'd been written for three different tools: [remark](https://remarkjs.com), [Deckset](https://www.deckset.com) and [Showoff](https://github.com/puppetlabs/showoff). Whatever I was using that year, basically.
 
-What I wanted was simple enough. Keep every talk, bring the old ones back, and make each one a markdown file I can present as slides or put on the web. Maybe then I'll write some new ones. maybe!
+What I wanted was simple enough. Keep every talk, bring the old ones back, and make each one a markdown file I can present as slides or put on the web. Maybe then I'll write some new ones. Maybe!
 
 They're all [Marp](https://marp.app) now. Each talk is one `slides.md`, and `---` starts a new slide:
 
@@ -37,7 +37,7 @@ header: "April 2014"
 
 `npm run build` turns that into a web page, and GitHub Pages serves it. The arrow keys move, `f` goes full screen and `p` opens the speaker notes. That works for you as well, by the way. My notes are public, so mind how you go.
 
-My presentations were built at various parts of my career as a DevOps advocate and contributor, professional services consultant, sys admin, developer advocate, trainer and trainer of trainers. I think it shows that they don't teach you any solid solution; they talk to the audience about thinking about those things and the relationship between people, process and products. 
+My presentations were built at various points in my career as a DevOps advocate and contributor, professional services consultant, sys admin, developer advocate, trainer and trainer of trainers. I think it shows that they don't teach you any solid solution; they talk to the audience about thinking about those things and the relationship between people, process and products. 
 
 ## Brave, then wrong
 
@@ -85,7 +85,7 @@ Once the talks looked right, the lesson sites didn't. So the [dojo](https://blog
 
 I didn't want to be doing it by hand every time I add a lesson, so I asked for it to be repeatable. The theme lives in the dojo, the other two pull a copy with one command, and each site's build puts it on every page. The dojo's check also turns away any course that brings its own fonts and colours, so the generic look can't sneak back in.
 
-It isn't perfect. The blog's menu is copied into the presentations repo and into the dojo, so if I change it here, I've got to change it in both of those. I thought I could live with that. I did for about 25 minutes. Then we changed that too. Now the side menus have permanent links to dojo and presentations and the home link tells you it is opening the blog back up ( in an external link)
+It isn't perfect. The blog's menu is copied into the presentations repo and into the dojo, so if I change it here, I've got to change it in both of those. I thought I could live with that. I did for about 25 minutes. Then we changed that too. Now the side menus have permanent links to dojo and presentations and the home link tells you it is opening the blog back up (in a new tab).
 
 There's a bonus, too. In [this morning's post]({% post_url 2026-12-30-let-it-glow-pico-in-the-browser-simulator-first %}) I said white lights are a bit underwhelming on a light page, and maybe it needs a dark mode. It's got one.
 
