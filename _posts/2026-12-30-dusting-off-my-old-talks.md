@@ -6,21 +6,19 @@ categories: [ai, development]
 tags: [presentations, marp, markdown, github-pages, devops, puppet, terraform, dojo, claude-code]
 ---
 
-Right. Last night I asked Claude to sort out the tooling in my [presentations repo](https://github.com/abuxton/presentations), which was long overdue. By this lunchtime it had been through every talk I've kept in there, my lesson boards, the Pico pages and the motorcycle loom, and they all look like this blog.
-
+Right. Last night I asked Claude to sort out the tooling in my [presentations repo](https://github.com/abuxton/presentations), which was long overdue. This started as everything does with me: a chain reaction of updates and changes.  
 I only meant to do the slides.
 
 **[blog.abcdevelopment.co.uk/presentations](https://blog.abcdevelopment.co.uk/presentations/)**
 
 There are seven talks up there. The oldest went into git in April 2014 and the newest in November 2022, four of them lean on Puppet, and one of those compares it to Minecraft.
-
-> **TODO adam:** why now? Is there a talk coming up, or had it just been bugging you? One or two lines here.
+They are old and dusty, very dusty. And I'll be honest: I forgot I had written them when this blog started rolling again. They just got pushed down the GitHub repo's front page and out of mind. 
 
 ## Three ways to write a slide
 
-Two of the finished talks were on `main`. The other five were in an archive branch, where nobody was going to find them. Between them they'd been written for three different tools: [remark](https://remarkjs.com), [Deckset](https://www.deckset.com) and [Showoff](https://github.com/puppetlabs/showoff). Whatever I was using that year, basically.
+I'd obviously stopped mid-refactor some time ago. Two of the finished talks were on `main`. The other five were in an archive branch, where nobody was going to find them. Between them, they'd been written for three different tools: [remark](https://remarkjs.com), [Deckset](https://www.deckset.com) and [Showoff](https://github.com/puppetlabs/showoff). Whatever I was using that year, basically.
 
-What I wanted was simple enough. Keep every talk, bring the old ones back, and make each one a markdown file I can present as slides or put on the web.
+What I wanted was simple enough. Keep every talk, bring the old ones back, and make each one a markdown file I can present as slides or put on the web. Maybe then I'll write some new ones. maybe!
 
 They're all [Marp](https://marp.app) now. Each talk is one `slides.md`, and `---` starts a new slide:
 
@@ -43,7 +41,7 @@ header: "April 2014"
 
 ## Brave, then wrong
 
-I didn't review the pull request. I thought let's be brave, publish them, look at them live, and then we can fiddle.
+I didn't review the pull request. I thought, let's be brave, publish them, look at them live, and then we can fiddle.
 
 Claude had warned me there'd be a setting to change afterwards, because Pages was probably still pointing at an old branch. I told it that was already done. It merged, and there was my site from November 2022, not a pixel different.
 
@@ -81,9 +79,7 @@ I managed to make a mess of that. I said I liked style 1. There were two lists, 
 ![The new index page: this blog's sidebar on the left, and each talk listed beside a picture of its title slide with a blue Live banner across the corner](/assets/img/posts/dusting-off-my-old-talks/after.jpg){: width="1300" height="900" }
 _Now it's mine. Statler and Waldorf made the cut._
 
-It's got the blog's sidebar, fonts and colours, it goes dark when your device does, and there's a way back to the blog. Each talk shows its own title slide. The banner across the corner says draft, live or archived. They're all live for now, but I'll be retiring some.
-
-> **TODO adam:** which ones are for the chop, if you want to say?
+It's got the blog's sidebar, fonts and colours, it goes dark when your device does, and there's a way back to the blog. Each talk shows its own title slide. The banner across the corner says draft, live or archived. They're all live for now, but I'll be retiring some. Eventually. 
 
 ## And then everything else
 
@@ -91,7 +87,7 @@ Once the talks looked right, the lesson sites didn't. So the [dojo](https://blog
 
 I didn't want to be doing it by hand every time I add a lesson, so I asked for it to be repeatable. The theme lives in the dojo, the other two pull a copy with one command, and each site's build puts it on every page. The dojo's check also turns away any course that brings its own fonts and colours, so the generic look can't sneak back in.
 
-It isn't perfect. The blog's menu is copied into the presentations repo and into the dojo, so if I change it here, I've got to change it in both of those. I can live with that.
+It isn't perfect. The blog's menu is copied into the presentations repo and into the dojo, so if I change it here, I've got to change it in both of those. I thought I could live with that. I did for about 25 minutes. Then we changed that too. Now the side menus have permanent links to dojo and presentations and the home link tells you it is opening the blog back up ( in an external link)
 
 There's a bonus, too. In [this morning's post]({% post_url 2026-12-30-let-it-glow-pico-in-the-browser-simulator-first %}) I said white lights are a bit underwhelming on a light page, and maybe it needs a dark mode. It's got one.
 
@@ -104,17 +100,13 @@ The Pico itself still sits on white, because some of the wires are black and you
 
 The presentations repo had nine open issues, some of them from 2022, and I'd forgotten about the lot. They were nearly all ideas for talks. I had a feeling I'd since written some of them up on here, and I was partly right: four were partly covered, and none of them completely.
 
-Three are closed. The other six are still open, and they include Terraform beyond modules, testing and monitoring Terraform, and moving to the left. Starting one is a single command now, so I've run out of excuses.
-
-> **TODO adam:** do you fancy committing to one? If not, cut this and end on the excuses.
+Three are closed. The other six are still open, and they include Terraform beyond modules, testing and monitoring Terraform, and moving to the left. Starting one is a single command now, so I've run out of excuses. I may just close some of them. My focus has changed a lot. More to come on that in the new year.
 
 ## Who did what
 
-I wrote this with AI help. Claude did the converting, the theme, the build scripts and the typos, and it wrote the first draft of this from what we'd done. The talks are mine, and so were the mistakes in them. I picked the look, did the merging or told it to, and changed the settings, eventually.
+I wrote this with AI help. Claude did the converting, the theme, the build scripts and the typos, and it wrote the first draft of this from what we'd done. The talks are mine, and so were the mistakes in them. I picked the look, did the merging or told it to, and changed the settings, eventually. This will feature in a soon to be Rubber ducking post. 
 
-> **TODO adam:** say as much or as little about Claude here as you like. The attribution at the bottom needs to stay.
-
-Go and have a [look at the old talks](https://blog.abcdevelopment.co.uk/presentations/). Put the kettle on, and if you find a typo, it's a feature.
+Go and have a [look at the old talks](https://blog.abcdevelopment.co.uk/presentations/). Put the kettle on, and if you find a typo, it's a feature. 
 
 ## References
 
