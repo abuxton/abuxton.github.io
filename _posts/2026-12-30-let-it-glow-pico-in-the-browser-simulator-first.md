@@ -28,9 +28,22 @@ But the takeaway then, and the same with the loom, is that I'm only learning sha
 
 This time the simulator turned up last, after the calendar was empty. Better late than never.
 
-## What's on the pages
+## So what's the point? 
 
-There's one page per day, Days 1 to 13, with the bonus 12.5 and 13.5. Each one is that day's `teach.sh`, a step at a time, with the simulated Pico on the right and its serial console underneath. There's a link to The Pi Hut's own guide for the day at the top, because that's still the manual.
+The point is learning and enablement.  Especially with AI. It's amazing tooling; it's an enabler, and it's sped up ideation to realisation by a force majure. But it's truly a terrible teacher. 
+
+If you want to learn something, the old rules still apply: x number of hours of YOU doing is how you master something. If you are going to use AI to enable you, then you need to find the balance.  
+
+- Read first, preferably more than once. I don't mean ask the AI to read, open the manual ( RTFM ). You may only skim it, then ask AI to explain it like you're 5 ( ETML5 ) but then read what you've asked the AI to write ( RTFAIM. is that a thing? maybe we should make that a thing! ) 
+- Do it once. This is where the simulator comes in. Enablement, cost savings, and incredibly low friction when AI is building the simulations. ( try building them yourself, and it's the inverse problem. More friction and another thing to learn)
+- Do both the first two things together. This is where presenting it on the web comes in. No multiple browser tabs, or a book and the hardware. Instead, we present the coming `teach.sh` beside the simulator with the learning text from the manual pages in one clean webpage for you to read and try at the same time. Reinforcement, enablement and very low friction. Again, the AI part is enablement without further friction ( otherwise now you're learning HTML and Python to go with your Python and simulator)
+- If you're not happy you can replay that third part as many times as you like. There is no pay to play. Enjoy! 
+- Finally, open the boxes. Don't open all of them ( you will, or you have, I know the advent calendar approach was teh only thing that stopped me ). If you don't have boxes, ask your agent to suggest the parts list, or you can use the old way and simply go shopping. I'm from the UK; we only ever had a pale imitation of Radio Shack, and Maplins died out, but there are a lot of online alternatives that are not Amazon. 
+- There is always one more thing with me. Have fun. You learn better when you enjoy it.
+
+## What did we build
+
+There's one page per day, Days 1 to 13, with the bonus 12.5 and 13.5. ( yes, the Flipper days too) Each one is that day's `teach.sh`, a step at a time, with the simulated Pico on the right and its serial console underneath. There's a link to The Pi Hut's own guide for the day at the top, because that's still the manual.
 
 Each lesson has two ways through:
 
@@ -41,11 +54,11 @@ The parts are wired to the same pins as the real circuits, and the colour orders
 
 Day 13.5 is the exception, and it's text only. It turns the Flipper into a USB keyboard typing into your computer, and there's no honest way to fake that on a web page.
 
-Claude ran Day 2 in Chrome before the merge. Click Run, the red LED lights, and the console says `Block LED on!`. Same four lines of MicroPython as in yesterday's post, no breadboard.
+Claude ran Day 2 in Chrome before the merge. Click Run, the red LED lights, and the console says `Block LED on!`. Same four lines of MicroPython as in yesterday's post, no breadboard. I ran some of the others, white lights are a little underwhelming on light pages. Maybe it needs a dark mode!
 
 ## The simulator: Velxio, the open-source bit
 
-The Pico isn't ours. It's [Velxio](https://github.com/davidmonterocrespo24/velxio), an open-source simulator by David Montero Crespo and contributors. It runs Arduino, ESP32, Pico and a lot more besides. For the Pico it's built on [rp2040js](https://github.com/wokwi/rp2040js), which emulates the RP2040 chip itself, and runs real MicroPython firmware on it. So the code isn't being faked line by line. A pretend chip is running the actual firmware.
+The Pico isn't ours. It's [Velxio](https://github.com/davidmonterocrespo24/velxio), an open-source simulator by David Montero Crespo and contributors. It runs Arduino, ESP32, Pico and a lot more besides ( No, not a Flipper, but we just drew one and plugged it in as it supports that). For the Pico it's built on [rp2040js](https://github.com/wokwi/rp2040js), which emulates the RP2040 chip itself, and runs real MicroPython firmware on it. So the code isn't being faked line by line. A pretend chip is running the actual firmware.
 
 Velxio comes two ways.
 
@@ -57,23 +70,24 @@ It wasn't what I wanted for this, though, because I wanted the lesson and the Pi
 
 The catch is the licence, and I'd rather say so plainly. AGPL means the [`web/player/`](https://github.com/abuxton/pihut-advent/tree/main/web/player) folder is AGPL too, while the rest of the repo stays public domain. Every page credits Velxio and links to the source, as the licence asks. Velxio's own terms say that's free for personal, learning and open-source projects, and that closed-source products need a paid licence. This is none of the latter. The [player's README](https://github.com/abuxton/pihut-advent/blob/main/web/player/README.md) has the full list of what's inside, plus one loose end: the Pico boot ROM's floating-point code has terms that don't mention simulators.
 
-It's worth saying what it can't do, too, since I've just argued for simulators first. It's not an electrical simulation. Put the LED in backwards or leave out the resistor and the simulated Pico won't mind. The real one won't either, mostly, but the LED won't light. The simulated firmware is MicroPython 1.20.0, a bit older than the 1.29.0 on my real Pico. And busy code runs slower than on the real thing. So it's the place to understand the code and the wiring diagram first. It's not a replacement for the breadboard.
+It's worth saying what it can't do, too, since I've just argued for simulators first. It's not an electrical simulation. Put the LED in backwards or leave out the resistor and the simulated Pico won't mind. The real one won't either, mostly, but the LED won't light. The simulated firmware is MicroPython 1.20.0, a bit older than the 1.29.0 on my real Pico. And busy code runs slower than on the real thing. So it's the place to understand the code and the wiring diagram first. It's not a replacement for physically doing the thing. It's more like an aid de memoir at this point.
 
 ## How the lessons are made
 
 Here's the bit that keeps it honest. Nobody wrote the pages by hand, and none of the lessons changed to make them.
 
-Every day already had a `teach.sh`, a [do-nothing script]({% post_url 2026-10-23-devops-sre-operator-toolkit-do-nothing-scripting %}). It explains each step, shows you the command, and runs nothing unless you press `r`. That came out of [Day 1]({% post_url 2026-12-01-let-it-glow-pico-advent-day-1 %}), when Claude did the whole thing for me in two minutes and I learned nothing.
+Every day already had a `teach.sh`, a [do-nothing script]({% post_url 2026-10-23-devops-sre-operator-toolkit-do-nothing-scripting %}). It explains each step, shows you the command, and runs nothing unless you press `r`. That came out of [Day 1]({% post_url 2026-12-01-let-it-glow-pico-advent-day-1 %}), when Claude did the whole thing for me in two minutes, and I learned next to nothing.
 
 A small Python script, `web/build.py`, reads each day's `teach.sh`, `README.md` and scripts, and builds the page from them. The words and the steps are the same ones the terminal shows. A short table in the script covers the handful of steps that are different in a browser, like "Is the Pico there?", which you don't need to ask when the Pico is a drawing. Steps about committing your work are left out. Change a lesson, run the build, and the page follows. `python3 web/build.py --check` says whether they've drifted.
 
-The look and the shape come from my [dojo](https://github.com/abuxton/dojo), where I keep everything I'm learning. Its lessons are made with Matt Pocock's [`teach` skill](https://github.com/mattpocock/skills), which wants each lesson short, self-contained and beautiful, with one clear win, and pointing at a primary source. A do-nothing script turns out to be a pretty good fit for that: one step, one command, one thing that happens, and The Pi Hut's guide as the source. The pages just add a Pico you can't wire up wrong.
+The look and the shape come from my [dojo](https://github.com/abuxton/dojo) or [**spoilers**](https://blog.abcdevelopment.co.uk/dojo), where I keep everything I'm learning. Its lessons are made with Matt Pocock's [`teach` skill](https://github.com/mattpocock/skills), which wants each lesson short, self-contained and beautiful, with one clear win, and pointing at a primary source. A do-nothing script turns out to be a pretty good fit for that: one step, one command, one thing that happens, and The Pi Hut's guide as the source. The pages just add a Pico you can't wire up wrong.
 
 ## Who did what
 
 I wrote this with AI help, and I'd rather be clear about who did what. The idea and the ordering argument above are mine. A Claude Code session in the cloud built the player, the build script and the pages, and ran all 124 scripts and snippets in Chromium to check none of them threw a Python error. Claude Code on my laptop reviewed it, ran Day 2 in Chrome, merged it, and checked the GitHub Pages deploy. I played the pages, set up GitHub Pages, and wrote the bit in the middle. Then Claude tidied my words up, and I'll let you guess whose typos it took out.
 
-The pages are at [blog.abcdevelopment.co.uk/pihut-advent](https://blog.abcdevelopment.co.uk/pihut-advent/). Go and light an LED without buying one. Put the kettle on first.
+The pages are at [blog.abcdevelopment.co.uk/pihut-advent](https://blog.abcdevelopment.co.uk/pihut-advent/). Go and light an LED without buying one. Put the kettle on first. 
+
 
 ## References
 
