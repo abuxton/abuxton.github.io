@@ -37,7 +37,7 @@ header: "April 2014"
 
 `npm run build` turns that into a web page, and GitHub Pages serves it. The arrow keys move, `f` goes full screen and `p` opens the speaker notes. That works for you as well, by the way. My notes are public, so mind how you go.
 
-My presentations were built at various parts of my career as a DevOps advocate and contributor, professional services consultant, sys admin, developer advocate, trainer and trainer of trainers. I think it shows that they don't teach you any solid solution they talk to the audiance about thinking about those things and the relationship between people, process and products. 
+My presentations were built at various parts of my career as a DevOps advocate and contributor, professional services consultant, sys admin, developer advocate, trainer and trainer of trainers. I think it shows that they don't teach you any solid solution; they talk to the audience about thinking about those things and the relationship between people, process and products. 
 
 ## Brave, then wrong
 
