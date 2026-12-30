@@ -37,7 +37,7 @@ header: "April 2014"
 
 `npm run build` turns that into a web page, and GitHub Pages serves it. The arrow keys move, `f` goes full screen and `p` opens the speaker notes. That works for you as well, by the way. My notes are public, so mind how you go.
 
-> **TODO adam:** any story behind one of these talks? The first one says it was aimed at the Puppet User Group in London, 2014. Did you give it? How did it go?
+My presentations were built at various parts of my career as a DevOps advocate and contributor, professional services consultant, sys admin, developer advocate, trainer and trainer of trainers. I think it shows that they don't teach you any solid solution they talk to the audiance about thinking about those things and the relationship between people, process and products. 
 
 ## Brave, then wrong
 
@@ -56,8 +56,6 @@ There's a talk in there from March 2016 about using DevOps tools that look like 
 It should be "complementary", and it had been wrong for ten years, in the title, on the first slide, at the size you use for the first slide. The README had a go at it too and came up with "Complimentary not Competative", which is two out of three words.
 
 It's [Complementary, not Competitive](https://blog.abcdevelopment.co.uk/presentations/decks/comp/) now. "Terraform with Compliments" gets to keep its I, because that one's a pun. That's my story, anyway.
-
-> **TODO adam:** is it a pun? Claude guessed, and left it alone.
 
 The wording's had a tidy, but the arguments are how I left them. MCollective's still in there. They're a record of what I was talking about at the time, so the dates are on them now, bottom right of every slide, and those came out of the git history.
 
