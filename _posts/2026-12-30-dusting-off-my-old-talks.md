@@ -100,6 +100,21 @@ The presentations repo had nine open issues, some of them from 2022, and I'd for
 
 Three are closed. The other six are still open, and they include Terraform beyond modules, testing and monitoring Terraform, and moving to the left. Starting one is a single command now, so I've run out of excuses. I may just close some of them. My focus has changed a lot. More to come on that in the new year.
 
+## So what was the point?
+
+I've explained myself twice this way today. The point for me is housekeeping; it's still betwixmas, and I'm currently ending one adventure and about to start a new one. I never work this time anyway; I've been fortunate or stubborn that way for as long as some of these presentations have existed. 
+The point is, I now have a series of microsites that, for me, come together in look and feel. They present a lot of my thoughts, learning and desire to provide help for others. 
+
+```bash
+└── /abuxton.github.io # https://blog.abcdevelopment.co.uk
+    ├── /presentations 
+    ├── /dojo
+    ├── /pihut-advent
+    └── /mc-loom-sim
+```
+They look coherent. They link coherently and without losing readers. It's almost like I planned it all along. If all along was over a decade ago! 
+
+
 ## Who did what
 
 I wrote this with AI help. Claude did the converting, the theme, the build scripts and the typos, and it wrote the first draft of this from what we'd done. The talks are mine, and so were the mistakes in them. I picked the look, did the merging or told it to, and changed the settings, eventually. This will feature in a soon to be Rubber ducking post. 
