@@ -61,7 +61,7 @@ It's [Complementary, not Competitive](https://blog.abcdevelopment.co.uk/presenta
 
 > **TODO adam:** is it a pun? Claude guessed, and left it alone.
 
-The rest of what they say is how I left it. MCollective's still in there. They're a record of what I was talking about at the time, so the dates are on them now, bottom right of every slide, and those came out of the git history.
+The wording's had a tidy, but the arguments are how I left them. MCollective's still in there. They're a record of what I was talking about at the time, so the dates are on them now, bottom right of every slide, and those came out of the git history.
 
 One did get deleted. I thought "Terraform with Configuration Management" was a copy of another talk. It was the blank template. I'd given it a name and a folder in the repo, and never written a word of it.
 
