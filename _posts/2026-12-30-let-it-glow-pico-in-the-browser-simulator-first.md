@@ -28,17 +28,17 @@ But the takeaway then, and the same with the loom, is that I'm only learning sha
 
 This time the simulator turned up last, after the calendar was empty. Better late than never.
 
-## So what's the point? 
+## So what's the point?
 
-The point is learning and enablement.  Especially with AI. It's amazing tooling; it's an enabler, and it's sped up ideation to realisation by a force majure. But it's truly a terrible teacher. 
+The point is learning and enablement. Especially with AI. It's amazing tooling; it's an enabler, and it's sped up ideation to realisation by an order of magnitude. But it's truly a terrible teacher.
 
-If you want to learn something, the old rules still apply: x number of hours of YOU doing is how you master something. If you are going to use AI to enable you, then you need to find the balance.  
+If you want to learn something, the old rules still apply: x number of hours of YOU doing is how you master something. If you are going to use AI to enable you, then you need to find the balance.
 
-- Read first, preferably more than once. I don't mean ask the AI to read, open the manual ( RTFM ). You may only skim it, then ask AI to explain it like you're 5 ( ETML5 ) but then read what you've asked the AI to write ( RTFAIM. is that a thing? maybe we should make that a thing! ) 
+- Read first, preferably more than once. I don't mean ask the AI to read, open the manual ( RTFM ). You may only skim it, then ask AI to explain it like you're 5 ( ELI5 ) but then read what you've asked the AI to write ( RTFAIM. is that a thing? maybe we should make that a thing! )
 - Do it once. This is where the simulator comes in. Enablement, cost savings, and incredibly low friction when AI is building the simulations. ( try building them yourself, and it's the inverse problem. More friction and another thing to learn)
-- Do both the first two things together. This is where presenting it on the web comes in. No multiple browser tabs, or a book and the hardware. Instead, we present the coming `teach.sh` beside the simulator with the learning text from the manual pages in one clean webpage for you to read and try at the same time. Reinforcement, enablement and very low friction. Again, the AI part is enablement without further friction ( otherwise now you're learning HTML and Python to go with your Python and simulator)
-- If you're not happy you can replay that third part as many times as you like. There is no pay to play. Enjoy! 
-- Finally, open the boxes. Don't open all of them ( you will, or you have, I know the advent calendar approach was teh only thing that stopped me ). If you don't have boxes, ask your agent to suggest the parts list, or you can use the old way and simply go shopping. I'm from the UK; we only ever had a pale imitation of Radio Shack, and Maplins died out, but there are a lot of online alternatives that are not Amazon. 
+- Do both the first two things together. This is where presenting it on the web comes in. No multiple browser tabs, or a book and the hardware. Instead, we present the matching `teach.sh` beside the simulator with the learning text from the manual pages in one clean webpage for you to read and try at the same time. Reinforcement, enablement and very low friction. Again, the AI part is enablement without further friction ( otherwise now you're learning HTML and Python to go with your Python and simulator)
+- If you're not happy you can replay that third part as many times as you like. There is no pay to play. Enjoy!
+- Finally, open the boxes. Don't open all of them ( you will, or you have, I know the advent calendar approach was the only thing that stopped me ). If you don't have boxes, ask your agent to suggest the parts list, or you can use the old way and simply go shopping. I'm from the UK; we only ever had a pale imitation of Radio Shack, and Maplins died out, but there are a lot of online alternatives that are not Amazon.
 - There is always one more thing with me. Have fun. You learn better when you enjoy it.
 
 ## What did we build
@@ -47,7 +47,7 @@ There's one page per day, Days 1 to 13, with the bonus 12.5 and 13.5. ( yes, the
 
 Each lesson has two ways through:
 
-- **Simulator.** Every script has a Run button. You can edit the code first, and the `>>>` prompt under the Pico is a live REPL (read–eval–print loop), so you can poke it by hand.
+- **Simulator.** Every script has a Run button. You can edit the code first, and the `>>>` prompt under the Pico is a live REPL (read, eval, print loop), so you can poke it by hand.
 - **My own Pico.** The same steps, with the wiring and the exact `mpremote` command for a real board. That's the route I took in December.
 
 The parts are wired to the same pins as the real circuits, and the colour orders match my kit. The RGB LEDs, the ring and the strand each take their colours in a different order, and the simulated ones do too. The buttons, sliders, DIP switches, keypad, BOOTSEL button and temperature sensor all respond when you click them. Day 11's passcode works. Day 12's LCD shows its text. Day 13 even has a stand-in Flipper Zero under the Pico, so you can send a message and change the lights without owning one.
@@ -70,7 +70,7 @@ It wasn't what I wanted for this, though, because I wanted the lesson and the Pi
 
 The catch is the licence, and I'd rather say so plainly. AGPL means the [`web/player/`](https://github.com/abuxton/pihut-advent/tree/main/web/player) folder is AGPL too, while the rest of the repo stays public domain. Every page credits Velxio and links to the source, as the licence asks. Velxio's own terms say that's free for personal, learning and open-source projects, and that closed-source products need a paid licence. This is none of the latter. The [player's README](https://github.com/abuxton/pihut-advent/blob/main/web/player/README.md) has the full list of what's inside, plus one loose end: the Pico boot ROM's floating-point code has terms that don't mention simulators.
 
-It's worth saying what it can't do, too, since I've just argued for simulators first. It's not an electrical simulation. Put the LED in backwards or leave out the resistor and the simulated Pico won't mind. The real one won't either, mostly, but the LED won't light. The simulated firmware is MicroPython 1.20.0, a bit older than the 1.29.0 on my real Pico. And busy code runs slower than on the real thing. So it's the place to understand the code and the wiring diagram first. It's not a replacement for physically doing the thing. It's more like an aid de memoir at this point.
+It's worth saying what it can't do, too, since I've just argued for simulators first. It's not an electrical simulation. Put the LED in backwards or leave out the resistor and the simulated Pico won't mind. The real one won't either, mostly, but the LED won't light. The simulated firmware is MicroPython 1.20.0, a bit older than the 1.29.0 on my real Pico. And busy code runs slower than on the real thing. So it's the place to understand the code and the wiring diagram first. It's not a replacement for physically doing the thing. It's more like an aide memoire at this point.
 
 ## How the lessons are made
 
@@ -84,9 +84,9 @@ The look and the shape come from my [dojo](https://github.com/abuxton/dojo) or [
 
 ## Who did what
 
-I wrote this with AI help, and I'd rather be clear about who did what. The idea and the ordering argument above are mine. A Claude Code session in the cloud built the player, the build script and the pages, and ran all 124 scripts and snippets in Chromium to check none of them threw a Python error. Claude Code on my laptop reviewed it, ran Day 2 in Chrome, merged it, and checked the GitHub Pages deploy. I played the pages, set up GitHub Pages, and wrote the bit in the middle. Then Claude tidied my words up, and I'll let you guess whose typos it took out.
+I wrote this with AI help, and I'd rather be clear about who did what. The idea, the ordering argument and the point of it all are mine. A Claude Code session in the cloud built the player, the build script and the pages, and ran all 124 scripts and snippets in Chromium to check none of them threw a Python error. Claude Code on my laptop reviewed it, ran Day 2 in Chrome, merged it, and checked the GitHub Pages deploy. I played the pages, set up GitHub Pages, and wrote the two sections about why. Then Claude tidied my words up, and I'll let you guess whose typos it took out.
 
-The pages are at [blog.abcdevelopment.co.uk/pihut-advent](https://blog.abcdevelopment.co.uk/pihut-advent/). Go and light an LED without buying one. Put the kettle on first. 
+The pages are at [blog.abcdevelopment.co.uk/pihut-advent](https://blog.abcdevelopment.co.uk/pihut-advent/). Go and light an LED without buying one. Put the kettle on first.
 
 
 ## References
