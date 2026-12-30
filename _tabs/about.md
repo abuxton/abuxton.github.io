@@ -22,12 +22,17 @@ Fortunate enough to travel the world through work and discuss these subjects and
 See my <a href="https://github.com/abuxton">GitHub profile</a> for more, or browse <a href="https://github.com/abuxton/abuxton.github.io">the source for this blog</a>.
 </p>
 
-```puppet
-class { 'coffee' :
-  ensure    => present,
-  milk      => 'hot',
-  sugar     => undef,
-  provider  => 'pourover',
-  stage     => 'first'
-}
+```sql
+
+use test
+db.createUser(
+  {
+    user: "Adam Buxton",
+    pwd:  passwordPrompt("How do you like your coffee"),   // or cleartext password
+    roles: [ 
+             { role: "readWrite", db: "abcdevelopment.co.uk" }
+             { role: "readWrite", db: "blog" }
+            ]
+  }
+)
 ```
