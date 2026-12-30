@@ -108,6 +108,13 @@ defaults:
       layout: page
       permalink: /:title/
 
+# Sibling sites served under this domain from other repositories. Links to
+# them open in a new tab, like any other external link (_plugins/external-links.rb).
+external_paths:
+  - /dojo/
+  - /pihut-advent/
+  - /mc-loom-sim/
+
 # Exclude from processing
 exclude:
   - .sass-cache/
