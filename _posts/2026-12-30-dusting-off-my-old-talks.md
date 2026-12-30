@@ -103,14 +103,14 @@ Three are closed. The other six are still open, and they include Terraform beyon
 ## So what was the point?
 
 I've explained myself twice this way today. The point for me is housekeeping; it's still betwixmas, and I'm currently ending one adventure and about to start a new one. I never work this time anyway; I've been fortunate or stubborn that way for as long as some of these presentations have existed. 
-The point is, I now have a series of microsites that, for me, come together in look and feel. They present a lot of my thoughts, learning and desire to provide help for others. 
+The point is, I now have a series of microsites that, for me, come together in look and feel and are presented in a sensible nested manner. They present a lot of my thoughts, learning and desire to provide help for others. 
 
 ```bash
 └── /abuxton.github.io # https://blog.abcdevelopment.co.uk
     ├── /presentations 
-    ├── /dojo
-    ├── /pihut-advent
-    └── /mc-loom-sim
+    └── /dojo
+        ├── /pihut-advent
+        └── /mc-loom-sim
 ```
 They look coherent. They link coherently and without losing readers. It's almost like I planned it all along. If all along was over a decade ago! 
 
