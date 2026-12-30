@@ -1,0 +1,10 @@
+# Sites in the sidebar that are served under this domain from other repositories.
+# They open in a new tab.
+# The child sites copy this menu: scripts/index-page.mjs in abuxton/presentations and
+# common/teach/assets/blog_theme.py in abuxton/dojo.
+- name: Presentations
+  path: /presentations/
+  icon: fas fa-chalkboard
+- name: Dojo
+  path: /dojo/
+  icon: fas fa-torii-gate
